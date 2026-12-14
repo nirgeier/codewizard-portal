@@ -120,6 +120,46 @@ export const aiNav: NavGroup[] = [
   },
 ];
 
+export const tfNav: NavGroup[] = [
+  {
+    title: "Start",
+    items: [{ label: "Lab Overview", slug: "overview" }],
+  },
+  {
+    title: "Foundations",
+    items: [
+      { label: "00 Setup", slug: "00-Setup" },
+      { label: "01 CLI Workflow", slug: "01-CLI-Workflow" },
+      { label: "02 Providers", slug: "02-Providers" },
+      { label: "03 Variables", slug: "03-Variables" },
+      { label: "04 Outputs", slug: "04-Outputs" },
+      { label: "05 Expressions & Functions", slug: "05-Expressions-Functions" },
+      { label: "06 Count & For-Each", slug: "06-Count-ForEach" },
+    ],
+  },
+  {
+    title: "State & Structure",
+    items: [
+      { label: "07 Modules", slug: "07-Modules" },
+      { label: "08 State", slug: "08-State" },
+      { label: "09 Workspaces", slug: "09-Workspaces" },
+    ],
+  },
+  {
+    title: "Kubernetes Provider",
+    items: [
+      { label: "10 Kubernetes Provider", slug: "10-Kubernetes-Provider" },
+      { label: "11 K8s Workloads", slug: "11-K8s-Workloads" },
+      { label: "12 Helm Provider", slug: "12-Helm-Provider" },
+      { label: "13 Import", slug: "13-Import" },
+    ],
+  },
+  {
+    title: "Advanced",
+    items: [{ label: "14 Debug & Taint", slug: "14-Debug-Taint" }],
+  },
+];
+
 /** Flat ordered slug list for prev/next pagination. */
 export function flatSlugs(groups: NavGroup[]): string[] {
   const out: string[] = [];

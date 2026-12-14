@@ -45,6 +45,17 @@ export const sites: Site[] = [
     path: "/copilot-course",
     accent: "#DC007B",
   },
+  {
+    slug: "terraform-labs",
+    name: "TerraformLabs",
+    title: "Terraform Labs",
+    subtitle: "Infrastructure as Code, from HCL basics to the Kubernetes provider",
+    description:
+      "An in-depth, hands-on Terraform course: the CLI workflow, variables, state, modules and workspaces - with every hands-on lab running against a local kind cluster through the Kubernetes and Helm providers.",
+    kicker: "15 labs | hands-on",
+    repo: "https://github.com/nirgeier/TerraformLabs",
+    path: "/terraform-labs",
+  },
 ];
 
 export function getSite(slug: string): Site | undefined {

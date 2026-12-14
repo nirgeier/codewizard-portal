@@ -37,7 +37,7 @@ export const LAB_TASK_TRACKS: Record<string, string> = {
 };
 
 /** Extract the solution body from a task chunk (two syntaxes in the source). */
-function extractSolution(chunk: string): { solution?: string; rest: string } {
+export function extractSolution(chunk: string): { solution?: string; rest: string } {
   // 1) HTML details block: <details><summary>Solution</summary> ... </details>
   const det = chunk.match(
     /<details>\s*<summary>\s*Solution\s*<\/summary>([\s\S]*?)<\/details>/i,
@@ -66,7 +66,7 @@ function extractSolution(chunk: string): { solution?: string; rest: string } {
 }
 
 /** Parse one `#### NN. Title` chunk into a structured task. */
-function parseTask(
+export function parseTask(
   trackSlug: string,
   num: string,
   title: string,

@@ -16,7 +16,7 @@ export function generateCourseStaticParams(prefix: string) {
 }
 
 /** Courses rendered with the flat, sequentially numbered lab list. */
-const FLAT_COURSES = new Set(["kubernetes-labs"]);
+const FLAT_COURSES = new Set(["kubernetes-labs", "terraform-labs"]);
 
 export function CoursePage({
   coursePrefix,
@@ -30,7 +30,7 @@ export function CoursePage({
   /** Practice-task track shown at the end of the lab, if any. */
   relatedTasks?: TaskTrack;
 }) {
-  const site = getSite(coursePrefix === "kubernetes-labs" ? "kubernetes-labs" : "ai-course");
+  const site = getSite(coursePrefix) ?? getSite("ai-course");
   const docs = listDocs(coursePrefix);
   const doc = docs.find((d) => d.slug === slug);
   if (!doc || !site) notFound();
@@ -85,13 +85,15 @@ export function CoursePage({
               <h2>Practice tasks</h2>
               <p className="muted-note">
                 {relatedTasks.summary}{" "}
-                <Link href="/kubernetes-labs/tasks">
-                  See all task tracks →
+                <Link href={`/${coursePrefix}/tasks`}>
+                  See all tasks →
                 </Link>
               </p>
               <LessonTasks
                 lesson={{ slug: relatedTasks.slug, tasks: relatedTasks.tasks }}
-                storagePrefix={`k8s-lab-tasks:${relatedTasks.slug}`}
+                storagePrefix={`${
+                  coursePrefix === "kubernetes-labs" ? "k8s" : coursePrefix
+                }-lab-tasks:${relatedTasks.slug}`}
               />
             </div>
           )}

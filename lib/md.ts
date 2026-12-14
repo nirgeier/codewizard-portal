@@ -17,6 +17,7 @@ const CONTENT_ROOT = path.join(process.cwd(), "content");
 const CONTENT_DIR: Record<string, string> = {
   "kubernetes-labs": "k8s",
   "ai-course": "ai",
+  "terraform-labs": "terraform",
 };
 
 /** Read a markdown file and extract its first heading as the title. */
