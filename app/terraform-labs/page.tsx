@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { flatLabs } from "@/lib/labs";
-import { tfTasksForLab, TF_LAB_HOURS } from "@/lib/terraform-tasks";
+import { tfTasksForLab } from "@/lib/terraform-tasks";
 import "@/components/copilot/copilot-site.css";
 
 export default function TerraformIndex() {
@@ -21,16 +21,15 @@ export default function TerraformIndex() {
     <>
       <section className="hero">
         <div className="wrap">
-          <div className="kicker">TerraformLabs · A 24-hour course in 3 days</div>
+          <div className="kicker">TerraformLabs · The complete lab series</div>
           <h1>
             Learn <em>Terraform</em> by doing
           </h1>
           <p>
-            {labs.length} hands-on labs covering Terraform in depth across
-            three 8-hour days: the CLI workflow, providers, variables,
-            expressions, state, modules and workspaces - then a full
-            infrastructure stack on a local kind cluster through the
-            Kubernetes and Helm providers, and finally testing, CI/CD and
+            {labs.length} hands-on labs covering Terraform in depth: the CLI
+            workflow, providers, variables, state, modules and workspaces -
+            then a full infrastructure stack on a local kind cluster through
+            the Kubernetes and Helm providers, and finally testing, CI/CD and
             production practices. Each lab ends with multiple practice tasks
             and a full validation step.
           </p>
@@ -47,8 +46,8 @@ export default function TerraformIndex() {
       <div className="info-band">
         <div className="wrap info-grid">
           <div className="info-item">
-            <div className="k">Duration</div>
-            <div className="v">24 hours · 3 days × 8h</div>
+            <div className="k">Audience</div>
+            <div className="v">Developers and DevOps engineers</div>
           </div>
           <div className="info-item">
             <div className="k">Format</div>
@@ -74,7 +73,7 @@ export default function TerraformIndex() {
               return (
                 <div className="card" key={lab.slug}>
                   <div className="meta">
-                    Lab {lab.id} · {TF_LAB_HOURS[lab.slug] ?? "1h"}
+                    Lab {lab.id}
                     {track ? ` · ${track.tasks.length} tasks` : ""}
                   </div>
                   <h3>

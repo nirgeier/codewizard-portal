@@ -16,8 +16,13 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - tf-state:/root/.terraform.d
+      - semaphore-data:/var/lib/semaphore
+    # Semaphore UI web interface
+    ports:
+      - "3000:3000"
     privileged: false
     command: ["/bin/bash"]
 
 volumes:
   tf-state:
+  semaphore-data:

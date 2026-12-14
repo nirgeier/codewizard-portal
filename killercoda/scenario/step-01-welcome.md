@@ -10,6 +10,7 @@ with everything you need for the Terraform course pre-installed:
 | `kind` | Kubernetes IN Docker |
 | `kubectl` | Kubernetes CLI |
 | `helm` | Kubernetes package manager |
+| `semaphore` | Semaphore UI — lightweight CI/CD web UI (port 3000) |
 
 Your workspace is `~/terraform-labs`. The MOTD you saw at login is generated
 by `/etc/update-motd.d/00-codewizard`.

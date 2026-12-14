@@ -52,7 +52,7 @@ export const sites: Site[] = [
     subtitle: "Infrastructure as Code, from HCL basics to the Kubernetes provider",
     description:
       "An in-depth, hands-on Terraform course: the CLI workflow, variables, state, modules and workspaces - with every hands-on lab running against a local kind cluster through the Kubernetes and Helm providers.",
-    kicker: "23 labs · 24h course | hands-on",
+    kicker: "23 labs | hands-on",
     repo: "https://github.com/nirgeier/TerraformLabs",
     path: "/terraform-labs",
   },

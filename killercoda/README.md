@@ -15,6 +15,7 @@ killercoda/
 │   ├── install-kubectl.sh
 │   ├── install-kind.sh
 │   ├── install-helm.sh
+│   ├── install-semaphore.sh  # Semaphore UI (CI/CD web UI)
 │   ├── setup-motd.sh       # Installs the "Welcome to Codewizard Terraform Labs" MOTD
 │   └── welcome.sh          # Shows the MOTD for every interactive shell
 ├── workspace/              # Starter terraform config copied to ~/terraform-labs
@@ -34,6 +35,9 @@ cd killercoda
 docker compose build
 docker compose up -d
 docker compose exec terraform-labs terraform version
+
+# Semaphore UI is then reachable at http://localhost:3000
+# (create an admin user inside the UI on first run)
 ```
 
 ## Deploy to KillerCoda

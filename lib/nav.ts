@@ -126,7 +126,7 @@ export const tfNav: NavGroup[] = [
     items: [{ label: "Lab Overview", slug: "overview" }],
   },
   {
-    title: "Day 1 · Foundations (8h)",
+    title: "I · Foundations",
     items: [
       { label: "00 Setup", slug: "00-Setup" },
       { label: "01 CLI Workflow", slug: "01-CLI-Workflow" },
@@ -140,7 +140,7 @@ export const tfNav: NavGroup[] = [
     ],
   },
   {
-    title: "Day 2 · Structure & Kubernetes (8h)",
+    title: "II · Structure & Kubernetes",
     items: [
       { label: "09 Modules", slug: "09-Modules" },
       { label: "10 State", slug: "10-State" },
@@ -152,7 +152,7 @@ export const tfNav: NavGroup[] = [
     ],
   },
   {
-    title: "Day 3 · Advanced & Automation (8h)",
+    title: "III · Advanced & Automation",
     items: [
       { label: "16 Helm Provider", slug: "16-Helm-Provider" },
       { label: "17 Import", slug: "17-Import" },

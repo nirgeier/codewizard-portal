@@ -65,33 +65,6 @@ export function stripTasksSection(md: string): string {
   return out.join("\n");
 }
 
-/** Estimated hours per lab - the course totals 24h across 3 days. */
-export const TF_LAB_HOURS: Record<string, string> = {
-  "00-Setup": "1h",
-  "01-CLI-Workflow": "1h",
-  "02-Providers": "0.5h",
-  "03-Variables": "1h",
-  "04-Outputs": "0.5h",
-  "05-Expressions-Functions": "1h",
-  "06-Count-ForEach": "1.5h",
-  "07-Data-Sources": "0.5h",
-  "08-Dependencies-Lifecycle": "1h",
-  "09-Modules": "1.5h",
-  "10-State": "1h",
-  "11-Workspaces": "0.5h",
-  "12-Kubernetes-Provider": "1h",
-  "13-K8s-Workloads": "1.5h",
-  "14-ConfigMaps-Secrets": "1.5h",
-  "15-Manifests-RBAC": "1h",
-  "16-Helm-Provider": "1h",
-  "17-Import": "1h",
-  "18-State-Backends": "1h",
-  "19-Terraform-Test": "1h",
-  "20-CI-CD": "1.5h",
-  "21-Debug-Taint": "1h",
-  "22-Production": "1.5h",
-};
-
 /** Parse every numbered lab README into a per-lab task track. */
 export function listTfTaskTracks(): TaskTrack[] {
   const docs = listDocs("terraform-labs").filter((d) =>

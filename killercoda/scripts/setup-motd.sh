@@ -16,7 +16,7 @@ cat <<'BANNER'
 
   Codewizard Terraform Labs — interactive environment
   ---------------------------------------------------
-  Tools ready:  terraform · docker · kind · kubectl · helm
+  Tools ready:  terraform · docker · kind · kubectl · helm · semaphore
   Start here:   cd ~/terraform-labs && terraform --version
   Follow the lab steps and have fun! 🚀
 BANNER
@@ -28,8 +28,8 @@ cat > /etc/motd <<'EOF'
 ==================================================================
    Welcome to the Codewizard Terraform Labs!
 
-   Terraform environment with docker, kind, kubectl and helm
-   pre-installed. Work inside ~/terraform-labs.
+   Terraform environment with docker, kind, kubectl, helm and
+   Semaphore UI pre-installed. Work inside ~/terraform-labs.
 ==================================================================
 EOF
 

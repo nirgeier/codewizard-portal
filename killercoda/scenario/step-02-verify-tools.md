@@ -8,6 +8,7 @@ docker --version
 kind version
 kubectl version --client
 helm version --short
+semaphore version
 ```
 
 If everything prints a version, mark this step as done by running:
