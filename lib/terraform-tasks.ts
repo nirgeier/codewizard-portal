@@ -45,6 +45,26 @@ function tasksSection(md: string): string | undefined {
   return inSection ? out.join("\n") : undefined;
 }
 
+/**
+ * Remove the "## Hands-on Tasks" section from a lab's markdown body - the
+ * structured panel (LessonTasks) renders those tasks interactively, so the
+ * raw markdown copy would duplicate them on the page.
+ */
+export function stripTasksSection(md: string): string {
+  const lines = md.split("\n");
+  const out: string[] = [];
+  let inSection = false;
+  for (const line of lines) {
+    const h2 = line.match(/^##\s+(.*)$/);
+    if (h2) {
+      if (inSection) break; // drop everything after the section heading
+      inSection = /^hands-on tasks/i.test(h2[1].trim());
+    }
+    if (!inSection) out.push(line);
+  }
+  return out.join("\n");
+}
+
 /** Parse every numbered lab README into a per-lab task track. */
 export function listTfTaskTracks(): TaskTrack[] {
   const docs = listDocs("terraform-labs").filter((d) =>

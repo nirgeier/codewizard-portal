@@ -9,6 +9,7 @@ import { CourseShell } from "@/components/CourseShell";
 import { LessonTasks } from "@/components/copilot/LessonTasks";
 import { getSite } from "@/lib/sites";
 import type { TaskTrack } from "@/lib/k8s-tasks";
+import { stripTasksSection } from "@/lib/terraform-tasks";
 import "@/components/copilot/copilot-site.css";
 
 export function generateCourseStaticParams(prefix: string) {
@@ -43,7 +44,12 @@ export function CoursePage({
   const prev = idx > 0 ? order[idx - 1] : undefined;
   const next = idx >= 0 && idx < order.length - 1 ? order[idx + 1] : undefined;
   const labelOf = (s: string) => docs.find((d) => d.slug === s)?.title ?? s;
-  const toc = extractToc(doc.body);
+  // When the interactive task panel renders the tasks, strip their raw
+  // markdown section from the body - otherwise they appear twice (and the
+  // TOC would link to the removed section).
+  const tasksInline = Boolean(relatedTasks?.tasks.length);
+  const renderBody = tasksInline ? stripTasksSection(doc.body) : doc.body;
+  const toc = extractToc(renderBody);
 
   // Flat sidebar: one group, every lab with its unique sequential id.
   const navGroups: NavGroup[] = flat
@@ -79,7 +85,7 @@ export function CoursePage({
           }
         >
           <div className="md">
-            <Markdown body={doc.body} coursePrefix={coursePrefix} currentSlug={slug} />
+            <Markdown body={renderBody} coursePrefix={coursePrefix} currentSlug={slug} />
           {relatedTasks && relatedTasks.tasks.length > 0 && (
             <div className="panel" id="tasks" style={{ marginTop: 32 }}>
               <h2>Practice tasks</h2>
