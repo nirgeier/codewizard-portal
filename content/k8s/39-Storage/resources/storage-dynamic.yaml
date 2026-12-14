@@ -1,0 +1,17 @@
+---
+# Lab 39 - Step 04: dynamic provisioning - a PVC only.
+# The default StorageClass provisions a matching PV automatically.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dynamic-pvc
+  namespace: codewizard
+spec:
+  # storageClassName omitted -> the cluster default class provisions the PV.
+  # Pin an explicit class if you have more than one:
+  # storageClassName: standard
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi

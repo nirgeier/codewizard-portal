@@ -1,0 +1,22 @@
+# Lab 07 - Step 06: Ingress using the custom default backend
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: myapp-with-default-backend
+spec:
+  defaultBackend:
+    service:
+      name: default-http-backend
+      port:
+        number: 80
+  rules:
+    - host: myapp.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web-pods
+                port:
+                  number: 5000

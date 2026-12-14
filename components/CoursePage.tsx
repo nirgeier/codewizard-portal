@@ -1,0 +1,138 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { listDocs, extractToc } from "@/lib/md";
+import { flatSlugs, type NavGroup } from "@/lib/nav";
+import { flatLabs, flatOrder } from "@/lib/labs";
+import { SideNav } from "@/components/SideNav";
+import { Markdown } from "@/components/Markdown";
+import { CourseShell } from "@/components/CourseShell";
+import { LessonTasks } from "@/components/copilot/LessonTasks";
+import { getSite } from "@/lib/sites";
+import type { TaskTrack } from "@/lib/k8s-tasks";
+import "@/components/copilot/copilot-site.css";
+
+export function generateCourseStaticParams(prefix: string) {
+  return listDocs(prefix).map((doc) => ({ slug: doc.slug }));
+}
+
+/** Courses rendered with the flat, sequentially numbered lab list. */
+const FLAT_COURSES = new Set(["kubernetes-labs"]);
+
+export function CoursePage({
+  coursePrefix,
+  slug,
+  groups,
+  relatedTasks,
+}: {
+  coursePrefix: string;
+  slug: string;
+  groups: NavGroup[];
+  /** Practice-task track shown at the end of the lab, if any. */
+  relatedTasks?: TaskTrack;
+}) {
+  const site = getSite(coursePrefix === "kubernetes-labs" ? "kubernetes-labs" : "ai-course");
+  const docs = listDocs(coursePrefix);
+  const doc = docs.find((d) => d.slug === slug);
+  if (!doc || !site) notFound();
+
+  const flat = FLAT_COURSES.has(coursePrefix);
+  const order = flat
+    ? flatOrder(coursePrefix)
+    : flatSlugs(groups).filter((s) => docs.some((d) => d.slug === s));
+  const idx = order.indexOf(slug);
+  const prev = idx > 0 ? order[idx - 1] : undefined;
+  const next = idx >= 0 && idx < order.length - 1 ? order[idx + 1] : undefined;
+  const labelOf = (s: string) => docs.find((d) => d.slug === s)?.title ?? s;
+  const toc = extractToc(doc.body);
+
+  // Flat sidebar: one group, every lab with its unique sequential id.
+  const navGroups: NavGroup[] = flat
+    ? [
+        {
+          title: "All labs",
+          items: flatLabs(coursePrefix).map((lab) => ({
+            label: `${lab.id} ${lab.title}`,
+            slug: lab.slug,
+          })),
+        },
+      ]
+    : groups;
+
+  const body = (
+    <>
+      <section className="hero" style={{ padding: "26px 0 20px" }}>
+        <div className="wrap">
+          <span className="kicker">
+            {flat
+              ? `Lab ${
+                  flatLabs(coursePrefix).find((l) => l.slug === slug)?.id ?? ""
+                } · ${site.name}`
+              : site.name}
+          </span>
+          <h1 style={{ fontSize: "1.7rem", margin: 0 }}>{doc.title}</h1>
+        </div>
+      </section>
+      <div className="lab-layout">
+        <CourseShell
+          sidebar={
+            <SideNav groups={navGroups} coursePrefix={coursePrefix} currentSlug={slug} />
+          }
+        >
+          <div className="md">
+            <Markdown body={doc.body} coursePrefix={coursePrefix} currentSlug={slug} />
+          {relatedTasks && relatedTasks.tasks.length > 0 && (
+            <div className="panel" id="tasks" style={{ marginTop: 32 }}>
+              <h2>Practice tasks</h2>
+              <p className="muted-note">
+                {relatedTasks.summary}{" "}
+                <Link href="/kubernetes-labs/tasks">
+                  See all task tracks →
+                </Link>
+              </p>
+              <LessonTasks
+                lesson={{ slug: relatedTasks.slug, tasks: relatedTasks.tasks }}
+                storagePrefix={`k8s-lab-tasks:${relatedTasks.slug}`}
+              />
+            </div>
+          )}
+          <div className="pager">
+            {prev ? (
+              <Link href={`/${coursePrefix}/${prev}`}>
+                <span className="dir">Previous</span>
+                {labelOf(prev)}
+              </Link>
+            ) : (
+              <span />
+            )}
+            {next ? (
+              <Link href={`/${coursePrefix}/${next}`} style={{ textAlign: "right" }}>
+                <span className="dir">Next</span>
+                {labelOf(next)}
+              </Link>
+            ) : (
+              <span />
+            )}
+          </div>
+          </div>
+          {toc.length > 0 && (
+            <aside className="lab-toc" aria-label="On this page">
+              <div className="lab-toc-title">On this page</div>
+              <ol>
+                {toc.map((entry) => (
+                  <li key={entry.id}>
+                    <a href={`#${entry.id}`}>
+                      <span className="toc-num">{entry.num}</span>
+                      {entry.title}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </aside>
+          )}
+        </CourseShell>
+      </div>
+    </>
+  );
+
+  return body;
+}

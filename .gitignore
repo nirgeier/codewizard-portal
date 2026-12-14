@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+*.log
+.DS_Store
+.env*.local
+.vercel
+.env*
+# ...but lab sample env files under content/ are course material, keep them
+!content/**/.env*
+tsconfig.tsbuildinfo
+
+# agent/tooling files - not part of the site source
+MEMORY.md
+.opencode/
+.opencode-memory/
+.smolcoder/
+# external repo clone (nirgeier/Advanced-GitHub-Copilot-Course), not part of the portal
+sites/ai-copilot/

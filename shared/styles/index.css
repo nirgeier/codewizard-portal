@@ -1,0 +1,12 @@
+/* CodeWizard shared design system - single entry point.
+   Sites import this file from their globals.css:
+
+     @import "@cw/shared/styles/index.css";
+
+   or, when the package is not resolved from node_modules:
+
+     @import "../../../shared/styles/index.css";
+*/
+@import "./base.css";
+@import "./content.css";
+@import "./tasks.css";

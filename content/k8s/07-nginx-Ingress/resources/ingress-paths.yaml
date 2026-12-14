@@ -1,0 +1,24 @@
+# Lab 07 - Step 05: path-based routing - longest prefix wins (/api beats /)
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: myapp-routing
+spec:
+  rules:
+    - host: myapp.local
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: api-pods
+                port:
+                  number: 5000
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web-pods
+                port:
+                  number: 5000

@@ -1,0 +1,17 @@
+# Lab 07 - Step 03: first host-based Ingress (modern networking.k8s.io/v1)
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: my-first-ingress
+spec:
+  rules:
+    - host: myapp.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web-pods
+                port:
+                  number: 5000

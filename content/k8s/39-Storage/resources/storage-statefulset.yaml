@@ -1,0 +1,48 @@
+---
+# Lab 39 - Step 06: a StatefulSet with per-replica storage (volumeClaimTemplates)
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: codewizard
+spec:
+  clusterIP: None
+  selector:
+    app: web
+  ports:
+    - port: 80
+      name: web
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: web
+  namespace: codewizard
+spec:
+  serviceName: web
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: www
+              mountPath: /usr/share/nginx/html
+  volumeClaimTemplates:
+    - metadata:
+        name: www
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 1Gi

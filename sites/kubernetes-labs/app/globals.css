@@ -1,0 +1,15 @@
+/* KubernetesLabs - site styles on top of the CodeWizard shared design system. */
+@import "../../../shared/styles/index.css";
+
+/* ===== site specific tweaks ===== */
+.group-title{color:var(--navy);font-size:1.5rem;margin:34px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.group-title:first-child{margin-top:0}
+.footer a{color:var(--steel)}
+.footer a:hover{color:#fff}
+.footer-social{display:flex;gap:6px;flex-wrap:wrap;font-size:.85rem;margin-top:6px}
+.lesson-hero .lesson-meta a{border-bottom:1px dotted rgba(255,255,255,.4)}
+.table-wrap{overflow-x:auto;margin:10px 0 16px}
+.table-wrap .tbl{margin:0;min-width:520px}
+.md blockquote > p:first-child{margin-top:0}
+.md blockquote > p:last-child{margin-bottom:0}
+.lab-count{color:var(--muted);font-size:.9rem;margin-left:8px;font-weight:600}

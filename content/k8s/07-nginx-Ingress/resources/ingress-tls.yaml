@@ -1,0 +1,27 @@
+# Lab 07 - Step 07: TLS-terminated Ingress
+# Requires the tls-certificate secret:
+#   openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+#     -keyout tls.crt.key -out tls.crt -subj "/CN=myapp.local"
+#   kubectl create secret tls tls-certificate --key tls.crt.key --cert tls.crt
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: myapp-tls
+  annotations:
+    nginx.org/ssl-services: "web-pods,api-pods"
+spec:
+  tls:
+    - hosts:
+        - myapp.local
+      secretName: tls-certificate
+  rules:
+    - host: myapp.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web-pods
+                port:
+                  number: 5000

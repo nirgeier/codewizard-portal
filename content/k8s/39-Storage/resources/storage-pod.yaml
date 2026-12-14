@@ -1,0 +1,20 @@
+---
+# Lab 39 - Step 03: a pod mounting the PVC (volume + volumeMount)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  namespace: codewizard
+spec:
+  containers:
+    - name: web
+      image: nginx:1.27
+      ports:
+        - containerPort: 80
+      volumeMounts:
+        - name: data
+          mountPath: /data
+  volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: postgres-pvc
