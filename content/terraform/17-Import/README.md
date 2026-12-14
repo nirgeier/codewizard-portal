@@ -21,7 +21,7 @@
 
 ## Prerequisites
 
-- Lab 10 completed (kubernetes provider + local cluster)
+- Lab 12 completed (kubernetes provider + local cluster)
 - `kubectl` access to the kind cluster
 
 ---

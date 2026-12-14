@@ -105,7 +105,7 @@ provider "kubernetes" {
 }
 ```
 
-We configure the Kubernetes provider in depth in Lab 10.
+We configure the Kubernetes provider in depth in Lab 12.
 
 ---
 

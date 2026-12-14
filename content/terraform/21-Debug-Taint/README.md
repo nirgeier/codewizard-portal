@@ -20,7 +20,7 @@
 
 ## Prerequisites
 
-- Lab 10 or 11 completed (a project with Kubernetes resources)
+- Lab 12 or 13 completed (a project with Kubernetes resources)
 
 ---
 
@@ -143,7 +143,7 @@ terraform validate   # Success!
 
 #### 03. Visualize the dependency graph
 
-In a project with a namespace + deployment (Lab 11), print the graph and
+In a project with a namespace + deployment (Lab 13), print the graph and
 identify the dependency edge between them.
 
 #### Scenario:

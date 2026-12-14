@@ -72,7 +72,7 @@ resource "kubernetes_namespace" "this" {
 !!! note
     The module declares the provider it needs; the parent configuration
     configures the provider connection. We do the full Kubernetes setup in
-    Lab 10 - for now this module is the structure lesson.
+    Lab 12 - for now this module is the structure lesson.
 
 
 ---

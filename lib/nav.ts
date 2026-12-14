@@ -126,7 +126,7 @@ export const tfNav: NavGroup[] = [
     items: [{ label: "Lab Overview", slug: "overview" }],
   },
   {
-    title: "Foundations",
+    title: "Day 1 · Foundations (8h)",
     items: [
       { label: "00 Setup", slug: "00-Setup" },
       { label: "01 CLI Workflow", slug: "01-CLI-Workflow" },
@@ -135,28 +135,33 @@ export const tfNav: NavGroup[] = [
       { label: "04 Outputs", slug: "04-Outputs" },
       { label: "05 Expressions & Functions", slug: "05-Expressions-Functions" },
       { label: "06 Count & For-Each", slug: "06-Count-ForEach" },
+      { label: "07 Data Sources", slug: "07-Data-Sources" },
+      { label: "08 Dependencies & Lifecycle", slug: "08-Dependencies-Lifecycle" },
     ],
   },
   {
-    title: "State & Structure",
+    title: "Day 2 · Structure & Kubernetes (8h)",
     items: [
-      { label: "07 Modules", slug: "07-Modules" },
-      { label: "08 State", slug: "08-State" },
-      { label: "09 Workspaces", slug: "09-Workspaces" },
+      { label: "09 Modules", slug: "09-Modules" },
+      { label: "10 State", slug: "10-State" },
+      { label: "11 Workspaces", slug: "11-Workspaces" },
+      { label: "12 Kubernetes Provider", slug: "12-Kubernetes-Provider" },
+      { label: "13 K8s Workloads", slug: "13-K8s-Workloads" },
+      { label: "14 ConfigMaps & Secrets", slug: "14-ConfigMaps-Secrets" },
+      { label: "15 Manifests & RBAC", slug: "15-Manifests-RBAC" },
     ],
   },
   {
-    title: "Kubernetes Provider",
+    title: "Day 3 · Advanced & Automation (8h)",
     items: [
-      { label: "10 Kubernetes Provider", slug: "10-Kubernetes-Provider" },
-      { label: "11 K8s Workloads", slug: "11-K8s-Workloads" },
-      { label: "12 Helm Provider", slug: "12-Helm-Provider" },
-      { label: "13 Import", slug: "13-Import" },
+      { label: "16 Helm Provider", slug: "16-Helm-Provider" },
+      { label: "17 Import", slug: "17-Import" },
+      { label: "18 State Backends", slug: "18-State-Backends" },
+      { label: "19 Terraform Test", slug: "19-Terraform-Test" },
+      { label: "20 CI/CD", slug: "20-CI-CD" },
+      { label: "21 Debug & Taint", slug: "21-Debug-Taint" },
+      { label: "22 Production & Capstone", slug: "22-Production" },
     ],
-  },
-  {
-    title: "Advanced",
-    items: [{ label: "14 Debug & Taint", slug: "14-Debug-Taint" }],
   },
 ];
 

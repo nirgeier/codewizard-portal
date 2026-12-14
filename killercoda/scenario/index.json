@@ -1,0 +1,55 @@
+{
+  "title": "Codewizard Terraform Labs",
+  "description": "Hands-on Terraform course: install, CLI workflow, providers, variables, state and the Kubernetes/Helm providers.",
+  "details": {
+    "time": "24 hours over 3 days",
+    "skills": [
+      "Terraform",
+      "Infrastructure as Code",
+      "Kubernetes",
+      "Helm"
+    ]
+  },
+  "backend": {
+    "imageId": "codewizard/terraform-labs:latest",
+    "authenticated": false,
+    "internet": true
+  },
+  "files": [
+    "/root/terraform-labs/main.tf",
+    "/root/terraform-labs/variables.tf",
+    "/root/terraform-labs/outputs.tf"
+  ],
+  "steps": [
+    {
+      "title": "Welcome to the Codewizard Terraform Labs",
+      "text": "markdown:./step-01-welcome.md",
+      "verifyFile": "/root/.verified-step-01"
+    },
+    {
+      "title": "Verify the toolchain",
+      "text": "markdown:./step-02-verify-tools.md",
+      "verifyFile": "/root/.verified-step-02"
+    },
+    {
+      "title": "Terraform CLI workflow",
+      "text": "markdown:./step-03-cli-workflow.md",
+      "verifyFile": "/root/.verified-step-03"
+    },
+    {
+      "title": "Variables and outputs",
+      "text": "markdown:./step-04-variables-outputs.md",
+      "verifyFile": "/root/.verified-step-04"
+    },
+    {
+      "title": "You are ready!",
+      "text": "markdown:./step-05-ready.md"
+    }
+  ],
+  "run": {
+    "commands": [
+      "bash /usr/local/bin/verify-step-01.sh"
+    ],
+    "host": "NODE_IP"
+  }
+}

@@ -21,7 +21,7 @@
 
 ## Prerequisites
 
-- Lab 10 completed (kubernetes provider + local cluster)
+- Lab 12 completed (kubernetes provider + local cluster)
 - `helm` CLI installed (optional but useful for verification)
 
 ---
@@ -117,7 +117,7 @@ install the chart with `helm_release`.
 <summary>Solution</summary>
 
 ```hcl
-# main.tf (extend your lab-10 project)
+# main.tf (extend your lab-12 project)
 terraform {
   required_providers {
     kubernetes = { source = "hashicorp/kubernetes", version = "~> 2.32" }

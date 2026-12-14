@@ -1,0 +1,23 @@
+services:
+  terraform-labs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        TERRAFORM_VERSION: "1.9.8"
+    image: codewizard/terraform-labs:latest
+    container_name: codewizard-terraform-labs
+    hostname: terraform-labs
+    stdin_open: true
+    tty: true
+    working_dir: /root/terraform-labs
+    # Docker-in-Docker for the kind-based labs: mount the host socket so the
+    # installed docker CLI / kind can drive a real daemon.
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - tf-state:/root/.terraform.d
+    privileged: false
+    command: ["/bin/bash"]
+
+volumes:
+  tf-state:

@@ -20,7 +20,7 @@
 
 ## Prerequisites
 
-- Lab 10 completed (provider connection + namespace)
+- Lab 12 completed (provider connection + namespace)
 - Local kind cluster running
 
 ---
@@ -123,7 +123,7 @@ and verify the pods are Running.
 <summary>Solution</summary>
 
 ```sh
-# in your lab-10 project (namespace already there), add:
+# in your lab-12 project (namespace already there), add:
 terraform apply -auto-approve
 # Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
 
