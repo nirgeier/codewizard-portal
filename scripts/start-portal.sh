@@ -48,17 +48,58 @@ if [ ! -d node_modules ]; then
 fi
 
 # ---------------------------------------------------------------------------
-# 2. Port check
+# 2. Port check - free the port if something is listening on it
 # ---------------------------------------------------------------------------
-if lsof -ti tcp:"$PORT" >/dev/null 2>&1; then
-  PIDS="$(lsof -ti tcp:"$PORT" | tr '\n' ' ')"
-  echo "Port $PORT is already in use (PIDs: $PIDS)." >&2
-  echo "Stop it first, or pick another port: ./scripts/start-portal.sh --port 3001" >&2
-  exit 1
+# Only LISTEN sockets count: a browser tab connected to localhost:3000 is a
+# client, not a server, and must not block startup.
+if lsof -ti tcp:"$PORT" -sTCP:LISTEN >/dev/null 2>&1; then
+  PIDS="$(lsof -ti tcp:"$PORT" -sTCP:LISTEN | tr '\n' ' ')"
+  echo "Port $PORT is in use (PIDs: $PIDS) - stopping it..."
+  kill $PIDS 2>/dev/null || true
+  for _ in 1 2 3 4 5; do
+    lsof -ti tcp:"$PORT" -sTCP:LISTEN >/dev/null 2>&1 || break
+    sleep 1
+  done
+  if lsof -ti tcp:"$PORT" -sTCP:LISTEN >/dev/null 2>&1; then
+    PIDS="$(lsof -ti tcp:"$PORT" -sTCP:LISTEN | tr '\n' ' ')"
+    echo "Still listening (PIDs: $PIDS) - force killing..."
+    kill -9 $PIDS 2>/dev/null || true
+    sleep 1
+  fi
+  if lsof -ti tcp:"$PORT" -sTCP:LISTEN >/dev/null 2>&1; then
+    echo "Could not free port $PORT." >&2
+    exit 1
+  fi
+  echo "Port $PORT is free."
 fi
 
 # ---------------------------------------------------------------------------
-# 3. Start the Next.js dev server
+# 3. Clean stale build output
+# ---------------------------------------------------------------------------
+# .next is shared between `next build` (production/export) and `next dev`,
+# and mixing the two makes the dev server crash with missing manifests
+# (middleware-manifest.json, routes-manifest.json). BUILD_ID is not a
+# reliable marker (dev writes it too), so always start from a clean slate.
+# Never wipe it under a running dev server: that breaks its webpack cache.
+DEV_PIDS="$(pgrep -f "$ROOT/node_modules/.bin/next dev" | tr '\n' ' ' || true)"
+if [ -n "$DEV_PIDS" ]; then
+  echo "A Next dev server for this repo is already running (PIDs: $DEV_PIDS)." >&2
+  echo "Stop it first, or reuse it at http://localhost:$PORT" >&2
+  exit 1
+fi
+BUILD_PIDS="$(pgrep -f "$ROOT/node_modules/.bin/next build" | tr '\n' ' ' || true)"
+if [ -n "$BUILD_PIDS" ]; then
+  echo "A Next build for this repo is running (PIDs: $BUILD_PIDS)." >&2
+  echo "Wait for it to finish - starting the dev server now would wipe its .next." >&2
+  exit 1
+fi
+if [ -d .next ]; then
+  echo "Cleaning .next/ ..."
+  rm -rf .next
+fi
+
+# ---------------------------------------------------------------------------
+# 4. Start the Next.js dev server
 # ---------------------------------------------------------------------------
 echo "Starting the course portal at http://localhost:$PORT"
 echo "Press Ctrl+C to stop."

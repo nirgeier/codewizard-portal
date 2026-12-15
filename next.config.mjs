@@ -7,7 +7,10 @@ const ghPages = process.env.GH_PAGES === "1";
 const basePath = ghPages ? "/codewizard-portal" : "";
 
 const nextConfig = {
-  output: "export",
+  // `output: "export"` breaks `next dev` on Next 15.5: the dev server never
+  // writes .next/routes-manifest.json and every request 500s. Export is only
+  // needed for builds, where NODE_ENV is "production".
+  ...(process.env.NODE_ENV === "production" ? { output: "export" } : {}),
   images: { unoptimized: true },
   // Isolate the build cache per variant: a warm .next from the other
   // basePath config makes "next build" fail with

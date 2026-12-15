@@ -50,37 +50,7 @@ a:hover {
   padding: 0 24px;
 }
 
-/* ===== Header: full-width logo banner + sticky nav strip ===== */
-.topbar-banner {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #000;
-  line-height: 0;
-  padding: 14px 24px;
-}
-
-.topbar-banner .brand-logo-full {
-  display: block;
-  /* Keep the 365x100 logo at a crisp, readable size instead of
-     stretching it across the whole viewport width. */
-  width: auto;
-  height: 72px;
-  max-width: min(100%, 480px);
-}
-
-@media (max-width: 520px) {
-  .topbar-banner {
-    padding: 10px 16px;
-  }
-
-  .topbar-banner .brand-logo-full {
-    height: auto;
-    width: 100%;
-    max-width: 320px;
-  }
-}
-
+/* ===== Header: single-line brand bar ===== */
 .topbar {
   background: #000;
   color: #fff;
@@ -95,7 +65,15 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 6px 24px;
+  padding: 8px 24px;
+}
+
+/* Logo sits inline with the brand text, not as a full-width banner. */
+.brand-logo-inline {
+  display: block;
+  height: 34px;
+  width: auto;
+  max-width: 100%;
 }
 
 .brand-text {
@@ -116,14 +94,32 @@ a:hover {
   }
 }
 
+@media (max-width: 640px) {
+  /* On narrow screens let the icons drop below the logo instead of
+     overflowing the row. */
+  .topbar .wrap {
+    flex-wrap: wrap;
+    padding: 8px 16px;
+  }
+
+  .brand-logo-inline {
+    height: 26px;
+  }
+}
+
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  min-width: 0;
   color: #fff;
   text-decoration: none;
   font-weight: 800;
   font-size: 1.05rem;
+}
+
+.brand:hover {
+  color: #fff;
 }
 
 .brand svg {

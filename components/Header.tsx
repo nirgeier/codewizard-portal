@@ -72,53 +72,46 @@ const EXTERNALS: { icon: keyof typeof ICONS; href: string; label: string }[] = [
 ];
 
 /**
- * Portal top bar: the full-width CodeWizard logo banner across the top
- * (edge to edge), with a slim sticky strip underneath holding the Portal
- * link and the social icons on the right.
+ * Portal top bar: a single sticky row holding the CodeWizard logo, the
+ * brand text and, on the right, the Portal link plus the social icons.
  */
 export function Header() {
   return (
-    <>
-      <Link
-        href="/"
-        className="topbar-banner"
-        aria-label="CodeWizard Academy portal"
-      >
-        <Image
-          src={asset("/assets/images/codeWizard.png")}
-          alt="CodeWizard Academy - by Nir Geier"
-          width={365}
-          height={100}
-          className="brand-logo-full"
-          unoptimized
-          priority
-        />
-      </Link>
-      <header className="topbar topbar-strip">
-        <div className="wrap">
+    <header className="topbar">
+      <div className="wrap">
+        <Link href="/" className="brand" aria-label="CodeWizard Academy portal">
+          <Image
+            src={asset("/assets/images/codeWizard.png")}
+            alt="CodeWizard Academy"
+            width={365}
+            height={100}
+            className="brand-logo-inline"
+            unoptimized
+            priority
+          />
           <span className="brand-text">
             CodeWizard Academy <small>by Nir Geier</small>
           </span>
-          <nav className="nav-icons" aria-label="Main">
-            <Link href="/" className="portal-link">
-              Portal
-            </Link>
-            {EXTERNALS.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target={s.href.startsWith("http") ? "_blank" : undefined}
-                rel="noopener"
-                className="icon-link"
-                aria-label={s.label}
-                title={s.label}
-              >
-                {ICONS[s.icon]}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </header>
-    </>
+        </Link>
+        <nav className="nav-icons" aria-label="Main">
+          <Link href="/" className="portal-link">
+            Portal
+          </Link>
+          {EXTERNALS.map((s) => (
+            <a
+              key={s.label}
+              href={s.href}
+              target={s.href.startsWith("http") ? "_blank" : undefined}
+              rel="noopener"
+              className="icon-link"
+              aria-label={s.label}
+              title={s.label}
+            >
+              {ICONS[s.icon]}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
   );
 }
