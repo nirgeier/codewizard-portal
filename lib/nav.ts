@@ -165,6 +165,42 @@ export const tfNav: NavGroup[] = [
   },
 ];
 
+export const aiChampionsNav: NavGroup[] = [
+  {
+    title: "Start",
+    items: [{ label: "Programme Overview", slug: "overview" }],
+  },
+  {
+    title: "Day 1 · Foundations, Copilot & agents",
+    items: [
+      { label: "01 AI Foundations", slug: "01-AI-Foundations" },
+      { label: "02 Prompt Engineering", slug: "02-Prompt-Engineering" },
+      { label: "03 Copilot Tools", slug: "03-Copilot-Tools" },
+      { label: "04 GitHub Copilot", slug: "04-GitHub-Copilot" },
+      { label: "05 AI Agents & Value", slug: "05-AI-Agents-Value" },
+    ],
+  },
+  {
+    title: "Day 2 · Agents & connections",
+    items: [
+      { label: "06 Copilot Studio", slug: "06-Copilot-Studio" },
+      { label: "07 Agent Skills", slug: "07-Agent-Skills" },
+      { label: "08 MCP Connections", slug: "08-MCP-Connections" },
+      { label: "09 Agent Evaluation", slug: "09-Agent-Evaluation" },
+    ],
+  },
+  {
+    title: "Day 3 · Adoption & ROI",
+    items: [
+      { label: "10 Use Cases", slug: "10-Use-Cases" },
+      { label: "11 Impact & ROI", slug: "11-Impact-ROI" },
+      { label: "12 Responsible Use", slug: "12-Responsible-Use" },
+      { label: "13 Adoption & Clinics", slug: "13-Adoption-Clinics" },
+      { label: "14 Capstone", slug: "14-Capstone" },
+    ],
+  },
+];
+
 /** Flat ordered slug list for prev/next pagination. */
 export function flatSlugs(groups: NavGroup[]): string[] {
   const out: string[] = [];

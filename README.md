@@ -35,7 +35,7 @@ vercel/
 │   │                       #   ContentBlocks, InlineCode, LessonTasks, MarkdownBlock,
 │   │                       #   Mermaid, SolutionBody, TasksPageInner
 │   ├── lib/types.ts        # Lesson, Task, ContentBlock, NavLink
-│   └── assets/             # brand logos (codeWizard.png, elbit.png, elbit-white.png)
+│   └── assets/             # brand logos (codeWizard.png)
 ├── sites/
 │   ├── kubernetes-labs/    # Next.js app: app/, components/, lib/, content/, public/
 │   └── ai-copilot/         # Next.js app: app/, components/, lib/, public/

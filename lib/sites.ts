@@ -56,6 +56,18 @@ export const sites: Site[] = [
     repo: "https://github.com/nirgeier/TerraformLabs",
     path: "/terraform-labs",
   },
+  {
+    slug: "ai-champions",
+    name: "AI Champions",
+    title: "Copilot Agent Enablement",
+    subtitle:
+      "3-day enablement for business managers: prompting, Copilot, agents, MCP, ROI and adoption",
+    description:
+      "Turn AI into a practical capability: advanced prompt engineering, Microsoft 365 Copilot, Enterprise ChatGPT, GitHub Copilot, Copilot Studio agents, MCP connections, business use cases, ROI measurement and responsible AI - with guided labs and an AI Champion capstone.",
+    kicker: "14 modules | 3 days | ~60% hands-on",
+    repo: "https://github.com/nirgeier/CodeWizard",
+    path: "/ai-champions",
+  },
 ];
 
 export function getSite(slug: string): Site | undefined {

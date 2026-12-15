@@ -526,6 +526,9 @@ a:hover {
   padding: 14px 24px 0;
   display: flex;
   justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .sidebar-toggle {
@@ -566,6 +569,15 @@ a:hover {
 
 .sidebar-toggle.is-open .sidebar-toggle-icon,
 .course-shell.is-open .sidebar-toggle-icon {
+  color: var(--accent2, #5c6bc0);
+}
+
+/* "Back to course" link rendered next to the All-labs menu toggle */
+.sidebar-home {
+  text-decoration: none;
+}
+
+.sidebar-home .sidebar-toggle-icon {
   color: var(--accent2, #5c6bc0);
 }
 

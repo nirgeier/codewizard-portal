@@ -5,7 +5,6 @@ export interface Logo {
 
 const DEFAULT_LOGOS: Logo[] = [
   { src: "/codeWizard.png", alt: "CodeWizard" },
-  { src: "/elbit.png", alt: "Elbit Systems" },
 ];
 
 export default function LogoButton({ logos = DEFAULT_LOGOS }: { logos?: Logo[] }) {

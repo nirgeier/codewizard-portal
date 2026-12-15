@@ -5,7 +5,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 for site in "$ROOT"/sites/*/; do
   [ -d "$site/public" ] || continue
-  for asset in codeWizard.png elbit.png elbit-white.png; do
+  for asset in codeWizard.png; do
     cp "$ROOT/shared/assets/$asset" "$site/public/$asset"
   done
   echo "synced brand assets -> $site/public"

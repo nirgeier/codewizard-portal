@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: "%s - CodeWizard Academy",
   },
   description:
-    "Hands-on course sites by Nir Geier: Kubernetes Labs, AI/MCP on Kubernetes, and Advanced GitHub Copilot.",
+    "Hands-on course sites by Nir Geier: Kubernetes Labs, Terraform Labs, AI/MCP on Kubernetes, Advanced GitHub Copilot, and Copilot Agent Enablement.",
   icons: { icon: "/assets/images/favicon.png" },
 };
 

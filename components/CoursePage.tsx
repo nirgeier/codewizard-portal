@@ -17,7 +17,11 @@ export function generateCourseStaticParams(prefix: string) {
 }
 
 /** Courses rendered with the flat, sequentially numbered lab list. */
-const FLAT_COURSES = new Set(["kubernetes-labs", "terraform-labs"]);
+const FLAT_COURSES = new Set([
+  "kubernetes-labs",
+  "terraform-labs",
+  "ai-champions",
+]);
 
 export function CoursePage({
   coursePrefix,
@@ -51,11 +55,12 @@ export function CoursePage({
   const renderBody = tasksInline ? stripTasksSection(doc.body) : doc.body;
   const toc = extractToc(renderBody);
 
-  // Flat sidebar: one group, every lab with its unique sequential id.
+  // Flat sidebar: one group, every lab/module with its unique sequential id.
+  const unit = coursePrefix === "ai-champions" ? "Module" : "Lab";
   const navGroups: NavGroup[] = flat
     ? [
         {
-          title: "All labs",
+          title: `All ${unit.toLowerCase()}s`,
           items: flatLabs(coursePrefix).map((lab) => ({
             label: `${lab.id} ${lab.title}`,
             slug: lab.slug,
@@ -70,7 +75,7 @@ export function CoursePage({
         <div className="wrap">
           <span className="kicker">
             {flat
-              ? `Lab ${
+              ? `${unit} ${
                   flatLabs(coursePrefix).find((l) => l.slug === slug)?.id ?? ""
                 } · ${site.name}`
               : site.name}
@@ -83,6 +88,8 @@ export function CoursePage({
           sidebar={
             <SideNav groups={navGroups} coursePrefix={coursePrefix} currentSlug={slug} />
           }
+          homeHref={`/${coursePrefix}`}
+          homeLabel={`Back to ${site.name} main page`}
         >
           <div className="md">
             <Markdown body={renderBody} coursePrefix={coursePrefix} currentSlug={slug} />
