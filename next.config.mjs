@@ -9,6 +9,10 @@ const basePath = ghPages ? "/codewizard-portal" : "";
 const nextConfig = {
   output: "export",
   images: { unoptimized: true },
+  // Isolate the build cache per variant: a warm .next from the other
+  // basePath config makes "next build" fail with
+  // "Invariant: no direct app page entry found for /_not-found".
+  distDir: ghPages ? ".next-ghpages" : ".next",
   // Inline the basePath for client/server code so asset paths (public/ files
   // referenced via next/image unoptimized or plain <img>) can be prefixed -
   // Next does not do this automatically.
