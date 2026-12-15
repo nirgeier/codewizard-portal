@@ -8,14 +8,14 @@ const basePath = ghPages ? "/codewizard-portal" : "";
 
 const nextConfig = {
   // `output: "export"` breaks `next dev` on Next 15.5: the dev server never
-  // writes .next/routes-manifest.json and every request 500s. Export is only
-  // needed for builds, where NODE_ENV is "production".
+  // writes .next/routes-manifest.json and every request 500s. Enable export
+  // only for production builds - the npm build script sets NODE_ENV=production
+  // explicitly so CI runners (which don't set NODE_ENV) export correctly too.
   ...(process.env.NODE_ENV === "production" ? { output: "export" } : {}),
   images: { unoptimized: true },
-  // Isolate the build cache per variant: a warm .next from the other
-  // basePath config makes "next build" fail with
-  // "Invariant: no direct app page entry found for /_not-found".
-  distDir: ghPages ? ".next-ghpages" : ".next",
+  // NOTE: no custom distDir - Next exports to `out/` only with the default
+  // distDir, and the gh-pages workflow publishes ./out. Stale-cache build
+  // failures are handled by the clean-retry in the npm build script.
   // Inline the basePath for client/server code so asset paths (public/ files
   // referenced via next/image unoptimized or plain <img>) can be prefixed -
   // Next does not do this automatically.
