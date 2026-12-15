@@ -3,6 +3,7 @@ import path from "node:path";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import { visit } from "unist-util-visit";
+import { BASE_PATH } from "./asset";
 
 export interface Doc {
   slug: string; // route slug, e.g. "00-VerifyCluster" or "Tasks/Kubernetes-CLI-Tasks"
@@ -176,11 +177,11 @@ export function preprocess(md: string): string {
 
   let text = out.join("\n");
 
-  // Image path normalization
+  // Image path normalization (prefix with basePath so GitHub Pages, which
+  // serves the site under /codewizard-portal, resolves them correctly)
   text = text
-    .replace(/(\.\.\/)+assets\/images\//g, "/assets/images/")
-    .replace(/(^|[( "])assets\/images\//g, "$1/assets/images/")
-    .replace(/\/assets\/images\//g, "/assets/images/");
+    .replace(/(\.\.\/)+assets\/images\//g, `${BASE_PATH}/assets/images/`)
+    .replace(/(^|[( "])assets\/images\//g, `$1${BASE_PATH}/assets/images/`);
 
   return text;
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { flatLabs } from "@/lib/labs";
+import { asset } from "@/lib/asset";
 import "@/components/copilot/copilot-site.css";
 
 export default function AiChampionsIndex() {
@@ -22,7 +23,7 @@ export default function AiChampionsIndex() {
       <section className="hero">
         <div className="wrap">
           <img
-            src="/assets/images/novonordisk.png"
+            src={asset("/assets/images/novonordisk.png")}
             alt="Novo Nordisk"
             style={{ maxHeight: 34, marginBottom: 14 }}
           />

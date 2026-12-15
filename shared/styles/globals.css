@@ -50,7 +50,37 @@ a:hover {
   padding: 0 24px;
 }
 
-/* ===== Header (black bar, like the MkDocs sites) ===== */
+/* ===== Header: full-width logo banner + sticky nav strip ===== */
+.topbar-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+  line-height: 0;
+  padding: 14px 24px;
+}
+
+.topbar-banner .brand-logo-full {
+  display: block;
+  /* Keep the 365x100 logo at a crisp, readable size instead of
+     stretching it across the whole viewport width. */
+  width: auto;
+  height: 72px;
+  max-width: min(100%, 480px);
+}
+
+@media (max-width: 520px) {
+  .topbar-banner {
+    padding: 10px 16px;
+  }
+
+  .topbar-banner .brand-logo-full {
+    height: auto;
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
 .topbar {
   background: #000;
   color: #fff;
@@ -61,36 +91,29 @@ a:hover {
 }
 
 .topbar .wrap {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
-  padding: 10px 24px;
+  padding: 6px 24px;
 }
 
-.topbar .brand {
-  justify-self: start;
+.brand-text {
+  color: #9aa4bd;
+  font-weight: 800;
+  font-size: 0.95rem;
+  white-space: nowrap;
 }
 
-.topbar .nav-icons {
-  justify-self: end;
+.brand-text small {
+  font-weight: 600;
+  color: #6b7590;
 }
 
-.brand-center {
-  display: inline-flex;
-  align-items: center;
-  justify-self: center;
-}
-
-.brand-center .brand-logo {
-  height: 48px;
-  width: auto;
-  border-radius: 10px;
-  transition: transform 0.15s;
-}
-
-.brand-center:hover .brand-logo {
-  transform: scale(1.08);
+@media (max-width: 700px) {
+  .brand-text {
+    display: none;
+  }
 }
 
 .brand {

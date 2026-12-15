@@ -1,22 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-
-const K8S_LOGO = (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 89 89" aria-hidden="true">
-    <path d="M3.136,17.387l0,42.932l42.932,21.467l-42.932,-64.399Z" />
-    <path
-      d="M21.91,8l42.933,64.398l-18.775,9.388l-42.932,-64.399l18.774,-9.387Z"
-      style={{ fillOpacity: 0.5 }}
-    />
-    <path
-      d="M67.535,17.387l-27.262,18.156l21.878,32.818l5.384,2.691l0,-53.665Z"
-    />
-    <path
-      d="M67.535,17.387l0,53.666l18.774,-9.388l0,-53.665l18.774,9.387Z"
-      style={{ fillOpacity: 0.25 }}
-    />
-  </svg>
-);
+import { asset } from "@/lib/asset";
 
 const ICONS = {
   github: (
@@ -88,54 +72,53 @@ const EXTERNALS: { icon: keyof typeof ICONS; href: string; label: string }[] = [
 ];
 
 /**
- * MkDocs-style top bar: colored CodeWizard logo + site name on the left,
- * the portal link and all social icons on the right. Course links live only
- * on the portal page, not in the header.
+ * Portal top bar: the full-width CodeWizard logo banner across the top
+ * (edge to edge), with a slim sticky strip underneath holding the Portal
+ * link and the social icons on the right.
  */
 export function Header() {
   return (
-    <header className="topbar">
-      <div className="wrap">
-        <Link href="/" className="brand" aria-label="CodeWizard Academy portal">
-          <span>
-            CodeWizard Academy
-            <small>by Nir Geier</small>
+    <>
+      <Link
+        href="/"
+        className="topbar-banner"
+        aria-label="CodeWizard Academy portal"
+      >
+        <Image
+          src={asset("/assets/images/codeWizard.png")}
+          alt="CodeWizard Academy - by Nir Geier"
+          width={365}
+          height={100}
+          className="brand-logo-full"
+          unoptimized
+          priority
+        />
+      </Link>
+      <header className="topbar topbar-strip">
+        <div className="wrap">
+          <span className="brand-text">
+            CodeWizard Academy <small>by Nir Geier</small>
           </span>
-        </Link>
-        <Link
-          href="/"
-          className="brand-center"
-          aria-label="CodeWizard Academy portal"
-        >
-          <Image
-            src="/assets/images/codeWizard.png"
-            alt="CodeWizard"
-            width={175}
-            height={48}
-            className="brand-logo"
-            unoptimized
-            priority
-          />
-        </Link>
-        <nav className="nav-icons" aria-label="Main">
-          <Link href="/" className="portal-link">
-            Portal
-          </Link>
-          {EXTERNALS.map((s) => (
-            <a
-              key={s.label}
-              href={s.href}
-              target={s.href.startsWith("http") ? "_blank" : undefined}
-              rel="noopener"
-              className="icon-link"
-              aria-label={s.label}
-              title={s.label}
-            >
-              {ICONS[s.icon]}
-            </a>
-          ))}
-        </nav>
-      </div>
-    </header>
+          <nav className="nav-icons" aria-label="Main">
+            <Link href="/" className="portal-link">
+              Portal
+            </Link>
+            {EXTERNALS.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target={s.href.startsWith("http") ? "_blank" : undefined}
+                rel="noopener"
+                className="icon-link"
+                aria-label={s.label}
+                title={s.label}
+              >
+                {ICONS[s.icon]}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </header>
+    </>
   );
 }

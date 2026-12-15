@@ -6,6 +6,7 @@ import rehypeHighlight from "rehype-highlight";
 import { common } from "lowlight";
 import dockerfile from "highlight.js/lib/languages/dockerfile";
 import { resolveLink } from "@/lib/links";
+import { asset } from "@/lib/asset";
 import rehypeSlugify from "@/lib/rehype-slugify";
 import { CopyablePre } from "@/components/CopyablePre";
 import Mermaid from "@/components/copilot/Mermaid";
@@ -88,7 +89,7 @@ export function Markdown({
           img: ({ src, ...rest }) => {
             let s = typeof src === "string" ? src : "";
             s = s.replace(/^(\.\.\/)+assets\/images\//, "/assets/images/");
-            return <img src={s} loading="lazy" {...rest} />;
+            return <img src={asset(s)} loading="lazy" {...rest} />;
           },
         }}
       >

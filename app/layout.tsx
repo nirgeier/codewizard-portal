@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { asset } from "@/lib/asset";
 
 export const metadata: Metadata = {
   title: {
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   },
   description:
     "Hands-on course sites by Nir Geier: Kubernetes Labs, Terraform Labs, AI/MCP on Kubernetes, Advanced GitHub Copilot, and Copilot Agent Enablement.",
-  icons: { icon: "/assets/images/favicon.png" },
+  icons: { icon: asset("/assets/images/favicon.png") },
 };
 
 export default function RootLayout({
