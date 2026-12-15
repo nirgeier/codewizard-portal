@@ -9,7 +9,8 @@
   ],
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/mirror-nested.mjs",
+    "portal": "./scripts/start-portal.sh",
+    "build": "next build || (echo '[build] Retrying after clean (stale-cache failure)' && rm -rf .next .next-ghpages node_modules/.cache/webpack && next build) && node scripts/mirror-nested.mjs",
     "watch": "node scripts/watch-build.mjs",
     "serve": "node scripts/serve-out.cjs",
     "start": "next start"
