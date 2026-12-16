@@ -68,6 +68,50 @@ export const sites: Site[] = [
     repo: "https://github.com/nirgeier/CodeWizard",
     path: "/ai-champions",
   },
+  {
+    slug: "docker-labs",
+    name: "DockerLabs",
+    title: "Docker Labs",
+    subtitle: "Containers from first image to production-ready composition",
+    description:
+      "A hands-on Docker course: images and containers, writing efficient Dockerfiles, volumes and networks, multi-service composition with Docker Compose, registries, security hardening and a full capstone stack.",
+    kicker: "10 labs | hands-on",
+    repo: "https://github.com/nirgeier/DockerLabs",
+    path: "/docker-labs",
+  },
+  {
+    slug: "ansible-labs",
+    name: "AnsibleLabs",
+    title: "Ansible Labs",
+    subtitle: "Configuration management and automation, from ad-hoc to roles",
+    description:
+      "A hands-on Ansible course: inventories, ad-hoc commands, playbooks with variables and loops, templates and handlers, reusable roles, Vault secrets, dynamic inventory and a capstone automation project.",
+    kicker: "10 labs | hands-on",
+    repo: "https://github.com/nirgeier/AnsibleLabs",
+    path: "/ansible-labs",
+  },
+  {
+    slug: "claude-labs",
+    name: "Claude Labs",
+    title: "Claude Labs",
+    subtitle: "Working with Claude: prompting, Claude Code, the API and MCP",
+    description:
+      "A hands-on course on Claude: effective prompting, Projects and knowledge, Claude Code for development, the Anthropic API, building MCP servers, agent tool use and production patterns.",
+    kicker: "10 lessons | hands-on",
+    repo: "https://github.com/nirgeier/ClaudeLabs",
+    path: "/claude-labs",
+  },
+  {
+    slug: "n8n-labs",
+    name: "n8n Labs",
+    title: "n8n Labs",
+    subtitle: "Workflow automation: nodes, webhooks, AI and production patterns",
+    description:
+      "A hands-on n8n course: installing and running workflows, nodes and triggers, data flow and expressions, HTTP integrations, databases, AI nodes, error handling and deploying automations to production.",
+    kicker: "10 workflows | hands-on",
+    repo: "https://github.com/nirgeier/n8nLabs",
+    path: "/n8n-labs",
+  },
 ];
 
 export function getSite(slug: string): Site | undefined {

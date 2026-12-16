@@ -214,3 +214,118 @@ export function flatSlugs(groups: NavGroup[]): string[] {
   }
   return out;
 }
+
+/* ===== New portal courses: Docker, Ansible, Claude, n8n =====
+ * Flat lab lists, same pattern as tfNav. */
+
+export const dockerNav: NavGroup[] = [
+  {
+    title: "I · Foundations",
+    items: [
+      { label: "01 Images & Containers", slug: "01-Images-Containers" },
+      { label: "02 Dockerfile", slug: "02-Dockerfile" },
+      { label: "03 Running & Networking", slug: "03-Running-Networking" },
+    ],
+  },
+  {
+    title: "II · Data & Composition",
+    items: [
+      { label: "04 Volumes & Storage", slug: "04-Volumes-Storage" },
+      { label: "05 Docker Compose", slug: "05-Docker-Compose" },
+      { label: "06 Multi-Container Apps", slug: "06-Multi-Container-Apps" },
+    ],
+  },
+  {
+    title: "III · Quality & Production",
+    items: [
+      { label: "07 Registries & Publishing", slug: "07-Registries-Publishing" },
+      { label: "08 Security & Best Practices", slug: "08-Security-Best-Practices" },
+      { label: "09 Compose at Scale", slug: "09-Compose-at-Scale" },
+      { label: "10 Capstone", slug: "10-Capstone" },
+    ],
+  },
+];
+
+export const ansibleNav: NavGroup[] = [
+  {
+    title: "I · Foundations",
+    items: [
+      { label: "01 Installation & First Playbook", slug: "01-Installation-First-Playbook" },
+      { label: "02 Inventory & Hosts", slug: "02-Inventory-Hosts" },
+      { label: "03 Ad-Hoc Commands", slug: "03-Ad-Hoc-Commands" },
+    ],
+  },
+  {
+    title: "II · Playbook Building",
+    items: [
+      { label: "04 Variables", slug: "04-Variables" },
+      { label: "05 Conditions & Loops", slug: "05-Conditions-Loops" },
+      { label: "06 Handlers & Templates", slug: "06-Handlers-Templates" },
+    ],
+  },
+  {
+    title: "III · Reuse & Scale",
+    items: [
+      { label: "07 Roles", slug: "07-Roles" },
+      { label: "08 Vault & Secrets", slug: "08-Vault-Secrets" },
+      { label: "09 Dynamic Inventory & Cloud", slug: "09-Dynamic-Inventory-Cloud" },
+      { label: "10 Capstone", slug: "10-Capstone" },
+    ],
+  },
+];
+
+export const claudeNav: NavGroup[] = [
+  {
+    title: "I · Foundations",
+    items: [
+      { label: "01 Claude Basics", slug: "01-Claude-Basics" },
+      { label: "02 Prompting Claude", slug: "02-Prompting-Claude" },
+      { label: "03 Projects & Knowledge", slug: "03-Projects-Knowledge" },
+    ],
+  },
+  {
+    title: "II · Claude at Work",
+    items: [
+      { label: "04 Claude Code", slug: "04-Claude-Code" },
+      { label: "05 Artifacts & Workflows", slug: "05-Artifacts-Workflows" },
+      { label: "06 API Fundamentals", slug: "06-API-Fundamentals" },
+    ],
+  },
+  {
+    title: "III · Advanced",
+    items: [
+      { label: "07 The Model Context Protocol", slug: "07-MCP" },
+      { label: "08 Building MCP Servers", slug: "08-Building-MCP-Servers" },
+      { label: "09 Agents & Tool Use", slug: "09-Agents-Tool-Use" },
+      { label: "10 Production & Capstone", slug: "10-Production-Capstone" },
+    ],
+  },
+];
+
+export const n8nNav: NavGroup[] = [
+  {
+    title: "I · Foundations",
+    items: [
+      { label: "01 Installation & First Workflow", slug: "01-Installation-First-Workflow" },
+      { label: "02 Nodes & Triggers", slug: "02-Nodes-Triggers" },
+      { label: "03 Data Flow & Expressions", slug: "03-Data-Flow-Expressions" },
+    ],
+  },
+  {
+    title: "II · Integration Patterns",
+    items: [
+      { label: "04 HTTP & Webhooks", slug: "04-HTTP-Webhooks" },
+      { label: "05 Databases & Sheets", slug: "05-Databases-Sheets" },
+      { label: "06 AI Nodes", slug: "06-AI-Nodes" },
+    ],
+  },
+  {
+    title: "III · Production",
+    items: [
+      { label: "07 Error Handling & Retries", slug: "07-Error-Handling-Retries" },
+      { label: "08 Sub-workflows & Functions", slug: "08-Sub-workflows-Functions" },
+      { label: "09 Deployment & Scaling", slug: "09-Deployment-Scaling" },
+      { label: "10 Capstone", slug: "10-Capstone" },
+    ],
+  },
+];

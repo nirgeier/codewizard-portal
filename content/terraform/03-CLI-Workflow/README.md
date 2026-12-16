@@ -244,8 +244,7 @@ terraform console                              # interactive expression shell
 
 #### 01. Create and initialize a configuration
 
-Create a project directory with a minimal `null_resource` configuration and
-initialize it.
+Create a project directory with a minimal `null_resource` configuration and initialize it.
 
 #### Scenario:
   ◦ You have an empty directory and want the smallest working setup.

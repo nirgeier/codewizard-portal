@@ -22,6 +22,10 @@ const FLAT_COURSES = new Set([
   "kubernetes-labs",
   "terraform-labs",
   "ai-champions",
+  "docker-labs",
+  "ansible-labs",
+  "claude-labs",
+  "n8n-labs",
 ]);
 
 export function CoursePage({
@@ -57,7 +61,18 @@ export function CoursePage({
   const toc = extractToc(renderBody);
 
   // Flat sidebar: one group, every lab/module with its unique sequential id.
-  const unit = coursePrefix === "ai-champions" ? "Module" : "Lab";
+  const unit =
+    coursePrefix === "ai-champions"
+      ? "Module"
+      : coursePrefix === "docker-labs"
+        ? "Lab"
+        : coursePrefix === "ansible-labs"
+          ? "Lab"
+          : coursePrefix === "claude-labs"
+            ? "Lesson"
+            : coursePrefix === "n8n-labs"
+              ? "Workflow"
+              : "Lab";
   const navGroups: NavGroup[] = flat
     ? [
         {

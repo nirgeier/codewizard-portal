@@ -107,6 +107,11 @@ const CONTENT_DIR: Record<string, string> = {
   "kubernetes-labs": "k8s",
   "ai-course": "ai",
   "terraform-labs": "terraform",
+  "ai-champions": "ai-champions",
+  "docker-labs": "docker",
+  "ansible-labs": "ansible",
+  "claude-labs": "claude",
+  "n8n-labs": "n8n",
 };
 
 /** Read a markdown file and extract its first heading as the title. */
