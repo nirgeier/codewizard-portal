@@ -106,51 +106,36 @@ export function CoursePage({
           )}
         </div>
       </section>
-      {coursePrefix === "terraform-labs" && (
-        <div
-          style={{
-            background: "rgba(121, 134, 231, .14)",
-            borderBottom: "1px solid var(--line)",
-          }}
-        >
-          <div className="wrap" style={{ padding: "10px 24px" }}>
-            <a
-              href="https://killercoda.com/codewizard/scenario/TerraformLabs"
-              target="_blank"
-              rel="noreferrer"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-                fontWeight: 700,
-                fontSize: ".92rem",
-                color: "var(--ink)",
-              }}
-            >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 16 16"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M6.5 3.5h-3v9h9v-3M9.5 3.5h3v3M12.5 3.5 7.5 8.5"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              Run this lab interactively on Killercoda
-            </a>
-          </div>
-        </div>
-      )}
       <div className="lab-layout">
         <CourseShell
           sidebar={
             <SideNav groups={navGroups} coursePrefix={coursePrefix} currentSlug={slug} />
+          }
+          extra={
+            coursePrefix === "terraform-labs" ? (
+              <a
+                className="sidebar-toggle"
+                href="https://killercoda.com/codewizard/scenario/TerraformLabs"
+                target="_blank"
+                rel="noreferrer"
+                title="Run this lab interactively on Killercoda"
+              >
+                <span className="sidebar-toggle-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M6.5 3.5h-3v9h9v-3M9.5 3.5h3v3M12.5 3.5 7.5 8.5"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="sidebar-toggle-label">
+                  Run this lab interactively on Killercoda
+                </span>
+              </a>
+            ) : undefined
           }
           homeHref={`/${coursePrefix}`}
           homeLabel={`Back to ${site.name} main page`}

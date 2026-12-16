@@ -12,17 +12,23 @@ export function CourseShell({
   sidebar,
   homeHref,
   homeLabel = "Back to course main page",
+  extra,
 }: {
   children: React.ReactNode;
   sidebar: React.ReactNode;
   /** Link back to the course main page, rendered next to the labs menu. */
   homeHref?: string;
   homeLabel?: string;
+  /** Optional action rendered to the left of the labs menu (e.g. a CTA link). */
+  extra?: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className={`course-shell${open ? " is-open" : ""}`}>
-      <div className="sidebar-row">
+    <div
+      className={`course-shell${open ? " is-open" : ""}${extra ? " has-extra" : ""}`}
+    >
+      <div className={`sidebar-row${extra ? " has-extra" : ""}`}>
+        {extra}
         <button
           type="button"
           className="sidebar-toggle"

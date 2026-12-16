@@ -550,6 +550,21 @@ a:hover {
   flex-wrap: wrap;
 }
 
+/* Row with a CTA (Terraform course): actions sit above the fixed TOC panel */
+.sidebar-row.has-extra {
+  justify-content: flex-end;
+  /* Keep the actions visible while scrolling, pinned under the sticky topbar */
+  position: sticky;
+  top: 61px;
+  z-index: 40;
+  background: var(--bg);
+}
+
+.course-shell.has-extra .lab-toc {
+  top: 262px;
+  max-height: calc(100vh - 292px);
+}
+
 .sidebar-toggle {
   display: inline-flex;
   align-items: center;
