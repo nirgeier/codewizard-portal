@@ -76,38 +76,22 @@ export function CoursePage({
         <div className="wrap">
           {coursePrefix === "terraform-labs" ? (
             /* One aligned row: logo, rounded lab pill, then the white title. */
-            <>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 12,
-                  flexWrap: "wrap",
-                }}
-              >
-                <TerraformLogo size={28} />
-                <span className="kicker" style={{ margin: 0 }}>
-                  {unit}{" "}
-                  {flatLabs(coursePrefix).find((l) => l.slug === slug)?.id ?? ""}{" "}
-                  · {site.name}
-                </span>
-                <h1 style={{ fontSize: "1.7rem", margin: 0 }}>{doc.title}</h1>
-              </div>
-              <a
-                className="chip"
-                href="https://killercoda.com/codewizard/scenario/TerraformLabs"
-                target="_blank"
-                rel="noreferrer"
-                style={{
-                  display: "inline-block",
-                  marginTop: 14,
-                  color: "#fff",
-                  textDecoration: "none",
-                }}
-              >
-                Run this lab interactively on Killercoda
-              </a>
-            </>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 12,
+                flexWrap: "wrap",
+              }}
+            >
+              <TerraformLogo size={28} />
+              <span className="kicker" style={{ margin: 0 }}>
+                {unit}{" "}
+                {flatLabs(coursePrefix).find((l) => l.slug === slug)?.id ?? ""}{" "}
+                · {site.name}
+              </span>
+              <h1 style={{ fontSize: "1.7rem", margin: 0 }}>{doc.title}</h1>
+            </div>
           ) : (
             <>
               <span className="kicker">
@@ -122,6 +106,47 @@ export function CoursePage({
           )}
         </div>
       </section>
+      {coursePrefix === "terraform-labs" && (
+        <div
+          style={{
+            background: "rgba(121, 134, 231, .14)",
+            borderBottom: "1px solid var(--line)",
+          }}
+        >
+          <div className="wrap" style={{ padding: "10px 24px" }}>
+            <a
+              href="https://killercoda.com/codewizard/scenario/TerraformLabs"
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                fontWeight: 700,
+                fontSize: ".92rem",
+                color: "var(--ink)",
+              }}
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M6.5 3.5h-3v9h9v-3M9.5 3.5h3v3M12.5 3.5 7.5 8.5"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              Run this lab interactively on Killercoda
+            </a>
+          </div>
+        </div>
+      )}
       <div className="lab-layout">
         <CourseShell
           sidebar={
