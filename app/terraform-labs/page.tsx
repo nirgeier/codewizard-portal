@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { flatLabs } from "@/lib/labs";
-import { tfTasksForLab } from "@/lib/terraform-tasks";
 import { TerraformLogo } from "@/components/TerraformLogo";
 import "@/components/copilot/copilot-site.css";
 
@@ -96,13 +95,9 @@ export default function TerraformIndex() {
           <h2>All labs</h2>
           <div className="grid">
             {labs.map((lab) => {
-              const track = tfTasksForLab(lab.slug);
               return (
                 <div className="card" key={lab.slug}>
-                  <div className="meta">
-                    Lab {lab.id}
-                    {track ? ` · ${track.tasks.length} tasks` : ""}
-                  </div>
+                  <div className="meta">Lab {lab.id}</div>
                   <h3>
                     <Link href={`/terraform-labs/${lab.slug}`}>{lab.title}</Link>
                   </h3>
