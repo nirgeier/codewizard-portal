@@ -2,6 +2,26 @@
 
 import { useEffect, useId, useState } from "react";
 
+/**
+ * Remove mermaid's "neo" look effects from a rendered diagram: the grey
+ * node drop-shadow and the gradient node stroke. Both are applied through
+ * the SVG's inline <style> (data-look="neo" rules) or a filter attribute,
+ * so a plain CSS override is not enough - the rules are stripped here.
+ */
+export function stripMermaidEffects(svg: string): string {
+  return svg
+    // attribute filters: filter="url(#mmd-...-drop-shadow)"
+    .replace(/ filter="url\(#mmd-[^"]*-drop-shadow[^"]*\)"/g, "")
+    .replace(/ filter="url\(#mmd-[^"]*-gradient\)"/g, "")
+    // inline <style> rules: the neo-look filter / gradient stroke.
+    // drop-shadow(...) contains nested parens (rgba(...)), so match up to
+    // the closing paren followed by the rule's semicolon.
+    .replace(/filter:\s*drop-shadow\((?:[^()]|\([^()]*\))*\)\s*;/g, "")
+    .replace(/stroke:\s*url\(#mmd-[^)]*-gradient\)\s*;/g, "")
+    // drop the now-unused filter definitions from <defs>
+    .replace(/<filter id="mmd-[^"]*"[^>]*>[\s\S]*?<\/filter>/g, "");
+}
+
 export default function Mermaid({
   code,
   theme = "dark",
@@ -50,7 +70,8 @@ export default function Mermaid({
           mermaid.initialize({ startOnLoad: false, theme: "neutral" });
         }
         const rendered = await mermaid.render(`mmd-${id}`, code);
-        if (!cancelled) setSvg(rendered.svg);
+        if (!cancelled)
+          setSvg(stripMermaidEffects(rendered.svg));
       } catch {
         if (!cancelled) setError(true);
       }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { flatLabs } from "@/lib/labs";
 import { tfTasksForLab } from "@/lib/terraform-tasks";
+import { TerraformLogo } from "@/components/TerraformLogo";
 import "@/components/copilot/copilot-site.css";
 
 export default function TerraformIndex() {
@@ -22,8 +23,17 @@ export default function TerraformIndex() {
       <section className="hero">
         <div className="wrap">
           <div className="kicker">TerraformLabs · The complete lab series</div>
-          <h1>
-            Learn <em>Terraform</em> by doing
+          <h1
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 12,
+            }}
+          >
+            <TerraformLogo />
+            <span>
+              Learn <em>Terraform</em> by doing
+            </span>
           </h1>
           <p>
             {labs.length} hands-on labs covering Terraform in depth: the CLI
@@ -39,6 +49,23 @@ export default function TerraformIndex() {
                 {c}
               </span>
             ))}
+          </div>
+          <div style={{ marginTop: 18 }}>
+            <a
+              className="chip"
+              href="https://killercoda.com/codewizard/scenario/TerraformLabs"
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                display: "inline-block",
+                color: "#fff",
+                textDecoration: "none",
+                fontSize: ".95rem",
+                padding: "8px 16px",
+              }}
+            >
+              Run the labs interactively on Killercoda
+            </a>
           </div>
         </div>
       </section>

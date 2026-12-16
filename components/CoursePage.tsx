@@ -10,6 +10,7 @@ import { LessonTasks } from "@/components/copilot/LessonTasks";
 import { getSite } from "@/lib/sites";
 import type { TaskTrack } from "@/lib/k8s-tasks";
 import { stripTasksSection } from "@/lib/terraform-tasks";
+import { TerraformLogo } from "@/components/TerraformLogo";
 import "@/components/copilot/copilot-site.css";
 
 export function generateCourseStaticParams(prefix: string) {
@@ -73,14 +74,52 @@ export function CoursePage({
     <>
       <section className="hero" style={{ padding: "26px 0 20px" }}>
         <div className="wrap">
-          <span className="kicker">
-            {flat
-              ? `${unit} ${
-                  flatLabs(coursePrefix).find((l) => l.slug === slug)?.id ?? ""
-                } · ${site.name}`
-              : site.name}
-          </span>
-          <h1 style={{ fontSize: "1.7rem", margin: 0 }}>{doc.title}</h1>
+          {coursePrefix === "terraform-labs" ? (
+            /* One aligned row: logo, rounded lab pill, then the white title. */
+            <>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 12,
+                  flexWrap: "wrap",
+                }}
+              >
+                <TerraformLogo size={28} />
+                <span className="kicker" style={{ margin: 0 }}>
+                  {unit}{" "}
+                  {flatLabs(coursePrefix).find((l) => l.slug === slug)?.id ?? ""}{" "}
+                  · {site.name}
+                </span>
+                <h1 style={{ fontSize: "1.7rem", margin: 0 }}>{doc.title}</h1>
+              </div>
+              <a
+                className="chip"
+                href="https://killercoda.com/codewizard/scenario/TerraformLabs"
+                target="_blank"
+                rel="noreferrer"
+                style={{
+                  display: "inline-block",
+                  marginTop: 14,
+                  color: "#fff",
+                  textDecoration: "none",
+                }}
+              >
+                Run this lab interactively on Killercoda
+              </a>
+            </>
+          ) : (
+            <>
+              <span className="kicker">
+                {flat
+                  ? `${unit} ${
+                      flatLabs(coursePrefix).find((l) => l.slug === slug)?.id ?? ""
+                    } · ${site.name}`
+                  : site.name}
+              </span>
+              <h1 style={{ fontSize: "1.7rem", margin: 0 }}>{doc.title}</h1>
+            </>
+          )}
         </div>
       </section>
       <div className="lab-layout">
@@ -132,6 +171,19 @@ export function CoursePage({
           {toc.length > 0 && (
             <aside className="lab-toc" aria-label="On this page">
               <div className="lab-toc-title">On this page</div>
+              <Link className="lab-toc-back" href={`/${coursePrefix}`}>
+                <span className="sidebar-toggle-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M8 2L2 7h2v6h3.5v-4h1v4H12V7h2L8 2z"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                Back to course
+              </Link>
               <ol>
                 {toc.map((entry) => (
                   <li key={entry.id}>

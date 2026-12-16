@@ -5,21 +5,28 @@ import rehypeRaw from "rehype-raw";
 import rehypeHighlight from "rehype-highlight";
 import { common } from "lowlight";
 import dockerfile from "highlight.js/lib/languages/dockerfile";
+import { hclGrammar } from "@/lib/hcl-language";
 import { resolveLink } from "@/lib/links";
 import { asset } from "@/lib/asset";
 import rehypeSlugify from "@/lib/rehype-slugify";
 import { CopyablePre } from "@/components/CopyablePre";
+import { MdTabs } from "@/components/MdTabs";
 import Mermaid from "@/components/copilot/Mermaid";
 
 /**
- * Languages for rehype-highlight: the lowlight common set plus Dockerfile,
- * which the content uses via ```dockerfile fences. Registered under both
- * spellings so "dockerfile" and "Dockerfile" fences both highlight.
+ * Languages for rehype-highlight: the lowlight common set plus Dockerfile
+ * and HCL, which the content uses via ```dockerfile / ```hcl fences.
+ * Registered under both spellings so "dockerfile" and "Dockerfile" fences
+ * both highlight.
  */
 const highlightLanguages = {
   ...common,
   dockerfile,
   Dockerfile: dockerfile,
+  hcl: hclGrammar,
+  Hcl: hclGrammar,
+  tf: hclGrammar,
+  terraform: hclGrammar,
 };
 
 /** Flatten react children to text (for extracting mermaid source). */
@@ -55,6 +62,33 @@ export function Markdown({
           [rehypeHighlight, { detect: true, languages: highlightLanguages }],
         ]}
         components={{
+          div: ({ className, children, node: _node, ...rest }) => {
+            const cls = Array.isArray(className) ? className.join(" ") : className ?? "";
+            if (cls.split(/\s+/).includes("md-tabs")) {
+              return <MdTabs>{children}</MdTabs>;
+            }
+            // Admonition card: lib/md.ts already converted the body to
+            // HTML (fenced code highlighted with the same palette), so we
+            // only need to add the title and pass the HTML through.
+            const admTitle =
+              typeof (rest as Record<string, unknown>)["data-admonition-title"] === "string"
+                ? ((rest as Record<string, unknown>)["data-admonition-title"] as string)
+                : undefined;
+            if (admTitle !== undefined) {
+              const { "data-admonition-title": _t, ...divRest } = rest as Record<string, unknown>;
+              return (
+                <div className={cls} {...divRest}>
+                  <div className="admonition-title">{admTitle}</div>
+                  <div className="admonition-body">{children}</div>
+                </div>
+              );
+            }
+            return (
+              <div className={className} {...rest}>
+                {children}
+              </div>
+            );
+          },
           pre: ({ node: _node, children, ...rest }) => {
             // ```mermaid fences render as diagrams instead of code blocks
             const code = Array.isArray(children) ? children[0] : children;
@@ -72,7 +106,7 @@ export function Markdown({
             }
             return <CopyablePre {...rest}>{children}</CopyablePre>;
           },
-          a: ({ href, children, ...rest }) => {
+          a: ({ href, children, node: _node, ...rest }) => {
             const resolved = href ? resolveLink(href, coursePrefix, currentSlug) : href;
             const external = /^https?:/.test(resolved ?? "");
             return (
@@ -86,7 +120,7 @@ export function Markdown({
               </a>
             );
           },
-          img: ({ src, ...rest }) => {
+          img: ({ src, node: _node, ...rest }) => {
             let s = typeof src === "string" ? src : "";
             s = s.replace(/^(\.\.\/)+assets\/images\//, "/assets/images/");
             return <img src={asset(s)} loading="lazy" {...rest} />;

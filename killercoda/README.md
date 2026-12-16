@@ -1,7 +1,7 @@
-# Codewizard Terraform Labs — KillerCoda Scenario
+# Codewizard Terraform Labs - KillerCoda Scenario
 
 KillerCoda scenario environment for the Codewizard Terraform Labs course
-(labs 00–22 of `content/terraform`).
+(labs 01-35 of `content/terraform`).
 
 ## Contents
 
@@ -26,6 +26,15 @@ killercoda/
     ├── index.json          # KillerCoda scenario definition
     ├── verify-step-01.sh   # Run-hook executed when the scenario starts
     └── step-*.md           # Scenario step texts
+
+killercoda/scenario-lab-03/       # NEW: Lab 03 (CLI Workflow) scenario
+├── index.json              # KillerCoda scenario definition (7 steps)
+├── Dockerfile              # terraform 1.9 + bash + null/kubernetes plugin cache
+├── docker-compose.yml      # Local run of the scenario image
+├── prewarm.tf              # Provider declarations used to fill the cache
+├── run-hook.sh             # Run-hook executed when the scenario starts
+├── workspace/main.tf       # Starter configuration in ~/lab-03
+└── step-*.md               # Scenario step texts (one per hands-on task)
 ```
 
 ## Build locally
@@ -38,6 +47,19 @@ docker compose exec terraform-labs terraform version
 
 # Semaphore UI is then reachable at http://localhost:3000
 # (create an admin user inside the UI on first run)
+```
+
+## Lab 03 scenario
+
+```bash
+cd killercoda/scenario-lab-03
+docker compose build
+docker compose up -d
+docker compose exec terraform-lab-03 terraform version
+
+# Run the full loop the scenario teaches:
+docker compose exec terraform-lab-03 \
+  bash -c "cd /root/lab-03 && terraform init && terraform apply -auto-approve && terraform destroy -auto-approve"
 ```
 
 ## Deploy to KillerCoda

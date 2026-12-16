@@ -2,7 +2,6 @@
   "title": "Codewizard Terraform Labs",
   "description": "Hands-on Terraform course: install, CLI workflow, providers, variables, state and the Kubernetes/Helm providers.",
   "details": {
-    "time": "24 hours over 3 days",
     "skills": [
       "Terraform",
       "Infrastructure as Code",

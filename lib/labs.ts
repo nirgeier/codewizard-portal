@@ -79,8 +79,8 @@ export function flatLabs(
       return a.slug.localeCompare(b.slug);
     });
 
-  return numbered.map((d, i) => ({
-    id: String(i + 1).padStart(2, "0"),
+  return numbered.map((d) => ({
+    id: d.source,
     slug: d.slug,
     title: d.title,
     source: d.source,

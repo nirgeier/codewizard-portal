@@ -1,0 +1,16 @@
+# Local run of the Lab 03 KillerCoda scenario image.
+#
+#   docker compose up -d          # start the scenario container
+#   docker compose exec terraform-lab-03 bash   # drop into the shell
+#   docker compose down
+
+services:
+  terraform-lab-03:
+    build: .
+    image: codewizard/terraform-lab-03:latest
+    container_name: terraform-lab-03
+    stdin_open: true
+    tty: true
+    # The base image's entrypoint is `terraform`; use bash for the lab shell.
+    entrypoint: ["bash"]
+    working_dir: /root/lab-03

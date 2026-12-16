@@ -2,8 +2,96 @@ import fs from "node:fs";
 import path from "node:path";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
+import remarkGfm from "remark-gfm";
+import { toHast } from "mdast-util-to-hast";
 import { visit } from "unist-util-visit";
+import { createLowlight } from "lowlight";
+import dockerfile from "highlight.js/lib/languages/dockerfile";
+import { common } from "lowlight";
+import { hclGrammar } from "./hcl-language";
 import { BASE_PATH } from "./asset";
+
+/**
+ * Highlighter for code fences inside admonition bodies. Same language set
+ * as components/Markdown.tsx (lowlight common + Dockerfile + HCL), so
+ * notes and regular code blocks share one palette.
+ */
+const admonitionLowlight = createLowlight({
+  ...common,
+  dockerfile,
+  Dockerfile: dockerfile,
+  hcl: hclGrammar,
+  Hcl: hclGrammar,
+  tf: hclGrammar,
+  terraform: hclGrammar,
+});
+
+/** Escape text for use inside HTML. */
+function esc(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/** Minimal hast node -> HTML string serializer (hast-util-to-html is not
+ *  installed; this covers the shapes lowlight.highlight() returns). */
+interface HastNode {
+  type: string;
+  value?: string;
+  tagName?: string;
+  properties?: Record<string, unknown>;
+  children?: HastNode[];
+}
+
+function hastToHtml(node: HastNode): string {
+  if (node.type === "text") return esc(node.value ?? "");
+  const tag = node.tagName ?? "span";
+  const props = node.properties ?? {};
+  let attrs = "";
+  if (Array.isArray(props.className)) {
+    attrs += ` class="${(props.className as string[]).map(esc).join(" ")}"`;
+  }
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "className") continue;
+    if (typeof v === "string" || typeof v === "number") attrs += ` ${k}="${esc(String(v))}"`;
+  }
+  const children = (node.children ?? []).map(hastToHtml).join("");
+  return `<${tag}${attrs}>${children}</${tag}>`;
+}
+
+/**
+ * Convert an admonition body (plain markdown, already dedented) to HTML.
+ * The body is parsed with the same remark pipeline as the main renderer
+ * (GFM), so bullets, bold, inline code and links all render correctly;
+ * fenced code blocks are highlighted with lowlight using the same palette
+ * as the main pipeline. This runs at build time so react-markdown never
+ * has to parse markdown inside raw HTML.
+ */
+function admonitionBodyToHtml(body: string): string {
+  const tree = unified().use(remarkParse).use(remarkGfm).parse(body);
+  const hast = toHast(tree) as unknown as HastNode;
+  // Highlight fenced code blocks inside the note, same as rehype-highlight
+  // does for regular code fences.
+  visit(hast as never, "element", (rawNode) => {
+    const node = rawNode as unknown as HastNode;
+    if (node.tagName !== "code") return;
+    const classes = (node.properties?.className as string[] | undefined) ?? [];
+    const lang = classes.find((c) => c.startsWith("language-"))?.slice("language-".length);
+    if (!lang) return;
+    const codeNode = node.children?.find((c) => c.type === "text");
+    const code = codeNode?.value ?? "";
+    try {
+      const result = admonitionLowlight.highlight(lang, code) as unknown as HastNode;
+      node.children = result.children ?? [];
+      node.properties = { ...node.properties, className: ["hljs", ...classes] };
+    } catch {
+      // unknown language - leave the code block unhighlighted
+    }
+  });
+  return (hast.children ?? []).map(hastToHtml).join("\n");
+}
 
 export interface Doc {
   slug: string; // route slug, e.g. "00-VerifyCluster" or "Tasks/Kubernetes-CLI-Tasks"
@@ -109,8 +197,10 @@ export function getDoc(prefix: string, slug: string): Doc | undefined {
 /* ===== Markdown preprocessing =====
  * Converts MkDocs Material extensions used in the original sites into
  * plain markdown that react-markdown can render:
- *   - admonitions:  !!! note "Title"  ->  blockquote with bold title
- *   - tabbed sets:  === "label"       ->  bold label + dedented block
+ *   - admonitions:  !!! kind "Title"  ->  card div (.admonition, styled in
+ *                                        components/copilot/copilot-site.css)
+ *   - tabbed sets:  === "label"       ->  md-tabs divs (rendered as real
+ *                                        tabs by components/MdTabs.tsx)
  *   - grid cards:   <div class="grid cards" markdown> ... </div>
  *   - image paths:  assets/images/X   ->  /assets/images/X
  */
@@ -130,33 +220,74 @@ export function preprocess(md: string): string {
       const block: string[] = [];
       i++;
       while (i < lines.length && (lines[i].trim() === "" || leading(lines[i]) > indent)) {
-        block.push(dedent(lines[i], indent + 4));
+        const bl = lines[i];
+        const blIndent = leading(bl);
+        const blText = bl.trim();
+        // Fenced code blocks inside the admonition body are re-emitted
+        // with their fence language preserved so the renderer highlights
+        // them; everything else is dedented as plain markdown.
+        const fenceOpen = blIndent > indent && /^```+\w/.test(blText);
+        const fenceClose =
+          blIndent > indent && /^```+\s*$/.test(blText) && block.some((x) => /^```+/.test(x.trim()));
+        if (fenceOpen || fenceClose) {
+          // Keep the fence lines verbatim (un-indented) - the HTML
+          // converter below turns them into highlighted <pre> blocks.
+          block.push(blText);
+        } else {
+          block.push(dedent(bl, indent + 4));
+        }
         i++;
       }
-      out.push(`> **${title}**`);
-      out.push(">");
-      for (const b of block.join("\n").split("\n")) out.push(`> ${b}`.trimEnd());
+      // Render as a card: the marker div carries its title in a data
+      // attribute; its body is converted to HTML here (fenced code is
+      // highlighted with the same palette as the main pipeline) so it
+      // survives react-markdown's HTML handling. Markdown.tsx renders
+      // the card: title + highlighted body.
+      const bodyHtml = admonitionBodyToHtml(block.join("\n"));
+      out.push(`<div class="admonition admonition-${kind}" data-admonition-title="${title}">`);
+      out.push(bodyHtml);
+      out.push("</div>");
       out.push("");
       continue;
     }
 
-    // Tabbed set: === "label"
+    // Tabbed set: === "label"  ->  <div class="md-tabs">, one md-tab per label
     const tab = line.match(/^\s*===\s+"([^"]+)"\s*$/);
     if (tab) {
       const indent = line.indexOf("===");
-      const block: string[] = [];
-      i++;
-      while (
-        i < lines.length &&
-        (lines[i].trim() === "" || leading(lines[i]) > indent || lines[i].trim().startsWith("==="))
-      ) {
-        if (lines[i].trim().startsWith("===")) break;
-        block.push(dedent(lines[i], indent + 4));
+      const labels: string[] = [];
+      const panels: string[] = [];
+      while (i < lines.length) {
+        const m = lines[i].match(/^\s*===\s+"([^"]+)"\s*$/);
+        if (!m || lines[i].indexOf("===") !== indent) break;
         i++;
+        const block: string[] = [];
+        while (i < lines.length) {
+          const l = lines[i];
+          if (l.trim() === "") {
+            block.push("");
+            i++;
+            continue;
+          }
+          if (leading(l) > indent) {
+            block.push(dedent(l, indent + 4));
+            i++;
+            continue;
+          }
+          break;
+        }
+        labels.push(m[1]);
+        panels.push(block.join("\n").trim());
       }
-      out.push(`**${tab[1]}**`);
-      out.push("");
-      out.push(block.join("\n").trim());
+      out.push(`<div class="md-tabs">`);
+      labels.forEach((label, idx) => {
+        out.push(`<div class="md-tab" aria-label="${label.replace(/"/g, "&quot;")}">`);
+        out.push("");
+        out.push(panels[idx]);
+        out.push("");
+        out.push(`</div>`);
+      });
+      out.push(`</div>`);
       out.push("");
       continue;
     }

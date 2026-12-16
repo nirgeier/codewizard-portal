@@ -1367,6 +1367,30 @@ a:hover {
   margin-bottom: 10px;
 }
 
+.lab-toc-back {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 10px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.84rem;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.lab-toc-back:hover {
+  color: #8fd0ff;
+  border-color: #8fd0ff;
+}
+
+.lab-toc-back svg {
+  flex: 0 0 auto;
+}
+
 .lab-toc ol {
   list-style: none;
   margin: 0;
@@ -1454,4 +1478,57 @@ a:hover {
 .mermaid-loading {
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+/* Markdown tab sets (MkDocs === "label" groups, rendered by MdTabs) */
+.md-tabs {
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card);
+}
+
+.md-tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 8px 0;
+  background: var(--navy2);
+  border-bottom: 1px solid var(--line);
+}
+
+.md-tab-btn {
+  border: 1px solid transparent;
+  border-bottom: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 7px 13px;
+  border-radius: 8px 8px 0 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.md-tab-btn:hover {
+  color: #fff;
+}
+
+.md-tab-btn.active {
+  background: var(--card);
+  color: var(--accent);
+  border-color: var(--line);
+}
+
+.md-tabs [role="tabpanel"] {
+  padding: 2px 16px 6px;
+}
+
+.md-tabs [role="tabpanel"] > :first-child {
+  margin-top: 12px;
+}
+
+.md-tabs [role="tabpanel"] > :last-child {
+  margin-bottom: 12px;
 }

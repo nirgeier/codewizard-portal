@@ -24,6 +24,24 @@
 .copilot-course .md pre code{background:transparent;padding:0;font-size:.86rem;color:#24292f}
 .copilot-course .md a{color:var(--accent)}
 .copilot-course .md blockquote{border-left:4px solid var(--accent);background:var(--mist);border-radius:0 10px 10px 0;padding:10px 16px;margin:16px 0}
+
+/* ===== admonitions: !!! kind notes render as cards ===== */
+.copilot-course .md .admonition{margin:16px 0;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:12px 16px;background:#F4F8FC;box-shadow:0 2px 8px rgba(10,26,51,.05)}
+.copilot-course .md .admonition > :first-child{margin-top:0}
+.copilot-course .md .admonition > :last-child{margin-bottom:0}
+.copilot-course .md .admonition-title{font-weight:700;color:var(--navy);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.copilot-course .md .admonition-title::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue);flex-shrink:0}
+.copilot-course .md .admonition-note{border-left-color:var(--blue);background:#EEF3F8}
+.copilot-course .md .admonition-tip{border-left-color:#2E9E6B;background:#EDF8F1}
+.copilot-course .md .admonition-tip .admonition-title::before{background:#2E9E6B}
+.copilot-course .md .admonition-info{border-left-color:#3B82C4;background:#EDF4FB}
+.copilot-course .md .admonition-info .admonition-title::before{background:#3B82C4}
+.copilot-course .md .admonition-warning{border-left-color:#D97706;background:#FDF4E7}
+.copilot-course .md .admonition-warning .admonition-title{color:#92400E}
+.copilot-course .md .admonition-warning .admonition-title::before{background:#D97706}
+.copilot-course .md .admonition-danger{border-left-color:#DC2626;background:#FDECEC}
+.copilot-course .md .admonition-danger .admonition-title{color:#991B1B}
+.copilot-course .md .admonition-danger .admonition-title::before{background:#DC2626}
 /* Light sidebar + pager */
 .copilot-course .sidenav .group-title{color:var(--navy)}
 .copilot-course .sidenav a{color:var(--muted)}

@@ -1,0 +1,31 @@
+# Lab 03 (CLI Workflow) - run the whole lab inside Docker.
+#
+#   docker compose run --rm terraform     # interactive shell in the image
+#   docker compose run --rm verify        # verify the installation
+#
+# The image pre-caches the null + kubernetes provider plugins, so
+# `terraform init` works without any further downloads.
+
+services:
+  terraform:
+    build: .
+    image: terraform-lab-02
+    container_name: terraform-lab-02
+    stdin_open: true
+    tty: true
+    # The base image's entrypoint is `terraform`; use bash for the lab shell.
+    entrypoint: ["bash"]
+    working_dir: /lab
+    volumes:
+      # Work on the lab copy from the host so files persist.
+      - ./lab:/lab
+
+  verify:
+    build: .
+    image: terraform-lab-02
+    container_name: terraform-lab-02-verify
+    working_dir: /lab
+    volumes:
+      - ./lab:/lab:ro
+      - ./verify-install.sh:/usr/local/bin/verify-install.sh:ro
+    entrypoint: ["bash", "/usr/local/bin/verify-install.sh"]
