@@ -64,10 +64,10 @@ In this lab we will learn how to manage application configuration in Kubernetes 
 
 ```sh
 # If the namespace already exists and contains data from previous steps, let's clean it
-kubectl delete namespace codewizard --ignore-not-found
+kubectl delete namespace Matrix --ignore-not-found
 
-# Create the desired namespace [codewizard]
-kubectl create namespace codewizard
+# Create the desired namespace [Matrix]
+kubectl create namespace Matrix
 ```
 
 !!! warning "Note"
@@ -181,17 +181,17 @@ In this step we will deploy the container with environment variables defined **d
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: codewizard-secrets
-  namespace: codewizard
+  name: Matrix-secrets
+  namespace: Matrix
 spec:
   replicas: 1
   selector:
     matchLabels:
-      name: codewizard-secrets
+      name: Matrix-secrets
   template:
     metadata:
       labels:
-        name: codewizard-secrets
+        name: Matrix-secrets
     spec:
       containers:
         - name: secrets
@@ -212,11 +212,11 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: codewizard-secrets
-  namespace: codewizard
+  name: Matrix-secrets
+  namespace: Matrix
 spec:
   selector:
-    name: codewizard-secrets
+    name: Matrix-secrets
   ports:
     - protocol: TCP
       port: 5000
@@ -237,11 +237,11 @@ kubectl apply -f resources/variables-from-yaml.yaml
 
 ```sh
 # Get the pod name
-kubectl get pods -n codewizard
+kubectl get pods -n Matrix
 
 # Test the response directly from the pod (no need for a separate container)
-kubectl exec -it -n codewizard \
-  $(kubectl get pod -n codewizard -l name=codewizard-secrets -o jsonpath='{.items[0].metadata.name}') \
+kubectl exec -it -n Matrix \
+  $(kubectl get pod -n Matrix -l name=Matrix-secrets -o jsonpath='{.items[0].metadata.name}') \
   -- sh -c "curl -s localhost:5000"
 
 # Expected response:
@@ -252,7 +252,7 @@ kubectl exec -it -n codewizard \
 !!! info "Why not use the Service?"
     The Service makes the app accessible to other pods in the cluster. For quick testing, we can `exec` into the pod directly.
 
-    In a real environment you would use the service DNS name: `codewizard-secrets.codewizard.svc.cluster.local:5000`
+    In a real environment you would use the service DNS name: `Matrix-secrets.Matrix.svc.cluster.local:5000`
 
 ---
 
@@ -267,14 +267,14 @@ Now let's externalize the configuration into proper Kubernetes resources.
 #   Key   = TOKEN
 #   Value = Hard-To-Guess3
 kubectl create secret generic token \
-  -n codewizard \
+  -n Matrix \
   --from-literal=TOKEN=Hard-To-Guess3
 
 # Create the config map (imperative)
 #   Key   = LANGUAGE
 #   Value = English
 kubectl create configmap language \
-  -n codewizard \
+  -n Matrix \
   --from-literal=LANGUAGE=English
 ```
 
@@ -284,13 +284,13 @@ kubectl create configmap language \
 
 ```sh
 # List secrets and config maps
-kubectl get secrets,cm -n codewizard
+kubectl get secrets,cm -n Matrix
 
 # View the secret details (note: data is Base64-encoded)
-kubectl describe secret token -n codewizard
+kubectl describe secret token -n Matrix
 
 # View the config map details (note: data is plain text)
-kubectl describe cm language -n codewizard
+kubectl describe cm language -n Matrix
 ```
 
 ---
@@ -301,10 +301,10 @@ Secrets are stored as Base64-encoded strings. To view the actual value:
 
 ```sh
 # Get the raw Base64 value
-kubectl get secret token -n codewizard -o jsonpath='{.data.TOKEN}'
+kubectl get secret token -n Matrix -o jsonpath='{.data.TOKEN}'
 
 # Decode it
-kubectl get secret token -n codewizard -o jsonpath='{.data.TOKEN}' | base64 -d
+kubectl get secret token -n Matrix -o jsonpath='{.data.TOKEN}' | base64 -d
 # Output: Hard-To-Guess3
 ```
 
@@ -354,11 +354,11 @@ kubectl apply -f resources/variables-from-secrets.yaml
 
 ```sh
 # Wait for the new pod to be ready
-kubectl rollout status deployment/codewizard-secrets -n codewizard
+kubectl rollout status deployment/Matrix-secrets -n Matrix
 
 # Test the response
-kubectl exec -it -n codewizard \
-  $(kubectl get pod -n codewizard -l name=codewizard-secrets -o jsonpath='{.items[0].metadata.name}') \
+kubectl exec -it -n Matrix \
+  $(kubectl get pod -n Matrix -l name=Matrix-secrets -o jsonpath='{.items[0].metadata.name}') \
   -- sh -c "curl -s localhost:5000"
 
 # Expected response:
@@ -419,11 +419,11 @@ data:
 
 ```sh
 # Apply the secret (delete existing one first to avoid conflicts)
-kubectl delete secret token -n codewizard --ignore-not-found
-kubectl apply -n codewizard -f resources/secret.yaml
+kubectl delete secret token -n Matrix --ignore-not-found
+kubectl apply -n Matrix -f resources/secret.yaml
 
 # Verify
-kubectl get secret token -n codewizard -o jsonpath='{.data.TOKEN}' | base64 -d
+kubectl get secret token -n Matrix -o jsonpath='{.data.TOKEN}' | base64 -d
 # Output: Hard-To-Guess3
 ```
 
@@ -439,7 +439,7 @@ This is useful for configuration files, certificates, or any data that should ap
 ```sh
 # Create a ConfigMap from a literal that will be mounted as a file
 kubectl create configmap app-config \
-  -n codewizard \
+  -n Matrix \
   --from-literal=app.properties="server.port=5000
 server.language=English
 feature.debug=true"
@@ -453,17 +453,17 @@ Add this to your deployment spec (the full file is shown for clarity):
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: codewizard-secrets
-  namespace: codewizard
+  name: Matrix-secrets
+  namespace: Matrix
 spec:
   replicas: 1
   selector:
     matchLabels:
-      name: codewizard-secrets
+      name: Matrix-secrets
   template:
     metadata:
       labels:
-        name: codewizard-secrets
+        name: Matrix-secrets
     spec:
       containers:
         - name: secrets
@@ -507,10 +507,10 @@ spec:
 
 ```sh
 # Exec into the pod and check the mounted files
-POD=$(kubectl get pod -n codewizard -l name=codewizard-secrets -o jsonpath='{.items[0].metadata.name}')
+POD=$(kubectl get pod -n Matrix -l name=Matrix-secrets -o jsonpath='{.items[0].metadata.name}')
 
 # View secret and config files
-kubectl exec -it -n codewizard "$POD" -- sh -c  \
+kubectl exec -it -n Matrix "$POD" -- sh -c  \
   "echo '--- ConfigMap file ---';               \
    cat /etc/config/app.properties;              \
    echo;                                        \
@@ -540,7 +540,7 @@ kubectl exec -it -n codewizard "$POD" -- sh -c  \
 ```sh
 # Use dry-run + replace to update an existing secret
 kubectl create secret generic token \
-  -n codewizard \
+  -n Matrix \
   --from-literal=TOKEN=NewToken123 \
   -o yaml --dry-run=client | kubectl replace -f -
 ```
@@ -549,17 +549,17 @@ kubectl create secret generic token \
 
 ```sh
 # Rolling restart - zero downtime
-kubectl rollout restart deployment/codewizard-secrets -n codewizard
+kubectl rollout restart deployment/Matrix-secrets -n Matrix
 
 # Wait for rollout to complete
-kubectl rollout status deployment/codewizard-secrets -n codewizard
+kubectl rollout status deployment/Matrix-secrets -n Matrix
 ```
 
 ##### 3. Verify the new values
 
 ```sh
-kubectl exec -it -n codewizard \
-  $(kubectl get pod -n codewizard -l name=codewizard-secrets -o jsonpath='{.items[0].metadata.name}') \
+kubectl exec -it -n Matrix \
+  $(kubectl get pod -n Matrix -l name=Matrix-secrets -o jsonpath='{.items[0].metadata.name}') \
   -- sh -c "curl -s localhost:5000"
 
 # Expected response:
@@ -600,7 +600,7 @@ immutable: true     # <-- Cannot be changed once created
 
 ```sh
 # Delete all resources created in this lab
-kubectl delete namespace codewizard --ignore-not-found
+kubectl delete namespace Matrix --ignore-not-found
 ```
 
 ---

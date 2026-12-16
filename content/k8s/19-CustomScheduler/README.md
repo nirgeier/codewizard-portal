@@ -75,7 +75,7 @@ spec:
     spec:
       # This is the import part of this file.
       # Here we define our custom scheduler
-      schedulerName: CodeWizardScheduler # <------
+      schedulerName: MatrixScheduler # <------
       containers:
       - name: nginx
         image: nginx

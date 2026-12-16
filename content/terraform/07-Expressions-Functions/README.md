@@ -28,10 +28,10 @@
 
 ```hcl
 locals {
-  name        = "codewizard"
-  upper_name  = upper(local.name)              # CODEWIZARD
-  title_name  = title(local.name)              # Codewizard
-  padded      = format("%-10s|", local.name)   # codewizard |
+  name        = "Matrix"
+  upper_name  = upper(local.name)              # MATRIX
+  title_name  = title(local.name)              # Matrix
+  padded      = format("%-10s|", local.name)   # Matrix |
   joined      = join("-", ["tf", "labs", "2026"])
   split_rev   = element(split("-", joined), 1) # labs
   length_ok   = length(local.name) > 5
@@ -58,7 +58,7 @@ metadata:
 ```hcl
 resource "local_file" "ns_manifest" {
   content  = templatefile("${path.module}/config.tpl", {
-    namespace = "codewizard"
+    namespace = "Matrix"
     team      = "platform"
   })
   filename = "${path.module}/generated/ns.yaml"
@@ -248,7 +248,7 @@ terraform {
 resource "local_file" "ns" {
   filename = "${path.module}/generated/ns.yaml"
   content  = templatefile("${path.module}/ns.tpl", {
-    namespace = "codewizard"
+    namespace = "Matrix"
     team      = "platform"
   })
 }

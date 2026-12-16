@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import { asset } from "@/lib/asset";
+import { MatrixLogo } from "@/components/MatrixLogo";
 
 const ICONS = {
   github: (
@@ -59,7 +58,7 @@ const EXTERNALS: { icon: keyof typeof ICONS; href: string; label: string }[] = [
   },
   {
     icon: "stackoverflow",
-    href: "https://stackoverflow.com/users/1755598/codewizard",
+    href: "https://stackoverflow.com/users/1755598/Matrix",
     label: "Stack Overflow",
   },
   { icon: "discord", href: "https://discord.gg/U6xW23Ss", label: "Discord" },
@@ -72,25 +71,17 @@ const EXTERNALS: { icon: keyof typeof ICONS; href: string; label: string }[] = [
 ];
 
 /**
- * Portal top bar: a single sticky row holding the CodeWizard logo, the
+ * Portal top bar: a single sticky row holding the Matrix logo, the
  * brand text and, on the right, the Portal link plus the social icons.
  */
 export function Header() {
   return (
     <header className="topbar">
       <div className="wrap">
-        <Link href="/" className="brand" aria-label="CodeWizard Academy portal">
-          <Image
-            src={asset("/assets/images/codeWizard.png")}
-            alt="CodeWizard Academy"
-            width={365}
-            height={100}
-            className="brand-logo-inline"
-            unoptimized
-            priority
-          />
+        <Link href="/" className="brand" aria-label="Matrix Academy portal">
+          <MatrixLogo size={30} />
           <span className="brand-text">
-            CodeWizard Academy <small>by Nir Geier</small>
+            Matrix Academy <small>by Nir Geier</small>
           </span>
         </Link>
         <nav className="nav-icons" aria-label="Main">

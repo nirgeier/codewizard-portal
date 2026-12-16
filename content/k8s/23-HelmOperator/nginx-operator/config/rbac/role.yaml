@@ -29,10 +29,10 @@ rules:
   - create
 
 ##
-## Rules for demo.codewizard.co.il/v1alpha1, Kind: Nginx
+## Rules for demo.Matrix.co.il/v1alpha1, Kind: Nginx
 ##
 - apiGroups:
-  - demo.codewizard.co.il
+  - demo.Matrix.co.il
   resources:
   - nginxes
   - nginxes/status

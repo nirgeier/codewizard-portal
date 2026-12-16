@@ -4,7 +4,7 @@ metadata:
   labels:
     app: postgres
   name: postgres
-  namespace: codewizard
+  namespace: Matrix
 spec:
   ports:
   - port: 5432
@@ -16,7 +16,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: myapp
-  namespace: codewizard
+  namespace: Matrix
 spec:
   selector:
     matchLabels:

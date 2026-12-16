@@ -8,22 +8,22 @@ export CLUSTER_IP=$(kubectl get nodes \
 export NODE_PORT=$(kubectl get \
             services postgres \
             -o jsonpath="{.spec.ports[0].nodePort}" \
-            -n codewizard)
+            -n Matrix)
 
 export POSTGRES_DB=$(kubectl get \
             configmap postgres-config \
             -o jsonpath='{.data.POSTGRES_DB}' \
-            -n codewizard)
+            -n Matrix)
 
 export POSTGRES_USER=$(kubectl get \
             configmap postgres-config \
             -o jsonpath='{.data.POSTGRES_USER}' \
-            -n codewizard)
+            -n Matrix)
 
 export PGPASSWORD=$(kubectl get \
             configmap postgres-config \
             -o jsonpath='{.data.POSTGRES_PASSWORD}' \
-            -n codewizard)
+            -n Matrix)
 
 # Echo check to see if we have all the required variables
 printenv | grep POST*

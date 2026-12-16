@@ -113,7 +113,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: postgres-pvc
-  namespace: codewizard
+  namespace: Matrix
 spec:
   storageClassName: manual          # "" = disable dynamic provisioning
   accessModes:
@@ -277,8 +277,8 @@ Verify the binding:
 ```sh
 kubectl get pv
 # NAME           CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                        STORAGECLASS   AGE
-# postgres-pv    5Gi        RWO            Retain           Bound    codewizard/postgres-pvc      manual         10s
-kubectl get pvc -n codewizard
+# postgres-pv    5Gi        RWO            Retain           Bound    Matrix/postgres-pvc      manual         10s
+kubectl get pvc -n Matrix
 # NAME           STATUS   VOLUME        CAPACITY   ACCESS MODES   STORAGECLASS   AGE
 # postgres-pvc   Bound    postgres-pv   5Gi        RWO            manual         8s
 ```
@@ -288,7 +288,7 @@ describe it - the event tells you why (no capacity, no access mode, no matching
 class):
 
 ```sh
-kubectl describe pvc postgres-pvc -n codewizard
+kubectl describe pvc postgres-pvc -n Matrix
 ```
 
 ### 03. Mount the PVC in a pod
@@ -309,7 +309,7 @@ Skip the PV entirely and let a StorageClass provision it:
 
 ```sh
 kubectl apply -f resources/storage-dynamic.yaml
-kubectl get pvc -n codewizard -w   # watch it go Pending -> Bound
+kubectl get pvc -n Matrix -w   # watch it go Pending -> Bound
 # https://github.com/nirgeier/KubernetesLabs/blob/master/Labs/39-Storage/resources/storage-dynamic.yaml
 ```
 
@@ -329,7 +329,7 @@ to `Released` and the data stays on disk - an admin can clean up and reuse it.
 Try it safely on the static PV:
 
 ```sh
-kubectl delete pvc postgres-pvc -n codewizard
+kubectl delete pvc postgres-pvc -n Matrix
 kubectl get pv   # postgres-pv is now Released - data intact
 ```
 
@@ -346,7 +346,7 @@ StatefulSets give every replica its own PVC via `volumeClaimTemplates`:
 
 ```sh
 kubectl apply -f resources/storage-statefulset.yaml
-kubectl get pvc -n codewizard
+kubectl get pvc -n Matrix
 # data-web-0   Bound   ...   (one PVC per replica, named <template>-<statefulset>-<ordinal>)
 # https://github.com/nirgeier/KubernetesLabs/blob/master/Labs/39-Storage/resources/storage-statefulset.yaml
 ```

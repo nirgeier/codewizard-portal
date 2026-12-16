@@ -7,7 +7,7 @@ metadata:
   labels:
     app: postgres
   name: postgres
-  namespace: codewizard
+  namespace: Matrix
 spec:
   ports:
   - port: 5432
@@ -22,7 +22,7 @@ metadata:
     author: nirgeier@gmail.com
     version: v1
   name: myapp
-  namespace: codewizard
+  namespace: Matrix
 spec:
   selector:
     matchLabels:

@@ -5,9 +5,9 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   # name must match the spec fields below, and be in the form: <plural>.<group>
-  # In this sample we define the name <codewizard> & group: <codewizard.co.il>
+  # In this sample we define the name <Matrix> & group: <Matrix.co.il>
   # Refer to the `spec.names` below
-  name: custom-crd.codewizard.co.il
+  name: custom-crd.Matrix.co.il
 spec:
   # The CRD can be applied to either Namespaced or Cluster
   # In this case we set it to Name
@@ -15,7 +15,7 @@ spec:
 
   # group name to use for REST API: /apis/<group>/<version>
   # same group as defined under `metadata.name`
-  group: codewizard.co.il
+  group: Matrix.co.il
 
   names:
     # plural name to be used in the URL: /apis/<group>/<version>/<plural>
@@ -23,7 +23,7 @@ spec:
     # singular name to be used as an alias on the CLI and for display
     singular: cwcrd
     # kind is normally the CamelCased singular type. Your resource manifests use this.
-    kind: CodeWizardCRD
+    kind: MatrixCRD
     # shortNames allow shorter string to match your resource on the CLI
     shortNames:
       - cwcrd

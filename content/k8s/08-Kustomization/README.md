@@ -178,7 +178,7 @@ kind: Kustomization
 # ex: main metadata, spec.metadata etc
 commonLabels:
   author: nirgeier@gmail.com
-  env: codeWizard-cluster
+  env: Matrix-cluster
 
 bases:
   - ../_base
@@ -193,7 +193,7 @@ metadata:
     # Labels added ....
     labels:
     author: nirgeier@gmail.com
-    env: codeWizard-cluster
+    env: Matrix-cluster
   name: myapp
 spec:
   selector:
@@ -201,14 +201,14 @@ spec:
       app: myapp
       # Labels added ....
       author: nirgeier@gmail.com
-      env: codeWizard-cluster
+      env: Matrix-cluster
   template:
     metadata:
       labels:
         app: myapp
         # Labels added ....
         author: nirgeier@gmail.com
-        env: codeWizard-cluster
+        env: Matrix-cluster
     spec:
       containers:
       - image: __image__
@@ -433,8 +433,8 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 # Add the desired Prefix to all resources
-namePrefix: prefix-codeWizard-
-nameSuffix: -suffix-codeWizard
+namePrefix: prefix-Matrix-
+nameSuffix: -suffix-Matrix
 
 bases:
   - ../_base
@@ -446,7 +446,7 @@ bases:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: prefix-codeWizard-myapp-suffix-codeWizard
+  name: prefix-Matrix-myapp-suffix-Matrix
 ```
 
 ---

@@ -5,7 +5,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: dynamic-pvc
-  namespace: codewizard
+  namespace: Matrix
 spec:
   # storageClassName omitted -> the cluster default class provisions the PV.
   # Pin an explicit class if you have more than one:

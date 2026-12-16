@@ -41,7 +41,7 @@ variable "replicas" {
 resource "kubernetes_deployment" "web" {
   metadata {
     name      = "web"
-    namespace = kubernetes_namespace.codewizard.metadata[0].name
+    namespace = kubernetes_namespace.Matrix.metadata[0].name
     labels    = { app = "web" }
   }
 
@@ -73,7 +73,7 @@ resource "kubernetes_deployment" "web" {
 resource "kubernetes_service" "web" {
   metadata {
     name      = "web"
-    namespace = kubernetes_namespace.codewizard.metadata[0].name
+    namespace = kubernetes_namespace.Matrix.metadata[0].name
   }
 
   spec {
@@ -91,7 +91,7 @@ resource "kubernetes_service" "web" {
 
 ## 02. Reference the namespace
 
-`kubernetes_namespace.codewizard.metadata[0].name` chains resources: the
+`kubernetes_namespace.Matrix.metadata[0].name` chains resources: the
 namespace must exist first (Terraform infers the dependency automatically).
 
 ---
@@ -99,7 +99,7 @@ namespace must exist first (Terraform infers the dependency automatically).
 ## 03. Drift detection
 
 ```sh
-kubectl scale deployment web -n codewizard --replicas=5
+kubectl scale deployment web -n Matrix --replicas=5
 terraform plan
 # ~ replicas : "2" -> "5"   <- Terraform sees the out-of-band change
 ```
@@ -141,8 +141,8 @@ spec {
   single-replica workloads that cannot run two versions at once.
 
 ```sh
-kubectl rollout history deploy/web -n codewizard
-kubectl rollout undo deploy/web -n codewizard     # kubectl-side rollback
+kubectl rollout history deploy/web -n Matrix
+kubectl rollout undo deploy/web -n Matrix     # kubectl-side rollback
 ```
 
 !!! note
@@ -234,8 +234,8 @@ spec {
 | headless (`cluster_ip = "None"`) | per-pod DNS | for StatefulSets / direct pod addressing |
 
 ```sh
-kubectl get endpointslices -n codewizard   # which pods back the service
-kubectl get svc web -n codewizard -o wide
+kubectl get endpointslices -n Matrix   # which pods back the service
+kubectl get svc web -n Matrix -o wide
 ```
 
 An empty endpoint list means the selector matches no **ready** pods - check
@@ -322,8 +322,8 @@ Create the namespace, deployment and service from the patterns above, apply,
 and verify the pods are Running.
 
 #### Scenario:
-  ◦ 2 nginx pods Running in namespace `codewizard`.
-  ◦ `kubectl get deploy,svc,pods -n codewizard` shows all three objects.
+  ◦ 2 nginx pods Running in namespace `Matrix`.
+  ◦ `kubectl get deploy,svc,pods -n Matrix` shows all three objects.
 
 !!! tip "Hint"
     copy the resource blocks, `terraform apply`, then kubectl.
@@ -336,7 +336,7 @@ and verify the pods are Running.
 terraform apply -auto-approve
 # Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
 
-kubectl get deploy,svc,pods -n codewizard
+kubectl get deploy,svc,pods -n Matrix
 # NAME                  READY   UP-TO-DATE   AVAILABLE   AGE
 # deployment.apps/web   2/2     2            2           10s
 # NAME         TYPE        CLUSTER-IP    PORT(S)
@@ -358,7 +358,7 @@ kubectl - including the rollout history.
   ◦ `kubectl rollout status` confirms completion.
 
 !!! tip "Hint"
-    `-var="replicas=4"`; then `kubectl rollout status deploy/web -n codewizard`.
+    `-var="replicas=4"`; then `kubectl rollout status deploy/web -n Matrix`.
 
 <details>
 <summary>Solution</summary>
@@ -367,10 +367,10 @@ kubectl - including the rollout history.
 terraform apply -var="replicas=4" -auto-approve
 # ~ replicas : "2" -> "4"
 
-kubectl rollout status deployment/web -n codewizard
+kubectl rollout status deployment/web -n Matrix
 # deployment "web" successfully rolled out
 
-kubectl get pods -n codewizard --no-headers | wc -l
+kubectl get pods -n Matrix --no-headers | wc -l
 # 4
 ```
 
@@ -392,14 +392,14 @@ identify the drift in the output.
 <summary>Solution</summary>
 
 ```sh
-kubectl scale deployment web -n codewizard --replicas=7
+kubectl scale deployment web -n Matrix --replicas=7
 
 terraform plan
 #   # kubernetes_deployment.web will be updated in-place
 #   ~ replicas : "4" -> "7"
 
 terraform apply -auto-approve >/dev/null   # reconcile back to 4
-kubectl get deploy web -n codewizard -o jsonpath='{.spec.replicas}'
+kubectl get deploy web -n Matrix -o jsonpath='{.spec.replicas}'
 # 4
 ```
 
@@ -414,13 +414,13 @@ Expose the service locally and prove nginx answers through it.
   ◦ `curl` returns the nginx welcome page.
 
 !!! tip "Hint"
-    `kubectl port-forward svc/web -n codewizard 8080:80 &` then curl.
+    `kubectl port-forward svc/web -n Matrix 8080:80 &` then curl.
 
 <details>
 <summary>Solution</summary>
 
 ```sh
-kubectl port-forward svc/web -n codewizard 8080:80 >/dev/null 2>&1 &
+kubectl port-forward svc/web -n Matrix 8080:80 >/dev/null 2>&1 &
 PF_PID=$!
 sleep 2
 curl -s http://localhost:8080 | head -3
@@ -440,7 +440,7 @@ gone.
 
 #### Scenario:
   ◦ Destroy removes service, deployment and namespace in dependency order.
-  ◦ `kubectl get ns codewizard` → NotFound.
+  ◦ `kubectl get ns Matrix` → NotFound.
 
 !!! tip "Hint"
     `terraform destroy -auto-approve`; Terraform destroys dependents
@@ -453,8 +453,8 @@ gone.
 terraform destroy -auto-approve
 # Apply complete! Resources: 0 added, 0 changed, 3 destroyed.
 
-kubectl get ns codewizard
-# Error from server (NotFound): namespaces "codewizard" not found
+kubectl get ns Matrix
+# Error from server (NotFound): namespaces "Matrix" not found
 ```
 
 </details>

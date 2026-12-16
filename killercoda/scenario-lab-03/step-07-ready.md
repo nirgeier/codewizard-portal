@@ -10,4 +10,4 @@ You completed the core Terraform loop:
 - `destroy` tears everything down — and you proved it
 - `plan -out` + `apply <file>` replays an audited plan
 
-Next up: **Lab 04 — Providers** in the Codewizard Terraform Labs course.
+Next up: **Lab 04 — Providers** in the Matrix Terraform Labs course.

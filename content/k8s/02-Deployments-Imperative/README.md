@@ -25,11 +25,11 @@
 
 ## 01. Create Namespace
 
-- As completed in the previous lab, create the desired namespace [codewizard]:
+- As completed in the previous lab, create the desired namespace [Matrix]:
 
 ```sh
-kubectl create namespace codewizard
-namespace/codewizard created
+kubectl create namespace Matrix
+namespace/Matrix created
 ```
 
 - In order to set this is as the default namespace, please refer to <a href="../01-Namespace#2-setting-the-default-namespace-for-kubectl">set default namespace</a>.
@@ -43,7 +43,7 @@ namespace/codewizard created
 
 ```sh
 # Deploy the first container
-kubectl create deployment multitool -n codewizard --image=praqma/network-multitool
+kubectl create deployment multitool -n Matrix --image=praqma/network-multitool
 deployment.apps/multitool created
 ```
 
@@ -51,7 +51,7 @@ deployment.apps/multitool created
 - We can verify it by running:
 
 ```
-kubectl get all -n codewizard
+kubectl get all -n Matrix
 
 ## Expected output:
 NAME                                    READY    UP-TO-DATE  AVAILABLE
@@ -77,14 +77,14 @@ pod/multitool-7885b5f94f-9s7xh          1/1      Running     0
 # "Expose" the desired port for incoming traffic
 # This command is equivalent to declare a `kind: Service` in YAML file
 
-kubectl expose deployment -n codewizard multitool --port 80 --type NodePort
+kubectl expose deployment -n Matrix multitool --port 80 --type NodePort
 service/multitool exposed
 ```
 
 - Verify that the service have been created by running:
 
 ```sh
-kubectl get service -n codewizard
+kubectl get service -n Matrix
 
 # The output should be something like
 NAME                TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
@@ -114,7 +114,7 @@ CLUSTER_IP=$(kubectl get nodes \
 
 NODE_PORT=$(kubectl get -o \
             jsonpath="{.spec.ports[0].nodePort}" \
-            services multitool -n codewizard)
+            services multitool -n Matrix)
 ```
 
 - In this sample the cluster-ip is `192.168.49.2`
@@ -143,6 +143,6 @@ Praqma Network MultiTool (with NGINX) ...
 ## Cleanup
 
 ```sh
-kubectl delete service multitool -n codewizard
-kubectl delete deployment multitool -n codewizard
+kubectl delete service multitool -n Matrix
+kubectl delete deployment multitool -n Matrix
 ```

@@ -205,7 +205,7 @@ run "namespace_plan" {
   command = plan
 
   assert {
-    condition     = kubernetes_namespace.codewizard.metadata[0].name == "codewizard"
+    condition     = kubernetes_namespace.Matrix.metadata[0].name == "Matrix"
     error_message = "namespace name mismatch"
   }
 }

@@ -30,7 +30,7 @@
 ```hcl
 output "namespace_name" {
   description = "The namespace Terraform created"
-  value       = "codewizard"
+  value       = "Matrix"
 }
 
 output "cluster_endpoint" {

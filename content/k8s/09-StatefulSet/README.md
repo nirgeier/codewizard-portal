@@ -82,11 +82,11 @@
 
 ```sh
 # If the namespace already exist and contains data form previous steps, lets clean it
-kubectl delete namespace codewizard
+kubectl delete namespace Matrix
 
-# Create the desired namespace [codewizard]
-kubectl create namespace codewizard
-namespace/codewizard created
+# Create the desired namespace [Matrix]
+kubectl create namespace Matrix
+namespace/Matrix created
 ```
 
 ## 02. Create and test the Stateful application
@@ -115,9 +115,9 @@ namespace/codewizard created
     # The following names are the one defined in the officail postgres docs
 
     # The name of the database we will use in this demo
-    POSTGRES_DB: codewizard
+    POSTGRES_DB: Matrix
     # the user name for this demo
-    POSTGRES_USER: codewizard
+    POSTGRES_USER: Matrix
     # The password for this demo
     POSTGRES_PASSWORD: admin123
   ```
@@ -233,22 +233,22 @@ export CLUSTER_IP=$(kubectl get nodes \
 export NODE_PORT=$(kubectl get \
             services postgres \
             -o jsonpath="{.spec.ports[0].nodePort}" \
-            -n codewizard)
+            -n Matrix)
 
 export POSTGRES_DB=$(kubectl get \
             configmap postgres-config \
             -o jsonpath='{.data.POSTGRES_DB}' \
-            -n codewizard)
+            -n Matrix)
 
 export POSTGRES_USER=$(kubectl get \
             configmap postgres-config \
             -o jsonpath='{.data.POSTGRES_USER}' \
-            -n codewizard)
+            -n Matrix)
 
 export PGPASSWORD=$(kubectl get \
             configmap postgres-config \
             -o jsonpath='{.data.POSTGRES_PASSWORD}' \
-            -n codewizard)
+            -n Matrix)
 
 # Check to see if we have all the required variables
 printenv | grep POST*
@@ -270,14 +270,14 @@ psql \
 
 ```sh
 # scale down the `Statefulset` to 0
-kubectl scale statefulset postgres -n codewizard --replicas=0
+kubectl scale statefulset postgres -n Matrix --replicas=0
 ```
 
 #### 04.02. Verify that the pods Terminated
 
 ```sh
 # Wait until the pods will be terminated
-kubectl get pods -n codewizard --watch
+kubectl get pods -n Matrix --watch
 NAME         READY   STATUS    RESTARTS   AGE
 postgres-0   1/1     Running   0          32m
 postgres-0   1/1     Terminating   0      32m
@@ -310,13 +310,13 @@ psql: error: could not connect to server: Connection refused
 
 ```sh
 # scale up the `Statefulset`
-kubectl scale statefulset postgres -n codewizard --replicas=1
+kubectl scale statefulset postgres -n Matrix --replicas=1
 ```
 
 #### 05.02. Verify that the pods is in Running status
 
 ```sh
-kubectl get pods -n codewizard --watch
+kubectl get pods -n Matrix --watch
 NAME         READY   STATUS    RESTARTS   AGE
 postgres-0   1/1     Running   0          5s
 ```

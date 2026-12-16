@@ -14,4 +14,4 @@ autoscaling:
 
 nginx:
   conf:
-    message: "CodeWizard Helm Demo"
+    message: "Matrix Helm Demo"

@@ -11,7 +11,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/types"
 
-	webappv1 "codewizard.io/webapp-operator/api/v1"
+	webappv1 "Matrix.io/webapp-operator/api/v1"
 )
 
 // Test constants

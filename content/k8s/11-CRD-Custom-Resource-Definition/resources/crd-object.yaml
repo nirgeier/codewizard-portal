@@ -1,9 +1,9 @@
 # The apiVerison is taken from the crd defintion
 # <spec.names.plural>.<spec.group>/<spec.versions>
-apiVersion: "codewizard.co.il/v1"
-kind: "CodeWizardCRD"
+apiVersion: "Matrix.co.il/v1"
+kind: "MatrixCRD"
 metadata:
-  name: "codewizard-object"
+  name: "Matrix-object"
 spec:
   crdSpec: "--" # String
   image: "--" # String

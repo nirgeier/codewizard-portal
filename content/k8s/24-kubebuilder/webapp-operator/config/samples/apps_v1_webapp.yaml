@@ -1,4 +1,4 @@
-apiVersion: apps.codewizard.io/v1
+apiVersion: apps.Matrix.io/v1
 kind: WebApp
 metadata:
   name: my-webapp

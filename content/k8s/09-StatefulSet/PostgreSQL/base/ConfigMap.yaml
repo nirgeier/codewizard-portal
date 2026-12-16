@@ -8,8 +8,8 @@ data:
   # The following names are the one defined in the official postgres docs
 
   # The name of the database we will use in this demo
-  POSTGRES_DB: codewizard
+  POSTGRES_DB: Matrix
   # the user name for this demo
-  POSTGRES_USER: codewizard
+  POSTGRES_USER: Matrix
   # The password for this demo
   POSTGRES_PASSWORD: admin123

@@ -25,11 +25,11 @@
 
 ## 01. Create Namespace
 
-- As completed in the previous lab, create the desired namespace [codewizard]:
+- As completed in the previous lab, create the desired namespace [Matrix]:
 
 ```sh
-kubectl create namespace codewizard
-namespace/codewizard created
+kubectl create namespace Matrix
+namespace/Matrix created
 ```
 
 - In order to set this is as the default namespace, please refer to <a href="../01-Namespace#2-setting-the-default-namespace-for-kubectl">set default namespace</a>.
@@ -47,7 +47,7 @@ namespace/codewizard created
 - Let's run the following:
 ```sh
 
-kubectl create deployment -n codewizard nginx --image=nginx:1.17 --save-config
+kubectl create deployment -n Matrix nginx --image=nginx:1.17 --save-config
 ```
 Note that in case we already have this deployed, we will get an error message.
 
@@ -57,7 +57,7 @@ Note that in case we already have this deployed, we will get an error message.
 
 ```sh
 
-kubectl expose deployment -n codewizard nginx --port 80 --type NodePort
+kubectl expose deployment -n Matrix nginx --port 80 --type NodePort
 service/nginx exposed
 ```
 Again, note that in case we already have this service we will get an error message as well.
@@ -67,7 +67,7 @@ Again, note that in case we already have this service we will get an error messa
 ## 04. Verify that the pods and the service are running
 
 ```sh
-kubectl get all -n codewizard
+kubectl get all -n Matrix
 
 # The output should be similar to this
 NAME                        READY      STATUS    RESTARTS   AGE
@@ -88,7 +88,7 @@ replicaset.apps/nginx-db749865c   1         1         1       66s
 ## 05. Change the number of replicas to 3
 
 ```sh
-kubectl scale deployment -n codewizard nginx --replicas=3
+kubectl scale deployment -n Matrix nginx --replicas=3
 deployment.apps/nginx scaled
 ```
 
@@ -97,7 +97,7 @@ deployment.apps/nginx scaled
 ## 06. Verify that now we have 3 replicas
 
 ```sh
-kubectl get pods -n codewizard
+kubectl get pods -n Matrix
 NAME                    READY   STATUS    RESTARTS   AGE
 nginx-db749865c-f5mkt   1/1     Running   0          86s
 nginx-db749865c-jgcvb   1/1     Running   0          86s
@@ -110,7 +110,7 @@ nginx-db749865c-lmgtv   1/1     Running   0          4m44s
 
 ```sh
 # !!! Get the Ip & port for this service
-kubectl get services -n codewizard -o wide
+kubectl get services -n Matrix -o wide
 
 # Write down the port number
 NAME    TYPE       CLUSTER-IP    EXTERNAL-IP   PORT(S)        AGE    SELECTOR
@@ -145,7 +145,7 @@ Accept-Ranges: bytes
 
 ```sh
 # Deploy another version of nginx (1.16)
-kubectl set image deployment -n codewizard nginx nginx=nginx:1.16 --record
+kubectl set image deployment -n Matrix nginx nginx=nginx:1.16 --record
 deployment.apps/nginx image updated
 
 # Check to verify that the new version deployed - same as in previous step
@@ -170,7 +170,7 @@ Accept-Ranges: bytes
 - The rollout history command print out all the saved records:
 
 ```sh
-kubectl rollout history deployment nginx -n codewizard
+kubectl rollout history deployment nginx -n Matrix
 deployment.apps/nginx
 REVISION  CHANGE-CAUSE
 1         <none>
@@ -186,7 +186,7 @@ REVISION  CHANGE-CAUSE
 
 ```sh
 # replace the X with 1 or 2 or any number revision id
-kubectl rollout history deployment nginx -n codewizard --revision=<X>  # replace here
+kubectl rollout history deployment nginx -n Matrix --revision=<X>  # replace here
 deployment.apps/nginx with revision #1
 Pod Template:
   Labels:       app=nginx

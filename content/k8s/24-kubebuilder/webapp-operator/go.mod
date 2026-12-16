@@ -1,4 +1,4 @@
-module codewizard.io/webapp-operator
+module Matrix.io/webapp-operator
 
 go 1.22
 

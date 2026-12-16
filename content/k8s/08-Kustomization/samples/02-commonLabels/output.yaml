@@ -4,17 +4,17 @@ metadata:
   labels:
     app: postgres
     author: nirgeier@gmail.com
-    env: codeWizard-cluster
+    env: Matrix-cluster
     version: v1
   name: postgres
-  namespace: codewizard
+  namespace: Matrix
 spec:
   ports:
   - port: 5432
   selector:
     app: postgres
     author: nirgeier@gmail.com
-    env: codeWizard-cluster
+    env: Matrix-cluster
     version: v1
   type: NodePort
 ---
@@ -23,23 +23,23 @@ kind: Deployment
 metadata:
   labels:
     author: nirgeier@gmail.com
-    env: codeWizard-cluster
+    env: Matrix-cluster
     version: v1
   name: myapp
-  namespace: codewizard
+  namespace: Matrix
 spec:
   selector:
     matchLabels:
       app: myapp
       author: nirgeier@gmail.com
-      env: codeWizard-cluster
+      env: Matrix-cluster
       version: v1
   template:
     metadata:
       labels:
         app: myapp
         author: nirgeier@gmail.com
-        env: codeWizard-cluster
+        env: Matrix-cluster
         version: v1
     spec:
       containers:

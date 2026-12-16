@@ -4,7 +4,7 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: web
-  namespace: codewizard
+  namespace: Matrix
 spec:
   containers:
     - name: web

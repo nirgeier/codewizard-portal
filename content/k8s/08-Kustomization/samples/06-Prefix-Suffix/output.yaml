@@ -3,8 +3,8 @@ kind: Service
 metadata:
   labels:
     app: postgres
-  name: prefix-codeWizard-postgres-suffix-codeWizard
-  namespace: codewizard
+  name: prefix-Matrix-postgres-suffix-Matrix
+  namespace: Matrix
 spec:
   ports:
   - port: 5432
@@ -15,8 +15,8 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: prefix-codeWizard-myapp-suffix-codeWizard
-  namespace: codewizard
+  name: prefix-Matrix-myapp-suffix-Matrix
+  namespace: Matrix
 spec:
   selector:
     matchLabels:

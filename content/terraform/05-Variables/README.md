@@ -30,7 +30,7 @@
 variable "namespace" {
   description = "Namespace for the lab resources"
   type        = string
-  default     = "codewizard"
+  default     = "Matrix"
 }
 
 variable "replicas" {
@@ -343,7 +343,7 @@ All of these set `var.namespace` - the source only changes:
     ```hcl
     variable "namespace" {
       type    = string
-      default = "codewizard"
+      default = "Matrix"
     }
     ```
 

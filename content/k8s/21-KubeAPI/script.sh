@@ -14,4 +14,4 @@ kubectl kustomize k8s | kubectl apply -f -
 POD_NAME=$(kubectl get pod -A -l app=monitor-app -o jsonpath="{.items[0].metadata.name}")
 
 # Print out the logs to verify that the pods is conneted to the API
-kubectl exec -it -n codewizard $POD_NAME sh ./api_query.sh
+kubectl exec -it -n Matrix $POD_NAME sh ./api_query.sh

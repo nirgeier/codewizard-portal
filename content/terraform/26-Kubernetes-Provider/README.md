@@ -51,9 +51,9 @@ The provider resolves, in order: explicit block config → `KUBECONFIG` env →
 ## 02. A namespace as code
 
 ```hcl
-resource "kubernetes_namespace" "codewizard" {
+resource "kubernetes_namespace" "Matrix" {
   metadata {
-    name = "codewizard"
+    name = "Matrix"
     labels = {
       managed-by = "terraform"
     }
@@ -69,8 +69,8 @@ resource "kubernetes_namespace" "codewizard" {
 terraform init
 terraform plan     # 1 to add
 terraform apply
-kubectl get namespace codewizard
-kubectl get namespace codewizard -o jsonpath='{.metadata.labels}'
+kubectl get namespace Matrix
+kubectl get namespace Matrix -o jsonpath='{.metadata.labels}'
 ```
 
 ---
@@ -79,7 +79,7 @@ kubectl get namespace codewizard -o jsonpath='{.metadata.labels}'
 
 ```hcl
 output "namespace_uid" {
-  value = kubernetes_namespace.codewizard.id
+  value = kubernetes_namespace.Matrix.id
 }
 ```
 
@@ -188,7 +188,7 @@ resource "kubernetes_manifest" "example_crd" {
 resource "kubernetes_config_map" "cfg" {
   metadata {
     name      = "app-config"
-    namespace = kubernetes_namespace.codewizard.metadata[0].name
+    namespace = kubernetes_namespace.Matrix.metadata[0].name
   }
   data = { log_level = "info" }
 }
@@ -272,23 +272,23 @@ Make sure the kind cluster from Lab 02 is running:
 
 #### 02. Create a namespace as code
 
-Add a `kubernetes_namespace` resource named `codewizard` with a
+Add a `kubernetes_namespace` resource named `Matrix` with a
 `managed-by = terraform` label, apply it, and verify with kubectl.
 
 #### Scenario:
   ◦ `terraform apply` reports 1 added.
-  ◦ `kubectl get namespace codewizard` shows it with the label.
+  ◦ `kubectl get namespace Matrix` shows it with the label.
 
 !!! tip "Hint"
-    `resource "kubernetes_namespace" "codewizard"` + metadata block.
+    `resource "kubernetes_namespace" "Matrix"` + metadata block.
 
 <details>
 <summary>Solution</summary>
 
 ```hcl
-resource "kubernetes_namespace" "codewizard" {
+resource "kubernetes_namespace" "Matrix" {
   metadata {
-    name = "codewizard"
+    name = "Matrix"
     labels = {
       managed-by = "terraform"
     }
@@ -300,11 +300,11 @@ resource "kubernetes_namespace" "codewizard" {
 terraform apply -auto-approve
 # Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
 
-kubectl get namespace codewizard
+kubectl get namespace Matrix
 # NAME         STATUS   AGE
-# codewizard   Active   5s
+# Matrix   Active   5s
 
-kubectl get namespace codewizard -o jsonpath='{.metadata.labels.managed-by}'
+kubectl get namespace Matrix -o jsonpath='{.metadata.labels.managed-by}'
 # terraform
 ```
 
@@ -334,12 +334,12 @@ updates the live object - no replace involved.
 
 ```sh
 terraform plan
-#   # kubernetes_namespace.codewizard will be updated in-place
+#   # kubernetes_namespace.Matrix will be updated in-place
 #   ~ metadata { ... }
 # Plan: 0 to add, 1 to change, 0 to destroy.
 
 terraform apply -auto-approve >/dev/null
-kubectl get namespace codewizard -o jsonpath='{.metadata.labels}'
+kubectl get namespace Matrix -o jsonpath='{.metadata.labels}'
 # {"env":"lab","managed-by":"terraform"}
 ```
 
@@ -355,14 +355,14 @@ reports.
   ◦ This proves Terraform reads live attributes back.
 
 !!! tip "Hint"
-    `value = kubernetes_namespace.codewizard.id`.
+    `value = kubernetes_namespace.Matrix.id`.
 
 <details>
 <summary>Solution</summary>
 
 ```hcl
 output "namespace_uid" {
-  value = kubernetes_namespace.codewizard.id
+  value = kubernetes_namespace.Matrix.id
 }
 ```
 
@@ -370,7 +370,7 @@ output "namespace_uid" {
 terraform output -raw namespace_uid
 # 3f2b1c... (a UUID)
 
-kubectl get namespace codewizard -o jsonpath='{.metadata.uid}'
+kubectl get namespace Matrix -o jsonpath='{.metadata.uid}'
 # the same UUID
 ```
 
@@ -382,10 +382,10 @@ Tear everything down and prove the namespace is gone from the cluster.
 
 #### Scenario:
   ◦ `terraform destroy` removes the resource from the cluster.
-  ◦ `kubectl get namespace codewizard` returns NotFound.
+  ◦ `kubectl get namespace Matrix` returns NotFound.
 
 !!! tip "Hint"
-    `terraform destroy -auto-approve` + `kubectl get ns codewizard`.
+    `terraform destroy -auto-approve` + `kubectl get ns Matrix`.
 
 <details>
 <summary>Solution</summary>
@@ -394,8 +394,8 @@ Tear everything down and prove the namespace is gone from the cluster.
 terraform destroy -auto-approve
 # Apply complete! Resources: 0 added, 0 changed, 1 destroyed.
 
-kubectl get namespace codewizard
-# Error from server (NotFound): namespaces "codewizard" not found
+kubectl get namespace Matrix
+# Error from server (NotFound): namespaces "Matrix" not found
 ```
 
 </details>

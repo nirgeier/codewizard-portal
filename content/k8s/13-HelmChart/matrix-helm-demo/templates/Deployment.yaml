@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ include "webserver.fullname" . }}
-  namespace: codewizard
+  namespace: Matrix
   labels:
     {{- include "webserver.labels" . | nindent 4 }}
 spec:

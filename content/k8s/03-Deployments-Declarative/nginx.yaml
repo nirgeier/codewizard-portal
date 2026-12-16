@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment # We use a deployment and not pod !!!!
 metadata:
   name: nginx # Deployment name
-  namespace: codewizard
+  namespace: Matrix
   labels:
     app: nginx # Deployment label
 spec:

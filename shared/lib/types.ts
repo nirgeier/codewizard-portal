@@ -1,4 +1,4 @@
-/** Shared content model used by every CodeWizard course site. */
+/** Shared content model used by every Matrix course site. */
 
 export interface Task {
   id: string;

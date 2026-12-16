@@ -59,7 +59,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: nginx-deployment
-  namespace: codewizard
+  namespace: Matrix
   labels:
     app: nginx # <- We will use this name below
 ...

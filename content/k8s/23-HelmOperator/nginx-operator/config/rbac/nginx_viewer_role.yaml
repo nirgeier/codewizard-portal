@@ -5,7 +5,7 @@ metadata:
   name: nginx-viewer-role
 rules:
 - apiGroups:
-  - demo.codewizard.co.il
+  - demo.Matrix.co.il
   resources:
   - nginxes
   verbs:
@@ -13,7 +13,7 @@ rules:
   - list
   - watch
 - apiGroups:
-  - demo.codewizard.co.il
+  - demo.Matrix.co.il
   resources:
   - nginxes/status
   verbs:

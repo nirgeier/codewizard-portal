@@ -144,7 +144,7 @@ helm repo add my-repo https://<username>.github.io/<repo-name>/
 
 
 
-##### codewizard-helm-demo Helm Chart structure
+##### Matrix-helm-demo Helm Chart structure
 
 ```sh
 - Chart.yaml        # Defines chart metadata and values schema
@@ -1456,7 +1456,7 @@ Then open http://localhost:8080 in your browser.
 
 ### Step 01 - Installing `Helm`
 
-- Before you can use the `codewizard-helm-demo` chart, you'll need to **install** `Helm` on your local machine.
+- Before you can use the `Matrix-helm-demo` chart, you'll need to **install** `Helm` on your local machine.
 
 - `Helm` install methods by OS:
 
@@ -1493,8 +1493,8 @@ version.BuildInfo{Version:"xx", GitCommit:"xx", GitTreeState:"clean", GoVersion:
 
 ### Step 02 - Creating our `Helm` chart
 
-- Creating our custom `codewizard-helm-demo` `Helm` chart
-- The custom `codewizard-helm-demo` `Helm` chart is build upon the following K8S resources:
+- Creating our custom `Matrix-helm-demo` `Helm` chart
+- The custom `Matrix-helm-demo` `Helm` chart is build upon the following K8S resources:
     - ConfigMap
     - Deployment
     - Service
@@ -1509,7 +1509,7 @@ version.BuildInfo{Version:"xx", GitCommit:"xx", GitTreeState:"clean", GoVersion:
 - This command will generate the necessary file structure for your new chart.
 
   ```bash
-  helm create codewizard-helm-demo
+  helm create Matrix-helm-demo
   ```
 
 ??? Question "What is the result of this command?"
@@ -1521,7 +1521,7 @@ version.BuildInfo{Version:"xx", GitCommit:"xx", GitTreeState:"clean", GoVersion:
 #### Navigate to the Chart Directory
 
 ```bash
-cd codewizard-helm-demo
+cd Matrix-helm-demo
 ```
 
 #### Write the chart content
@@ -1539,10 +1539,10 @@ cd codewizard-helm-demo
 If a path is given, this will "look" at that path for a chart which must contain a `Chart.yaml` file and then pack that directory.
 
 ```sh
-helm package codewizard-helm-demo
+helm package Matrix-helm-demo
 ```
 
-- This command will create a file called `codewizard-helm-demo-<version>.tgz` inside your current directory.
+- This command will create a file called `Matrix-helm-demo-<version>.tgz` inside your current directory.
 
 ### Step 04 - Validate the chart content
 
@@ -1552,7 +1552,7 @@ helm package codewizard-helm-demo
 - This is useful to preview what the generated resources will look like:
 
 ```sh
-helm template codewizard-helm-demo
+helm template Matrix-helm-demo
 
 ## This will output the rendered Kubernetes manifests to your terminal
 ```
@@ -1562,17 +1562,17 @@ helm template codewizard-helm-demo
 - You can also lint the chart to check for well-formedness and best practices:
 
 ```sh
-helm lint codewizard-helm-demo
+helm lint Matrix-helm-demo
 
 ## Expected output:
-## ==> Linting codewizard-helm-demo
+## ==> Linting Matrix-helm-demo
 ## [INFO] Chart.yaml: icon is recommended
 ## 1 chart(s) linted, 0 chart(s) failed
 ```
 
 ### Step 05 - Install the chart
 
-- Install the `codewizard-helm-demo` chart into Kubernetes cluster
+- Install the `Matrix-helm-demo` chart into Kubernetes cluster
 
 #### The `helm install` command
 
@@ -1585,12 +1585,12 @@ helm lint codewizard-helm-demo
 
 ```sh
 # Dry run - preview what will be installed without deploying
-helm install codewizard-helm-demo codewizard-helm-demo-0.1.0.tgz --dry-run
+helm install Matrix-helm-demo Matrix-helm-demo-0.1.0.tgz --dry-run
 ```
 
 ```sh
 # Install the packed helm chart
-helm install codewizard-helm-demo codewizard-helm-demo-0.1.0.tgz
+helm install Matrix-helm-demo Matrix-helm-demo-0.1.0.tgz
 ```
 
 ### Step 06 - Verify the installation
@@ -1602,22 +1602,22 @@ helm install codewizard-helm-demo codewizard-helm-demo-0.1.0.tgz
 helm ls
 
 # Show detailed status of the release
-helm status codewizard-helm-demo
+helm status Matrix-helm-demo
 
 # Get the rendered manifests of the release
-helm get manifest codewizard-helm-demo
+helm get manifest Matrix-helm-demo
 
 # Get the values used by the release
-helm get values codewizard-helm-demo
+helm get values Matrix-helm-demo
 
 # Check the resources
-kubectl get all -n codewizard
+kubectl get all -n Matrix
 ```
 
 ### Step 07 - Test the service
 
 - Perform an `HTTP GET` request, send it to the newly created cluster service.
-- Confirm that the response contains the `CodeWizard Helm Demo` message passed from the `values.yaml` file.
+- Confirm that the response contains the `Matrix Helm Demo` message passed from the `values.yaml` file.
 
 ```sh
 kubectl run busybox         \
@@ -1625,10 +1625,10 @@ kubectl run busybox         \
         --rm                \
         -it                 \
         --restart=Never     \
-        -- /bin/sh -c "wget -qO- http://codewizard-helm-demo.codewizard.svc.cluster.local"
+        -- /bin/sh -c "wget -qO- http://Matrix-helm-demo.Matrix.svc.cluster.local"
 
 ### Output:
-CodeWizard Helm Demo
+Matrix Helm Demo
 ```
 
 - You can also test the release name and revision endpoints defined in the ConfigMap:
@@ -1636,19 +1636,19 @@ CodeWizard Helm Demo
 ```sh
 # Get the release name
 kubectl run busybox --image=busybox --rm -it --restart=Never \
-  -- /bin/sh -c "wget -qO- http://codewizard-helm-demo.codewizard.svc.cluster.local/release/name"
+  -- /bin/sh -c "wget -qO- http://Matrix-helm-demo.Matrix.svc.cluster.local/release/name"
 
 # Get the release revision
 kubectl run busybox --image=busybox --rm -it --restart=Never \
-  -- /bin/sh -c "wget -qO- http://codewizard-helm-demo.codewizard.svc.cluster.local/release/revision"
+  -- /bin/sh -c "wget -qO- http://Matrix-helm-demo.Matrix.svc.cluster.local/release/revision"
 ```
 
 ```sh
 # upgrade and pass a different message than the one from the default values
 # Use the --set to pass the desired value
 helm  upgrade \
-  codewizard-helm-demo \
-  codewizard-helm-demo-0.1.0.tgz \
+  Matrix-helm-demo \
+  Matrix-helm-demo-0.1.0.tgz \
   --set nginx.conf.message="Helm Rocks"
 ```
 
@@ -1663,7 +1663,7 @@ kubectl run busybox         \
         --rm                \
         -it                 \
         --restart=Never     \
-        -- /bin/sh -c "wget -qO- http://codewizard-helm-demo.codewizard.svc.cluster.local"
+        -- /bin/sh -c "wget -qO- http://Matrix-helm-demo.Matrix.svc.cluster.local"
 
 ### Output:
 Helm Rocks
@@ -1673,7 +1673,7 @@ Helm Rocks
 
 ```sh
 kubectl run busybox --image=busybox --rm -it --restart=Never \
-  -- /bin/sh -c "wget -qO- http://codewizard-helm-demo.codewizard.svc.cluster.local/release/revision"
+  -- /bin/sh -c "wget -qO- http://Matrix-helm-demo.Matrix.svc.cluster.local/release/revision"
 
 ### Output:
 2
@@ -1685,22 +1685,22 @@ kubectl run busybox --image=busybox --rm -it --restart=Never \
 - A default maximum of 256 revisions will be returned.
 
 ```sh
-helm history codewizard-helm-demo
+helm history Matrix-helm-demo
 
 ### Sample output
 REVISION        UPDATED    STATUS          CHART                           APP VERSION     DESCRIPTION
-1               ...        superseded      codewizard-helm-demo-0.1.0      1.19.7          Install complete
-2               ...        deployed        codewizard-helm-demo-0.1.0      1.19.7          Upgrade complete
+1               ...        superseded      Matrix-helm-demo-0.1.0      1.19.7          Install complete
+2               ...        deployed        Matrix-helm-demo-0.1.0      1.19.7          Upgrade complete
 ```
 
 ### Step 11 - Rollback
 
 #### `helm rollback`
 
-- Rollback the `codewizard-helm-demo` release to previous version:
+- Rollback the `Matrix-helm-demo` release to previous version:
 
 ```sh
-helm rollback codewizard-helm-demo
+helm rollback Matrix-helm-demo
 
 ### Output:
 Rollback was a success! Happy Helming!
@@ -1773,14 +1773,14 @@ nginx:
 EOF
 
 # Install with the custom values file
-helm install custom-demo codewizard-helm-demo-0.1.0.tgz -f custom-values.yaml
+helm install custom-demo Matrix-helm-demo-0.1.0.tgz -f custom-values.yaml
 
 # Verify the replica count
-kubectl get deployment -n codewizard
+kubectl get deployment -n Matrix
 
 # Verify the message
 kubectl run busybox --image=busybox --rm -it --restart=Never \
-  -- /bin/sh -c "wget -qO- http://custom-demo.codewizard.svc.cluster.local"
+  -- /bin/sh -c "wget -qO- http://custom-demo.Matrix.svc.cluster.local"
 
 # Cleanup
 helm uninstall custom-demo
@@ -1819,17 +1819,17 @@ The error is a missing closing brace on line 4: `{{ .Values.brokenName }` should
 
 ```bash
 # Lint the chart to find errors
-helm lint codewizard-helm-demo
+helm lint Matrix-helm-demo
 
 # Try to render the template - this will show the error
-helm template codewizard-helm-demo
+helm template Matrix-helm-demo
 
 # Fix: the correct line should be:
 #   name: {{ .Values.brokenName }}
 # (two closing braces instead of one)
 
 # Don't forget to remove the broken test file
-rm codewizard-helm-demo/templates/broken.yaml
+rm Matrix-helm-demo/templates/broken.yaml
 ```
 
 </details>
@@ -1838,7 +1838,7 @@ rm codewizard-helm-demo/templates/broken.yaml
 
 #### 04. Use `--set` to Override Multiple Values
 
-Upgrade the `codewizard-helm-demo` release to use `3` replicas, image tag `1.21.0`, and the message `"Multi-set Override"` - all in a single command.
+Upgrade the `Matrix-helm-demo` release to use `3` replicas, image tag `1.21.0`, and the message `"Multi-set Override"` - all in a single command.
 
 #### Scenario:
 
@@ -1852,20 +1852,20 @@ Upgrade the `codewizard-helm-demo` release to use `3` replicas, image tag `1.21.
 
 ```bash
 # Method 1: multiple --set flags
-helm upgrade codewizard-helm-demo codewizard-helm-demo-0.1.0.tgz \
+helm upgrade Matrix-helm-demo Matrix-helm-demo-0.1.0.tgz \
   --set replicaCount=3 \
   --set image.tag="1.21.0" \
   --set nginx.conf.message="Multi-set Override"
 
 # Method 2: comma-separated (equivalent)
-helm upgrade codewizard-helm-demo codewizard-helm-demo-0.1.0.tgz \
+helm upgrade Matrix-helm-demo Matrix-helm-demo-0.1.0.tgz \
   --set replicaCount=3,image.tag=1.21.0,nginx.conf.message="Multi-set Override"
 
 # Verify the values
-helm get values codewizard-helm-demo
+helm get values Matrix-helm-demo
 
 # Verify replicas and image
-kubectl get deployment -n codewizard -o wide
+kubectl get deployment -n Matrix -o wide
 ```
 
 </details>
@@ -1874,7 +1874,7 @@ kubectl get deployment -n codewizard -o wide
 
 #### 05. Add a Conditional Resource
 
-Modify the `codewizard-helm-demo` chart to add an optional `Ingress` resource that is only created when `ingress.enabled` is set to `true` in `values.yaml`.
+Modify the `Matrix-helm-demo` chart to add an optional `Ingress` resource that is only created when `ingress.enabled` is set to `true` in `values.yaml`.
 
 #### Scenario:
 
@@ -1888,7 +1888,7 @@ Modify the `codewizard-helm-demo` chart to add an optional `Ingress` resource th
 
 ```bash
 # 1. Add ingress values to values.yaml
-cat <<EOF >> codewizard-helm-demo/values.yaml
+cat <<EOF >> Matrix-helm-demo/values.yaml
 
 ingress:
   enabled: false
@@ -1898,13 +1898,13 @@ EOF
 
 ```yaml
 # 2. Create templates/Ingress.yaml
-# Save this as codewizard-helm-demo/templates/Ingress.yaml:
+# Save this as Matrix-helm-demo/templates/Ingress.yaml:
 {{- if .Values.ingress.enabled }}
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: {{ include "webserver.fullname" . }}
-  namespace: codewizard
+  namespace: Matrix
   labels:
     {{- include "webserver.labels" . | nindent 4 }}
 spec:
@@ -1924,13 +1924,13 @@ spec:
 
 ```bash
 # 3. Verify: template without ingress (should NOT include Ingress resource)
-helm template codewizard-helm-demo | grep -A5 "kind: Ingress"
+helm template Matrix-helm-demo | grep -A5 "kind: Ingress"
 
 # 4. Verify: template WITH ingress enabled (should include Ingress resource)
-helm template codewizard-helm-demo --set ingress.enabled=true | grep -A20 "kind: Ingress"
+helm template Matrix-helm-demo --set ingress.enabled=true | grep -A20 "kind: Ingress"
 
 # 5. Cleanup - remove the ingress template
-rm codewizard-helm-demo/templates/Ingress.yaml
+rm Matrix-helm-demo/templates/Ingress.yaml
 ```
 
 </details>
@@ -1966,14 +1966,14 @@ app.kubernetes.io/team: {{ .Values.team | default "platform" }}
 # 2. Use in Deployment.yaml metadata:
 metadata:
   name: { { include "webserver.fullname" . } }
-  namespace: codewizard
+  namespace: Matrix
   annotations: { { - include "webserver.annotations" . | nindent 4 } }
   labels: { { - include "webserver.labels" . | nindent 4 } }
 ```
 
 ```bash
 # 3. Verify the rendered output
-helm template codewizard-helm-demo --set team="devops" | grep -A5 "annotations"
+helm template Matrix-helm-demo --set team="devops" | grep -A5 "annotations"
 ```
 
 </details>
@@ -2016,10 +2016,10 @@ env:
 
 ```bash
 # 3. Verify rendered output
-helm template codewizard-helm-demo | grep -A15 "env:"
+helm template Matrix-helm-demo | grep -A15 "env:"
 
 # 4. Override from command line
-helm template codewizard-helm-demo \
+helm template Matrix-helm-demo \
   --set "env[0].name=CUSTOM_VAR" \
   --set "env[0].value=custom-value" | grep -A5 "env:"
 ```
@@ -2030,7 +2030,7 @@ helm template codewizard-helm-demo \
 
 #### 08. Create a Helm Test
 
-Add a Helm test to the `codewizard-helm-demo` chart that verifies the service is reachable and returns the expected message.
+Add a Helm test to the `Matrix-helm-demo` chart that verifies the service is reachable and returns the expected message.
 
 #### Scenario:
 
@@ -2044,7 +2044,7 @@ Add a Helm test to the `codewizard-helm-demo` chart that verifies the service is
 
 ```bash
 # 1. Create the tests directory
-mkdir -p codewizard-helm-demo/templates/tests
+mkdir -p Matrix-helm-demo/templates/tests
 ```
 
 ```yaml
@@ -2053,7 +2053,7 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: {{ include "webserver.fullname" . }}-test-connection
-  namespace: codewizard
+  namespace: Matrix
   labels:
     {{- include "webserver.labels" . | nindent 4 }}
   annotations:
@@ -2065,7 +2065,7 @@ spec:
       command: ['sh', '-c']
       args:
         - |
-          RESPONSE=$(wget -qO- http://{{ include "webserver.fullname" . }}.codewizard.svc.cluster.local)
+          RESPONSE=$(wget -qO- http://{{ include "webserver.fullname" . }}.Matrix.svc.cluster.local)
           echo "Response: $RESPONSE"
           echo "$RESPONSE" | grep -q "{{ .Values.nginx.conf.message }}"
   restartPolicy: Never
@@ -2073,13 +2073,13 @@ spec:
 
 ```bash
 # 3. Install or upgrade the chart
-helm upgrade --install codewizard-helm-demo codewizard-helm-demo-0.1.0.tgz
+helm upgrade --install Matrix-helm-demo Matrix-helm-demo-0.1.0.tgz
 
 # 4. Run the test
-helm test codewizard-helm-demo
+helm test Matrix-helm-demo
 
 # Expected output:
-# NAME: codewizard-helm-demo
+# NAME: Matrix-helm-demo
 # ...
 # Phase: Succeeded
 ```
@@ -2151,7 +2151,7 @@ rm -rf myapp-with-deps
 
 #### 10. Create a Pre-Install Hook
 
-Add a `pre-install` hook to the `codewizard-helm-demo` chart that creates a Job to print a banner message before the main resources are installed.
+Add a `pre-install` hook to the `Matrix-helm-demo` chart that creates a Job to print a banner message before the main resources are installed.
 
 #### Scenario:
 
@@ -2169,7 +2169,7 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: {{ include "webserver.fullname" . }}-pre-install
-  namespace: codewizard
+  namespace: Matrix
   annotations:
     "helm.sh/hook": pre-install
     "helm.sh/hook-weight": "-5"
@@ -2187,15 +2187,15 @@ spec:
 
 ```bash
 # Install and observe the hook
-helm install codewizard-helm-demo codewizard-helm-demo-0.1.0.tgz
+helm install Matrix-helm-demo Matrix-helm-demo-0.1.0.tgz
 
 # The Job should run and complete before the main resources are created
 # Check the jobs (it may already be cleaned up due to hook-delete-policy)
-kubectl get jobs -n codewizard
+kubectl get jobs -n Matrix
 
 # Cleanup
-helm uninstall codewizard-helm-demo
-rm codewizard-helm-demo/templates/pre-install-hook.yaml
+helm uninstall Matrix-helm-demo
+rm Matrix-helm-demo/templates/pre-install-hook.yaml
 ```
 
 </details>
@@ -2221,22 +2221,22 @@ Use the `helm-diff` plugin to preview what changes an upgrade will make before a
 helm plugin install https://github.com/databus23/helm-diff
 
 # 2. Make sure the release is installed
-helm install codewizard-helm-demo codewizard-helm-demo-0.1.0.tgz
+helm install Matrix-helm-demo Matrix-helm-demo-0.1.0.tgz
 
 # 3. Preview what an upgrade would change (without applying)
-helm diff upgrade codewizard-helm-demo codewizard-helm-demo-0.1.0.tgz \
+helm diff upgrade Matrix-helm-demo Matrix-helm-demo-0.1.0.tgz \
   --set nginx.conf.message="Updated Message" \
   --set replicaCount=5
 
 # The output shows colorized diff of what resources would change
 
 # 4. If you're satisfied, apply the upgrade
-helm upgrade codewizard-helm-demo codewizard-helm-demo-0.1.0.tgz \
+helm upgrade Matrix-helm-demo Matrix-helm-demo-0.1.0.tgz \
   --set nginx.conf.message="Updated Message" \
   --set replicaCount=5
 
 # Cleanup
-helm uninstall codewizard-helm-demo
+helm uninstall Matrix-helm-demo
 ```
 
 </details>
@@ -2245,7 +2245,7 @@ helm uninstall codewizard-helm-demo
 
 #### 12. Create a NOTES.txt
 
-Add a `NOTES.txt` file to the `codewizard-helm-demo` chart that displays the release name, namespace, and instructions for testing the service after installation.
+Add a `NOTES.txt` file to the `Matrix-helm-demo` chart that displays the release name, namespace, and instructions for testing the service after installation.
 
 #### Scenario:
 
@@ -2265,7 +2265,7 @@ Add a `NOTES.txt` file to the `codewizard-helm-demo` chart that displays the rel
 ==================================================
 
 Release Name : {{ .Release.Name }}
-Namespace    : codewizard
+Namespace    : Matrix
 Revision     : {{ .Release.Revision }}
 Chart Version: {{ .Chart.Version }}
 App Version  : {{ .Chart.AppVersion }}
@@ -2273,7 +2273,7 @@ App Version  : {{ .Chart.AppVersion }}
 To test the service, run:
 
   kubectl run busybox --image=busybox --rm -it --restart=Never \
-    -- /bin/sh -c "wget -qO- http://{{ include "webserver.fullname" . }}.codewizard.svc.cluster.local"
+    -- /bin/sh -c "wget -qO- http://{{ include "webserver.fullname" . }}.Matrix.svc.cluster.local"
 
 To check release status:
 
@@ -2286,14 +2286,14 @@ To uninstall:
 
 ```bash
 # Install and verify the NOTES are displayed
-helm install codewizard-helm-demo codewizard-helm-demo-0.1.0.tgz
+helm install Matrix-helm-demo Matrix-helm-demo-0.1.0.tgz
 
 # The NOTES should be displayed after installation
 # You can also view them again with:
-helm status codewizard-helm-demo
+helm status Matrix-helm-demo
 
 # Cleanup
-helm uninstall codewizard-helm-demo
+helm uninstall Matrix-helm-demo
 ```
 
 </details>
@@ -2302,16 +2302,16 @@ helm uninstall codewizard-helm-demo
 
 ## Finalize & Cleanup
 
-- To remove all resources created by this lab, uninstall the `codewizard-helm-demo` release:
+- To remove all resources created by this lab, uninstall the `Matrix-helm-demo` release:
 
 ```sh
-helm uninstall codewizard-helm-demo
+helm uninstall Matrix-helm-demo
 ```
 
 - (Optional) If you have created a dedicated namespace for this lab, you can delete it by running:
 
 ```sh
-kubectl delete namespace codewizard
+kubectl delete namespace Matrix
 ```
 
 - (Optional) Remove added Helm repositories:
@@ -2340,9 +2340,9 @@ helm version
 Check pod status and logs by running the following commands:
 
 ```sh
-kubectl get pods -n codewizard
-kubectl describe pod <pod-name> -n codewizard
-kubectl logs <pod-name> -n codewizard
+kubectl get pods -n Matrix
+kubectl describe pod <pod-name> -n Matrix
+kubectl logs <pod-name> -n Matrix
 ```
 
 <br>
@@ -2352,8 +2352,8 @@ kubectl logs <pod-name> -n codewizard
 Ensure the service and pods are running by running the following commands:
 
 ```sh
-kubectl get svc -n codewizard
-kubectl get pods -n codewizard
+kubectl get svc -n Matrix
+kubectl get pods -n Matrix
 ```
 
 <br>
@@ -2363,7 +2363,7 @@ kubectl get pods -n codewizard
 Double-check your `--set` or `--values` flags and confirm the upgrade by running:
 
 ```sh
-helm get values codewizard-helm-demo
+helm get values Matrix-helm-demo
 ```
 
 <br>
@@ -2373,8 +2373,8 @@ helm get values codewizard-helm-demo
 Use `helm template` and `helm lint` to find and debug template issues:
 
 ```sh
-helm template codewizard-helm-demo
-helm lint codewizard-helm-demo
+helm template Matrix-helm-demo
+helm lint Matrix-helm-demo
 ```
 
 <br>
@@ -2384,8 +2384,8 @@ helm lint codewizard-helm-demo
 Inspect hook resources (Jobs, Pods) to check their status and logs:
 
 ```sh
-kubectl get jobs -n codewizard
-kubectl logs job/<job-name> -n codewizard
+kubectl get jobs -n Matrix
+kubectl logs job/<job-name> -n Matrix
 ```
 
 ---

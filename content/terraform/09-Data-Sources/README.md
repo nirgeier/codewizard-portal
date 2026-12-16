@@ -58,7 +58,7 @@ output "kube_system_uid" {
 data "kubernetes_service" "web" {
   metadata {
     name      = "web"
-    namespace = "codewizard"
+    namespace = "Matrix"
   }
 }
 

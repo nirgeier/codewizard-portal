@@ -58,7 +58,7 @@ terraform graph | grep -E "kubernetes_" | head
 ## 04. taint and -replace
 
 ```sh
-terraform apply -replace="kubernetes_namespace.codewizard"
+terraform apply -replace="kubernetes_namespace.Matrix"
 # legacy equivalent: terraform taint <address> (deprecated since 0.15.2,
 # -replace is the modern form)
 ```
@@ -149,8 +149,8 @@ re-run validate.
 | resource stuck in state with `Tainted` status | `-replace` clears it |
 
 ```sh
-terraform plan -replace="kubernetes_namespace.codewizard"
-terraform apply -replace="kubernetes_namespace.codewizard"
+terraform plan -replace="kubernetes_namespace.Matrix"
+terraform apply -replace="kubernetes_namespace.Matrix"
 ```
 
 !!! note
@@ -303,7 +303,7 @@ identify the dependency edge between them.
 
 ```sh
 terraform graph | grep -E "kubernetes_(namespace|deployment)" | head -5
-# ... "kubernetes_namespace.codewizard" ...
+# ... "kubernetes_namespace.Matrix" ...
 # ... "kubernetes_deployment.web" ...
 # (edges show deployment depends on namespace)
 
@@ -323,18 +323,18 @@ configuration, and verify the cluster object is new (new UID).
   ◦ After apply, `kubectl get ns -o jsonpath uid` changed.
 
 !!! tip "Hint"
-    `terraform apply -replace="kubernetes_namespace.codewizard"`.
+    `terraform apply -replace="kubernetes_namespace.Matrix"`.
 
 <details>
 <summary>Solution</summary>
 
 ```sh
-OLD_UID=$(kubectl get ns codewizard -o jsonpath='{.metadata.uid}')
+OLD_UID=$(kubectl get ns Matrix -o jsonpath='{.metadata.uid}')
 
-terraform apply -replace="kubernetes_namespace.codewizard" -auto-approve
+terraform apply -replace="kubernetes_namespace.Matrix" -auto-approve
 # Plan: 1 to add, 0 to change, 1 to destroy.
 
-NEW_UID=$(kubectl get ns codewizard -o jsonpath='{.metadata.uid}')
+NEW_UID=$(kubectl get ns Matrix -o jsonpath='{.metadata.uid}')
 echo "$OLD_UID"; echo "$NEW_UID"   # different UIDs = replaced
 ```
 

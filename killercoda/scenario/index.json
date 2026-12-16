@@ -1,5 +1,5 @@
 {
-  "title": "Codewizard Terraform Labs",
+  "title": "Matrix Terraform Labs",
   "description": "Hands-on Terraform course: install, CLI workflow, providers, variables, state and the Kubernetes/Helm providers.",
   "details": {
     "skills": [
@@ -10,7 +10,7 @@
     ]
   },
   "backend": {
-    "imageId": "codewizard/terraform-labs:latest",
+    "imageId": "Matrix/terraform-labs:latest",
     "authenticated": false,
     "internet": true
   },
@@ -21,7 +21,7 @@
   ],
   "steps": [
     {
-      "title": "Welcome to the Codewizard Terraform Labs",
+      "title": "Welcome to the Matrix Terraform Labs",
       "text": "markdown:./step-01-welcome.md",
       "verifyFile": "/root/.verified-step-01"
     },

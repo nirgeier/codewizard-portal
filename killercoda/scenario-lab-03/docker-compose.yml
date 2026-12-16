@@ -7,7 +7,7 @@
 services:
   terraform-lab-03:
     build: .
-    image: codewizard/terraform-lab-03:latest
+    image: Matrix/terraform-lab-03:latest
     container_name: terraform-lab-03
     stdin_open: true
     tty: true

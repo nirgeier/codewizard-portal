@@ -1,5 +1,5 @@
 apiVersion: v2
-name: codewizard-helm-demo
+name: Matrix-helm-demo
 description: A Helm chart demo for Kubernetes
 
 # A chart can be either an 'application' or a 'library' chart.

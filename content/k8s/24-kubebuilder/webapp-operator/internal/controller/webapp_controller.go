@@ -18,10 +18,10 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
 	"sigs.k8s.io/controller-runtime/pkg/log"
 
-	webappv1 "codewizard.io/webapp-operator/api/v1"
+	webappv1 "Matrix.io/webapp-operator/api/v1"
 )
 
-const webappFinalizer = "apps.codewizard.io/finalizer"
+const webappFinalizer = "apps.Matrix.io/finalizer"
 
 // WebAppReconciler reconciles a WebApp object.
 type WebAppReconciler struct {
@@ -31,9 +31,9 @@ type WebAppReconciler struct {
 
 // RBAC markers - controller-gen turns these into config/rbac/role.yaml
 //
-//+kubebuilder:rbac:groups=apps.codewizard.io,resources=webapps,verbs=get;list;watch;create;update;patch;delete
-//+kubebuilder:rbac:groups=apps.codewizard.io,resources=webapps/status,verbs=get;update;patch
-//+kubebuilder:rbac:groups=apps.codewizard.io,resources=webapps/finalizers,verbs=update
+//+kubebuilder:rbac:groups=apps.Matrix.io,resources=webapps,verbs=get;list;watch;create;update;patch;delete
+//+kubebuilder:rbac:groups=apps.Matrix.io,resources=webapps/status,verbs=get;update;patch
+//+kubebuilder:rbac:groups=apps.Matrix.io,resources=webapps/finalizers,verbs=update
 //+kubebuilder:rbac:groups=apps,resources=deployments,verbs=get;list;watch;create;update;patch;delete
 //+kubebuilder:rbac:groups=core,resources=services,verbs=get;list;watch;create;update;patch;delete
 //+kubebuilder:rbac:groups=core,resources=configmaps,verbs=get;list;watch;create;update;patch;delete

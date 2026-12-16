@@ -52,7 +52,7 @@ export default function TerraformIndex() {
           <div style={{ marginTop: 18 }}>
             <a
               className="chip"
-              href="https://killercoda.com/codewizard/scenario/TerraformLabs"
+              href="https://killercoda.com/matrix/scenario/TerraformLabs"
               target="_blank"
               rel="noreferrer"
               style={{

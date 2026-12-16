@@ -25,11 +25,11 @@
 
 ## 01. Create Namespace
 
-- As completed in the previous lab, create the desired namespace [codewizard]:
+- As completed in the previous lab, create the desired namespace [Matrix]:
 
 ```sh
-kubectl create namespace codewizard
-namespace/codewizard created
+kubectl create namespace Matrix
+namespace/Matrix created
 ```
 
 - In order to set this is as the default namespace, please refer to <a href="../01-Namespace#2-setting-the-default-namespace-for-kubectl">set default namespace</a>.
@@ -47,7 +47,7 @@ apiVersion: apps/v1
 kind: Deployment # We use a deployment and not pod !!!!
 metadata:
   name: nginx # Deployment name
-  namespace: codewizard
+  namespace: Matrix
   labels:
     app: nginx # Deployment label
 spec:
@@ -71,7 +71,7 @@ spec:
 - Create the deployment using the `-f` flag & `--record=true`
 
 ```sh
-kubectl apply -n codewizard -f nginx.yaml --record=true
+kubectl apply -n Matrix -f nginx.yaml --record=true
 deployment.extensions/nginx created
 ```
 
@@ -80,7 +80,7 @@ deployment.extensions/nginx created
 ## 03. Verify That the Deployment Has Been Created
 
 ```sh
-kubectl get deployments -n codewizard
+kubectl get deployments -n Matrix
 NAME        DESIRED   CURRENT   UP-TO-DATE   AVAILABLE
 multitool   1         1         1            1
 nginx       1         1         1            1
@@ -91,7 +91,7 @@ nginx       1         1         1            1
 ## 04. Check if the Pods Are Running
 
 ```sh
-kubectl get pods -n codewizard
+kubectl get pods -n Matrix
 NAME                         READY   STATUS    RESTARTS
 multitool-7885b5f94f-9s7xh   1/1     Running   0
 nginx-647fb5956d-v8d2w       1/1     Running   0
@@ -105,7 +105,7 @@ nginx-647fb5956d-v8d2w       1/1     Running   0
 - Open a second terminal and execute:
 
 ```sh
-kubectl get pods -n codewizard --watch
+kubectl get pods -n Matrix --watch
 ```
 
 ---
@@ -122,14 +122,14 @@ spec:
 ## 07. Update the Deployment Using `kubectl apply`
 
 ```sh
-kubectl apply -n codewizard -f nginx.yaml --record=true
+kubectl apply -n Matrix -f nginx.yaml --record=true
 deployment.apps/nginx configured
 ```
 
 - Switch to the second terminal and you should see something like the following:
 
 ```sh
-kubectl get pods --watch -n codewizard
+kubectl get pods --watch -n Matrix
 NAME                         READY   STATUS    RESTARTS   AGE
 multitool-74477484b8-dj7th   1/1     Running   0          20m
 nginx-dc8bb9b45-hqdv9        1/1     Running   0          111s
@@ -162,7 +162,7 @@ nginx-dc8bb9b45-wkc68        1/1     Running             0          3s
 - Scaling down using `kubectl`, and not by editing the `YAML` file:
 
 ```sh
-kubectl scale -n codewizard --replicas=1 deployment/nginx
+kubectl scale -n Matrix --replicas=1 deployment/nginx
 ```
 
 - Switch to the second terminal. The current output should show something like this:
@@ -198,6 +198,6 @@ nginx-dc8bb9b45-x7j4g        0/1     Terminating   0          6m27s
 ## Cleanup
 
 ```sh
-kubectl delete deployment nginx -n codewizard
-kubectl delete deployment multitool -n codewizard
+kubectl delete deployment nginx -n Matrix
+kubectl delete deployment multitool -n Matrix
 ```

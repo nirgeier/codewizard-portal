@@ -1,6 +1,6 @@
 # Image registry & tag for the operator Docker image.
 # Override with: make docker-build IMG=myregistry/myop:v1
-IMG ?= codewizard.io/webapp-operator:latest
+IMG ?= Matrix.io/webapp-operator:latest
 
 # ENVTEST_K8S_VERSION: the Kubernetes version for envtest binaries
 ENVTEST_K8S_VERSION = 1.30.0

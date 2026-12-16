@@ -117,7 +117,7 @@ graph TB
     end
 
     subgraph cluster["Kubernetes Cluster"]
-        crd["CRD: webapps.apps.codewizard.io"]
+        crd["CRD: webapps.apps.Matrix.io"]
         ns["Namespace: webapp-system"]
         ctrl_pod["Controller Pod\n(our operator binary)"]
         webhook_svc["Webhook Service"]
@@ -193,10 +193,10 @@ webapp-operator/
     - `--plugins=go/v4` (default) uses the latest stable Go plugin
 
         ```bash
-        # Initialize with domain codewizard.io
+        # Initialize with domain Matrix.io
         kubebuilder init \
-            --domain codewizard.io \
-            --repo codewizard.io/webapp-operator
+            --domain Matrix.io \
+            --repo Matrix.io/webapp-operator
 
         # Initialize with an older plugin (kustomize only, no controller)
         kubebuilder init \
@@ -295,7 +295,7 @@ webapp-operator/
         make manifests
 
         # View generated CRD YAML
-        cat config/crd/bases/apps.codewizard.io_webapps.yaml
+        cat config/crd/bases/apps.Matrix.io_webapps.yaml
 
         # View generated RBAC
         cat config/rbac/role.yaml
@@ -316,10 +316,10 @@ webapp-operator/
         make install
 
         # Verify CRD is registered
-        kubectl get crds | grep codewizard
+        kubectl get crds | grep Matrix
 
         # Describe the CRD schema
-        kubectl describe crd webapps.apps.codewizard.io
+        kubectl describe crd webapps.apps.Matrix.io
 
         # What it runs:
         # kubectl apply -k config/crd
@@ -498,8 +498,8 @@ cd webapp-operator
 
 ```bash
 kubebuilder init \
-    --domain codewizard.io \
-    --repo   codewizard.io/webapp-operator
+    --domain Matrix.io \
+    --repo   Matrix.io/webapp-operator
 ```
 
 Output:
@@ -717,7 +717,7 @@ make manifests
 Inspect the generated CRD YAML:
 
 ```bash
-cat config/crd/bases/apps.codewizard.io_webapps.yaml
+cat config/crd/bases/apps.Matrix.io_webapps.yaml
 ```
 
 You will see the full OpenAPI v3 schema, validation rules, printer columns, and status subresource settings - all derived from the Go markers.
@@ -747,7 +747,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/log"
 
-	webappv1 "codewizard.io/webapp-operator/api/v1"
+	webappv1 "Matrix.io/webapp-operator/api/v1"
 )
 
 // WebAppReconciler reconciles a WebApp object.
@@ -758,9 +758,9 @@ type WebAppReconciler struct {
 
 // RBAC markers - these generate config/rbac/role.yaml when `make manifests` is run.
 //
-//+kubebuilder:rbac:groups=apps.codewizard.io,resources=webapps,verbs=get;list;watch;create;update;patch;delete
-//+kubebuilder:rbac:groups=apps.codewizard.io,resources=webapps/status,verbs=get;update;patch
-//+kubebuilder:rbac:groups=apps.codewizard.io,resources=webapps/finalizers,verbs=update
+//+kubebuilder:rbac:groups=apps.Matrix.io,resources=webapps,verbs=get;list;watch;create;update;patch;delete
+//+kubebuilder:rbac:groups=apps.Matrix.io,resources=webapps/status,verbs=get;update;patch
+//+kubebuilder:rbac:groups=apps.Matrix.io,resources=webapps/finalizers,verbs=update
 //+kubebuilder:rbac:groups=apps,resources=deployments,verbs=get;list;watch;create;update;patch;delete
 //+kubebuilder:rbac:groups=core,resources=services,verbs=get;list;watch;create;update;patch;delete
 //+kubebuilder:rbac:groups=core,resources=configmaps,verbs=get;list;watch;create;update;patch;delete
@@ -1150,8 +1150,8 @@ make manifests
 make install
 
 # Verify
-kubectl get crds | grep codewizard
-kubectl describe crd webapps.apps.codewizard.io | grep -A 20 "COLUMNS\|Validation"
+kubectl get crds | grep Matrix
+kubectl describe crd webapps.apps.Matrix.io | grep -A 20 "COLUMNS\|Validation"
 ```
 
 ### 06.02 Verify the short name works
@@ -1187,7 +1187,7 @@ Leave this running in one terminal and open a second terminal for the next steps
 Create `config/samples/apps_v1_webapp.yaml`:
 
 ```yaml
-apiVersion: apps.codewizard.io/v1
+apiVersion: apps.Matrix.io/v1
 kind: WebApp
 metadata:
   name: my-webapp
@@ -1360,7 +1360,7 @@ Finalizers let you run custom cleanup code before the resource is actually delet
 In `internal/controller/webapp_controller.go` add:
 
 ```go
-const webappFinalizer = "apps.codewizard.io/finalizer"
+const webappFinalizer = "apps.Matrix.io/finalizer"
 ```
 
 ### 10.02 Add finalizer handling to Reconcile
@@ -1497,7 +1497,7 @@ func (r *WebApp) validateWebApp() (admission.Warnings, error) {
 
     if len(errs) > 0 {
         return nil, apierrors.NewInvalid(
-            schema.GroupKind{Group: "apps.codewizard.io", Kind: "WebApp"},
+            schema.GroupKind{Group: "apps.Matrix.io", Kind: "WebApp"},
             r.Name,
             errs,
         )
@@ -1512,7 +1512,7 @@ func (r *WebApp) validateWebApp() (admission.Warnings, error) {
 ```bash
 # This should fail - replicas = 15 exceeds maximum of 10
 kubectl apply -f - <<EOF
-apiVersion: apps.codewizard.io/v1
+apiVersion: apps.Matrix.io/v1
 kind: WebApp
 metadata:
   name: invalid-webapp
@@ -1524,7 +1524,7 @@ spec:
 EOF
 
 # Expected error:
-# Error from server (WebApp.apps.codewizard.io "invalid-webapp" is invalid):
+# Error from server (WebApp.apps.Matrix.io "invalid-webapp" is invalid):
 #   spec.replicas: Invalid value: 15: must be between 1 and 10
 ```
 
@@ -1557,7 +1557,7 @@ import (
     corev1 "k8s.io/api/core/v1"
     "k8s.io/apimachinery/pkg/types"
 
-    webappv1 "codewizard.io/webapp-operator/api/v1"
+    webappv1 "Matrix.io/webapp-operator/api/v1"
     metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
@@ -1758,7 +1758,7 @@ make uninstall   # remove CRDs
 
 | Goal | Command |
 |------|---------|
-| Init new project | `kubebuilder init --domain codewizard.io --repo codewizard.io/my-op` |
+| Init new project | `kubebuilder init --domain Matrix.io --repo Matrix.io/my-op` |
 | Create CRD + controller | `kubebuilder create api --group apps --version v1 --kind MyKind` |
 | Create webhook | `kubebuilder create webhook --group apps --version v1 --kind MyKind --defaulting --programmatic-validation` |
 | Regenerate DeepCopy | `make generate` |
@@ -1771,7 +1771,7 @@ make uninstall   # remove CRDs
 | Deploy to cluster | `make deploy IMG=myregistry/myop:v1` |
 | Undeploy | `make undeploy` |
 | Remove CRDs | `make uninstall` |
-| View all API resources | `kubectl api-resources --api-group=apps.codewizard.io` |
+| View all API resources | `kubectl api-resources --api-group=apps.Matrix.io` |
 | Short-name get | `kubectl get wa` |
 | Watch reconcile logs | `kubectl logs -n webapp-system -l control-plane=controller-manager -f` |
 

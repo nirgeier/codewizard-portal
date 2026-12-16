@@ -1,6 +1,6 @@
-# Codewizard Terraform Labs - KillerCoda Scenario
+# Matrix Terraform Labs - KillerCoda Scenario
 
-KillerCoda scenario environment for the Codewizard Terraform Labs course
+KillerCoda scenario environment for the Matrix Terraform Labs course
 (labs 01-35 of `content/terraform`).
 
 ## Contents
@@ -16,7 +16,7 @@ killercoda/
 │   ├── install-kind.sh
 │   ├── install-helm.sh
 │   ├── install-semaphore.sh  # Semaphore UI (CI/CD web UI)
-│   ├── setup-motd.sh       # Installs the "Welcome to Codewizard Terraform Labs" MOTD
+│   ├── setup-motd.sh       # Installs the "Welcome to Matrix Terraform Labs" MOTD
 │   └── welcome.sh          # Shows the MOTD for every interactive shell
 ├── workspace/              # Starter terraform config copied to ~/terraform-labs
 │   ├── main.tf
@@ -65,7 +65,7 @@ docker compose exec terraform-lab-03 \
 ## Deploy to KillerCoda
 
 1. Push the built image to a registry KillerCoda can pull from, e.g.
-   `docker tag codewizard/terraform-labs:latest <registry>/codewizard-terraform-labs:v1 && docker push ...`.
+   `docker tag Matrix/terraform-labs:latest <registry>/Matrix-terraform-labs:v1 && docker push ...`.
 2. Commit this `killercoda/` folder to the repository that backs the
    KillerCoda universe (`index.json` lives in `scenario/`).
 3. Make sure the `backend.imageId` in `scenario/index.json` matches the
@@ -75,7 +75,7 @@ docker compose exec terraform-lab-03 \
 
 The welcome banner is defined in `scripts/setup-motd.sh` and installed to:
 
-- `/etc/update-motd.d/00-codewizard` (dynamic MOTD, shown on login)
+- `/etc/update-motd.d/00-Matrix` (dynamic MOTD, shown on login)
 - `/etc/motd` (static MOTD)
-- `/etc/profile.d/zz-codewizard-welcome.sh` (re-prints it for `docker exec`
+- `/etc/profile.d/zz-Matrix-welcome.sh` (re-prints it for `docker exec`
   and non-login shells)

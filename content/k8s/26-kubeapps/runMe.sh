@@ -6,17 +6,17 @@ helm repo update
 helm install -n kubeapps --create-namespace kubeapps bitnami/kubeapps
 
 # Create the namespace
-kubectl     create   ns codewizard
+kubectl     create   ns Matrix
 
 # Create the required service accountt
 kubectl     create                              \
             serviceaccount kubeapps-operator    \
-            -n codewizard
+            -n Matrix
 
 # Create the required role binding
 kubectl     create                                          \
             clusterrolebinding kubeapps-operator            \
-            --serviceaccount=codewizard:kubeapps-operator   \
+            --serviceaccount=Matrix:kubeapps-operator   \
             --clusterrole=cluster-admin                         
 
 # Apply the secret
@@ -26,7 +26,7 @@ apiVersion: v1
 kind: Secret
 metadata:
     name: kubeapps-operator-token
-    namespace: codewizard
+    namespace: Matrix
     annotations:
     kubernetes.io/service-account.name: kubeapps-operator
 type: kubernetes.io/service-account-token
@@ -36,7 +36,7 @@ EOF
 kubectl get                                             \
         secret kubeapps-operator-token                  \
         -o go-template='{{.data.token | base64decode}}' \
-        -n codewizard                                   
+        -n Matrix                                   
         
 # Port forward so we can view the dashboard
 kubectl port-forward            \

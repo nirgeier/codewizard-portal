@@ -130,7 +130,7 @@ export function CoursePage({
             coursePrefix === "terraform-labs" ? (
               <a
                 className="sidebar-toggle"
-                href="https://killercoda.com/codewizard/scenario/TerraformLabs"
+                href="https://killercoda.com/matrix/scenario/TerraformLabs"
                 target="_blank"
                 rel="noreferrer"
                 title="Run this lab interactively on Killercoda"

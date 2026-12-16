@@ -32,7 +32,7 @@
 resource "kubernetes_config_map" "app" {
   metadata {
     name      = "app-config"
-    namespace = kubernetes_namespace.codewizard.metadata[0].name
+    namespace = kubernetes_namespace.Matrix.metadata[0].name
   }
 
   data = {
@@ -51,7 +51,7 @@ resource "kubernetes_config_map" "app" {
 resource "kubernetes_config_map" "scripts" {
   metadata {
     name      = "app-scripts"
-    namespace = kubernetes_namespace.codewizard.metadata[0].name
+    namespace = kubernetes_namespace.Matrix.metadata[0].name
   }
 
   # single file:
@@ -73,7 +73,7 @@ resource "kubernetes_config_map" "scripts" {
 resource "kubernetes_secret" "app" {
   metadata {
     name      = "app-secrets"
-    namespace = kubernetes_namespace.codewizard.metadata[0].name
+    namespace = kubernetes_namespace.Matrix.metadata[0].name
   }
 
   data = {
@@ -233,8 +233,8 @@ data "kubernetes_secret" "db" {
 
 ```sh
 # check who can read secrets in the cluster:
-kubectl auth can-i get secrets -n codewizard
-kubectl auth can-i get secrets -n codewizard --as=system:serviceaccount:codewizard:default
+kubectl auth can-i get secrets -n Matrix
+kubectl auth can-i get secrets -n Matrix --as=system:serviceaccount:Matrix:default
 ```
 
 ---
@@ -286,7 +286,7 @@ spec {
 Build a ConfigMap with three keys, apply it, and dump it with kubectl.
 
 #### Scenario:
-  ◦ `kubectl get configmap app-config -n codewizard -o yaml` shows the keys.
+  ◦ `kubectl get configmap app-config -n Matrix -o yaml` shows the keys.
   ◦ Changing a value in HCL produces an in-place update plan.
 
 !!! tip "Hint"
@@ -299,7 +299,7 @@ Build a ConfigMap with three keys, apply it, and dump it with kubectl.
 resource "kubernetes_config_map" "app" {
   metadata {
     name      = "app-config"
-    namespace = kubernetes_namespace.codewizard.metadata[0].name
+    namespace = kubernetes_namespace.Matrix.metadata[0].name
   }
 
   data = {
@@ -312,7 +312,7 @@ resource "kubernetes_config_map" "app" {
 
 ```sh
 terraform apply -auto-approve >/dev/null
-kubectl get configmap app-config -n codewizard -o jsonpath='{.data}'
+kubectl get configmap app-config -n Matrix -o jsonpath='{.data}'
 # {"APP_MODE":"production","FEATURE_X":"true","LOG_LEVEL":"info"}
 ```
 
@@ -338,7 +338,7 @@ mkdir -p files
 cat > files/app.conf <<'EOF'
 server {
   listen 8080;
-  server_name codewizard.local;
+  server_name Matrix.local;
 }
 EOF
 ```
@@ -347,7 +347,7 @@ EOF
 resource "kubernetes_config_map" "nginx_conf" {
   metadata {
     name      = "nginx-conf"
-    namespace = kubernetes_namespace.codewizard.metadata[0].name
+    namespace = kubernetes_namespace.Matrix.metadata[0].name
   }
 
   binary_data = {
@@ -358,7 +358,7 @@ resource "kubernetes_config_map" "nginx_conf" {
 
 ```sh
 terraform apply -auto-approve >/dev/null
-kubectl get configmap nginx-conf -n codewizard -o jsonpath='{.data.app\.conf}' | head -3
+kubectl get configmap nginx-conf -n Matrix -o jsonpath='{.data.app\.conf}' | head -3
 # server {
 #   listen 8080;
 ```
@@ -384,7 +384,7 @@ while `kubectl` decodes it for you.
 resource "kubernetes_secret" "app" {
   metadata {
     name      = "app-secrets"
-    namespace = kubernetes_namespace.codewizard.metadata[0].name
+    namespace = kubernetes_namespace.Matrix.metadata[0].name
   }
 
   data = {
@@ -398,11 +398,11 @@ resource "kubernetes_secret" "app" {
 terraform apply -auto-approve >/dev/null
 
 # raw storage is base64:
-kubectl get secret app-secrets -n codewizard -o jsonpath='{.data.DB_PASSWORD}'
+kubectl get secret app-secrets -n Matrix -o jsonpath='{.data.DB_PASSWORD}'
 # czNjUjN0LWZyb20tdGVycmFmb3Jt
 
 # decoded:
-kubectl get secret app-secrets -n codewizard -o jsonpath='{.data.DB_PASSWORD}' | base64 -d
+kubectl get secret app-secrets -n Matrix -o jsonpath='{.data.DB_PASSWORD}' | base64 -d
 # s3cr3t-from-terraform
 ```
 
@@ -443,10 +443,10 @@ Add to the container spec in your `kubernetes_deployment`:
 
 ```sh
 terraform apply -auto-approve >/dev/null
-kubectl rollout status deployment/web -n codewizard >/dev/null
+kubectl rollout status deployment/web -n Matrix >/dev/null
 
-POD=$(kubectl get pod -n codewizard -l app=web -o jsonpath='{.items[0].metadata.name}')
-kubectl exec -n codewizard $POD -- printenv APP_MODE LOG_LEVEL DB_PASSWORD
+POD=$(kubectl get pod -n Matrix -l app=web -o jsonpath='{.items[0].metadata.name}')
+kubectl exec -n Matrix $POD -- printenv APP_MODE LOG_LEVEL DB_PASSWORD
 # production
 # info
 # s3cr3t-from-terraform
@@ -490,9 +490,9 @@ verify the file exists inside the container.
 
 ```sh
 terraform apply -auto-approve >/dev/null
-kubectl rollout status deployment/web -n codewizard >/dev/null
-POD=$(kubectl get pod -n codewizard -l app=web -o jsonpath='{.items[0].metadata.name}')
-kubectl exec -n codewizard $POD -- cat /etc/nginx/conf.d/app.conf | head -2
+kubectl rollout status deployment/web -n Matrix >/dev/null
+POD=$(kubectl get pod -n Matrix -l app=web -o jsonpath='{.items[0].metadata.name}')
+kubectl exec -n Matrix $POD -- cat /etc/nginx/conf.d/app.conf | head -2
 # server {
 #   listen 8080;
 ```

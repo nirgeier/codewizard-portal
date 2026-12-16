@@ -44,7 +44,7 @@ resource "kubernetes_manifest" "sa" {
     kind       = "ServiceAccount"
     metadata = {
       name      = "deployer"
-      namespace = "codewizard"
+      namespace = "Matrix"
     }
   }
 }
@@ -63,7 +63,7 @@ resource "kubernetes_manifest" "role" {
     kind       = "Role"
     metadata = {
       name      = "pod-reader"
-      namespace = "codewizard"
+      namespace = "Matrix"
     }
     rules = [
       {
@@ -81,7 +81,7 @@ resource "kubernetes_manifest" "binding" {
     kind       = "RoleBinding"
     metadata = {
       name      = "deployer-reads-pods"
-      namespace = "codewizard"
+      namespace = "Matrix"
     }
     role_ref = {
       apiGroup = "rbac.authorization.k8s.io"
@@ -92,7 +92,7 @@ resource "kubernetes_manifest" "binding" {
       {
         kind      = "ServiceAccount"
         name      = "deployer"
-        namespace = "codewizard"
+        namespace = "Matrix"
       }
     ]
   }
@@ -110,7 +110,7 @@ resource "kubernetes_manifest" "cleanup" {
     kind       = "CronJob"
     metadata = {
       name      = "hourly-cleanup"
-      namespace = "codewizard"
+      namespace = "Matrix"
     }
     spec = {
       schedule = "0 * * * *"
@@ -139,13 +139,13 @@ resource "kubernetes_manifest" "cleanup" {
 
 ```sh
 kubectl auth can-i list pods \
-  --as=system:serviceaccount:codewizard:deployer \
-  -n codewizard
+  --as=system:serviceaccount:Matrix:deployer \
+  -n Matrix
 # yes
 
 kubectl auth can-i delete pods \
-  --as=system:serviceaccount:codewizard:deployer \
-  -n codewizard
+  --as=system:serviceaccount:Matrix:deployer \
+  -n Matrix
 # no
 ```
 
@@ -164,7 +164,7 @@ resource "kubernetes_manifest" "cm" {
     kind       = "ConfigMap"
     metadata = {
       name      = "from-manifest"
-      namespace = "codewizard"
+      namespace = "Matrix"
     }
     data = { hello = "world" }
   }
@@ -231,9 +231,9 @@ Verbs cheat sheet: `get`, `list`, `watch` (read), `create`, `update`, `patch`
 (write), `delete`, `deletecollection` (destroy) - plus `log` via `pods/log`.
 
 ```sh
-kubectl get roles,rolebindings -n codewizard
-kubectl describe role pod-reader -n codewizard
-kubectl auth can-i --list --as=system:serviceaccount:codewizard:deployer -n codewizard
+kubectl get roles,rolebindings -n Matrix
+kubectl describe role pod-reader -n Matrix
+kubectl auth can-i --list --as=system:serviceaccount:Matrix:deployer -n Matrix
 ```
 
 !!! warning
@@ -266,10 +266,10 @@ spec = {
 | `concurrency_policy` | - | yes | what happens when the previous run is still going |
 
 ```sh
-kubectl create job --from=cronjob/hourly-cleanup manual-run -n codewizard   # force a run now
-kubectl get jobs -n codewizard
-kubectl logs -n codewizard job/manual-run
-kubectl wait --for=condition=complete job/manual-run -n codewizard --timeout=60s
+kubectl create job --from=cronjob/hourly-cleanup manual-run -n Matrix   # force a run now
+kubectl get jobs -n Matrix
+kubectl logs -n Matrix job/manual-run
+kubectl wait --for=condition=complete job/manual-run -n Matrix --timeout=60s
 ```
 
 !!! note
@@ -344,7 +344,7 @@ Manage a ServiceAccount named `deployer` in your namespace with
 `kubernetes_manifest`, and verify it exists.
 
 #### Scenario:
-  ◦ `kubectl get sa deployer -n codewizard` shows it.
+  ◦ `kubectl get sa deployer -n Matrix` shows it.
   ◦ Changing a metadata label produces an in-place update plan.
 
 !!! tip "Hint"
@@ -360,7 +360,7 @@ resource "kubernetes_manifest" "sa" {
     kind       = "ServiceAccount"
     metadata = {
       name      = "deployer"
-      namespace = kubernetes_namespace.codewizard.metadata[0].name
+      namespace = kubernetes_namespace.Matrix.metadata[0].name
       labels = { managed-by = "terraform" }
     }
   }
@@ -369,7 +369,7 @@ resource "kubernetes_manifest" "sa" {
 
 ```sh
 terraform apply -auto-approve >/dev/null
-kubectl get sa deployer -n codewizard
+kubectl get sa deployer -n Matrix
 # NAME       SECRETS   AGE
 # deployer   0         5s
 ```
@@ -398,7 +398,7 @@ resource "kubernetes_manifest" "role" {
     kind       = "Role"
     metadata = {
       name      = "pod-reader"
-      namespace = "codewizard"
+      namespace = "Matrix"
     }
     rules = [
       {
@@ -416,7 +416,7 @@ resource "kubernetes_manifest" "binding" {
     kind       = "RoleBinding"
     metadata = {
       name      = "deployer-reads-pods"
-      namespace = "codewizard"
+      namespace = "Matrix"
     }
     role_ref = {
       apiGroup = "rbac.authorization.k8s.io"
@@ -427,7 +427,7 @@ resource "kubernetes_manifest" "binding" {
       {
         kind      = "ServiceAccount"
         name      = "deployer"
-        namespace = "codewizard"
+        namespace = "Matrix"
       }
     ]
   }
@@ -438,11 +438,11 @@ resource "kubernetes_manifest" "binding" {
 terraform apply -auto-approve >/dev/null
 
 kubectl auth can-i list pods \
-  --as=system:serviceaccount:codewizard:deployer -n codewizard
+  --as=system:serviceaccount:Matrix:deployer -n Matrix
 # yes
 
 kubectl auth can-i delete pods \
-  --as=system:serviceaccount:codewizard:deployer -n codewizard
+  --as=system:serviceaccount:Matrix:deployer -n Matrix
 # no
 ```
 
@@ -454,7 +454,7 @@ Create an hourly CronJob via manifest and confirm the scheduler picked it
 up (schedule + lastScheduleTime visible).
 
 #### Scenario:
-  ◦ `kubectl get cronjob -n codewizard` shows `0 * * * *`.
+  ◦ `kubectl get cronjob -n Matrix` shows `0 * * * *`.
   ◦ After the next hourly boundary (or by forcing a job), a Job appears.
 
 !!! tip "Hint"
@@ -470,7 +470,7 @@ resource "kubernetes_manifest" "cleanup" {
     kind       = "CronJob"
     metadata = {
       name      = "hourly-cleanup"
-      namespace = "codewizard"
+      namespace = "Matrix"
     }
     spec = {
       schedule = "0 * * * *"
@@ -495,7 +495,7 @@ resource "kubernetes_manifest" "cleanup" {
 
 ```sh
 terraform apply -auto-approve >/dev/null
-kubectl get cronjob -n codewizard
+kubectl get cronjob -n Matrix
 # NAME           SCHEDULE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
 # hourly-cleanup 0 * * * *     False     0        <none>          5s
 ```
@@ -524,7 +524,7 @@ resource "kubernetes_manifest" "job" {
     kind       = "Job"
     metadata = {
       name      = "hello-job"
-      namespace = "codewizard"
+      namespace = "Matrix"
     }
     spec = {
       template = {
@@ -544,10 +544,10 @@ resource "kubernetes_manifest" "job" {
 
 ```sh
 terraform apply -auto-approve >/dev/null
-kubectl wait --for=condition=complete job/hello-job -n codewizard --timeout=60s
+kubectl wait --for=condition=complete job/hello-job -n Matrix --timeout=60s
 # job.batch/hello-job condition met
 
-kubectl logs -n codewizard job/hello-job
+kubectl logs -n Matrix job/hello-job
 # job-ran-successfully
 ```
 
@@ -559,7 +559,7 @@ Destroy the stack and verify every object is gone - especially the
 RoleBinding, which is the security-critical piece.
 
 #### Scenario:
-  ◦ `kubectl get rolebinding,sa,cronjob -n codewizard` → NotFound/empty.
+  ◦ `kubectl get rolebinding,sa,cronjob -n Matrix` → NotFound/empty.
   ◦ `can-i` for the removed SA now fails (subject unknown).
 
 !!! tip "Hint"
@@ -571,11 +571,11 @@ RoleBinding, which is the security-critical piece.
 ```sh
 terraform destroy -auto-approve >/dev/null
 
-kubectl get rolebinding,sa,cronjob,job -n codewizard 2>/dev/null
+kubectl get rolebinding,sa,cronjob,job -n Matrix 2>/dev/null
 # No resources found / NotFound errors
 
 kubectl auth can-i list pods \
-  --as=system:serviceaccount:codewizard:deployer -n codewizard
+  --as=system:serviceaccount:Matrix:deployer -n Matrix
 # Error from server (NotFound): serviceaccounts "deployer" not found
 ```
 

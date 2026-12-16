@@ -1,13 +1,13 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: codewizard
+  name: Matrix
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: secrets-app
-  namespace: codewizard
+  namespace: Matrix
 spec:
   replicas: 1
   selector:
@@ -37,11 +37,11 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: codewizard-secrets
-  namespace: codewizard
+  name: Matrix-secrets
+  namespace: Matrix
 spec:
   selector:
-    app: codewizard-secrets
+    app: Matrix-secrets
   ports:
     - protocol: TCP
       port: 5000

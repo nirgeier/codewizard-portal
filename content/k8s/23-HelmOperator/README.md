@@ -62,10 +62,10 @@ operator-sdk                \
         --group   demo      \
         --plugins helm      \
         --version v1alpha1  \
-        --domain  codewizard.co.il
+        --domain  Matrix.co.il
 ```
 
-- This creates the `nginx-operator` project specifically for watching the `Nginx` resource with APIVersion `demo.codewizard.co.il/v1alpha1` and Kind `Nginx`.
+- This creates the `nginx-operator` project specifically for watching the `Nginx` resource with APIVersion `demo.Matrix.co.il/v1alpha1` and Kind `Nginx`.
 
 ### Operator SDK Project Layout
 
@@ -79,7 +79,7 @@ operator-sdk                \
 ├── config
 │   ├── crd
 │   │   ├── bases
-│   │   │   └── demo.codewizard.co.il_nginxes.yaml
+│   │   │   └── demo.Matrix.co.il_nginxes.yaml
 │   │   └── kustomization.yaml
 │   ├── default
 │   │   ├── kustomization.yaml
@@ -183,7 +183,7 @@ operator-sdk                \
 
   ```yaml
   # Update `config/samples/demo_v1alpha1_nginx.yaml` to look like the following:
-  apiVersion: demo.codewizard.co.il/v1alpha1
+  apiVersion: demo.Matrix.co.il/v1alpha1
   kind: Nginx
   metadata:
     name: nginx-sample
@@ -197,7 +197,7 @@ operator-sdk                \
 
 ```yaml
 # Update `config/samples/demo_v1alpha1_nginx.yaml` to look like the following:
-apiVersion: demo.codewizard.co.il/v1alpha1
+apiVersion: demo.Matrix.co.il/v1alpha1
 kind: Nginx
 metadata:
   name: nginx-sample
@@ -306,5 +306,5 @@ kubectl logs deployment.apps/nginx-operator-controller-manager  -n nginx-operato
 - Review the CR status and events:
 
 ```sh
-kubectl describe nginxes.demo.codewizard.co.il
+kubectl describe nginxes.demo.Matrix.co.il
 ```

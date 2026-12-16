@@ -29,9 +29,9 @@
 ## 01. Create Namespace
 
 ```sh
-# In this sample `codewizard` is the desired namespace
-kubectl create namespace codewizard
-namespace/codewizard created
+# In this sample `Matrix` is the desired namespace
+kubectl create namespace Matrix
+namespace/Matrix created
 
 ### !!! Try to create the following namespace (with _ & -), and see what happens:
 kubectl create namespace my_namespace-
@@ -44,7 +44,7 @@ kubectl create namespace my_namespace-
 - To set the default namespace run:
 
 ```sh
-kubectl config set-context $(kubectl config current-context) --namespace=codewizard
+kubectl config set-context $(kubectl config current-context) --namespace=Matrix
 
 Context minikube modified.
 ```
@@ -58,7 +58,7 @@ kubectl config get-contexts
 CURRENT     NAME                 CLUSTER          AUTHINFO         NAMESPACE
             docker-desktop       docker-desktop   docker-desktop
             docker-for-desktop   docker-desktop   docker-desktop
-*           minikube             minikube         minikube         codewizard
+*           minikube             minikube         minikube         Matrix
 ```
 
 ---

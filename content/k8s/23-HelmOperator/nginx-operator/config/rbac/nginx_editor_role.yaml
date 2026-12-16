@@ -5,7 +5,7 @@ metadata:
   name: nginx-editor-role
 rules:
 - apiGroups:
-  - demo.codewizard.co.il
+  - demo.Matrix.co.il
   resources:
   - nginxes
   verbs:
@@ -17,7 +17,7 @@ rules:
   - update
   - watch
 - apiGroups:
-  - demo.codewizard.co.il
+  - demo.Matrix.co.il
   resources:
   - nginxes/status
   verbs:

@@ -1,4 +1,4 @@
-apiVersion: demo.codewizard.co.il/v1alpha1
+apiVersion: demo.Matrix.co.il/v1alpha1
 kind: Nginx
 metadata:
   name: nginx-sample

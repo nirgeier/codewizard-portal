@@ -34,7 +34,7 @@ kubectl proxy --port=8081 &
 # You can set those paramters out side of this script 
 #  export CLUSTER_URL=<url>
 CLUSTER_URL="${CLUSTER_URL:-127.0.0.1:8081}"
-CUSTOM_SCHEDULER="${CUSTOM_SCHEDULER:-codeWizardScheduler}"
+CUSTOM_SCHEDULER="${CUSTOM_SCHEDULER:-MatrixScheduler}"
 
 # Scheduler should always run 
 while true; do

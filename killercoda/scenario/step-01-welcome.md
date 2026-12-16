@@ -1,4 +1,4 @@
-# Welcome to the Codewizard Terraform Labs! 👋
+# Welcome to the Matrix Terraform Labs! 👋
 
 This environment is a **KillerCoda** scenario running an Ubuntu container
 with everything you need for the Terraform course pre-installed:
@@ -13,6 +13,6 @@ with everything you need for the Terraform course pre-installed:
 | `semaphore` | Semaphore UI — lightweight CI/CD web UI (port 3000) |
 
 Your workspace is `~/terraform-labs`. The MOTD you saw at login is generated
-by `/etc/update-motd.d/00-codewizard`.
+by `/etc/update-motd.d/00-Matrix`.
 
 Press **Next** when you are ready to verify the toolchain.

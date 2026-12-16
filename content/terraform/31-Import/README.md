@@ -75,9 +75,9 @@ defines:
 | Resource | Id format | Example |
 |---|---|---|
 | `kubernetes_namespace` | the name | `adopted-by-tf` |
-| `kubernetes_config_map` | `namespace/name` | `codewizard/app-config` |
-| `kubernetes_secret` | `namespace/name` | `codewizard/app-secrets` |
-| `kubernetes_deployment` | `namespace/name` | `codewizard/web` |
+| `kubernetes_config_map` | `namespace/name` | `Matrix/app-config` |
+| `kubernetes_secret` | `namespace/name` | `Matrix/app-secrets` |
+| `kubernetes_deployment` | `namespace/name` | `Matrix/web` |
 | `kubernetes_manifest` | `apiVersion:kind:namespace:name` | see below |
 | `helm_release` | `namespace/name` | `kube-system/metrics-server` |
 | `aws_instance` | the instance id | `i-0123456789abcdef0` |

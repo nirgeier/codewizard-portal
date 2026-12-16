@@ -1,17 +1,17 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: codewizard-secrets
-  namespace: codewizard
+  name: Matrix-secrets
+  namespace: Matrix
 spec:
   replicas: 1
   selector:
     matchLabels:
-      name: codewizard-secrets
+      name: Matrix-secrets
   template:
     metadata:
       labels:
-        name: codewizard-secrets
+        name: Matrix-secrets
     spec:
       containers:
         # This contaner will use plain ENV parametrs
@@ -33,11 +33,11 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: codewizard-secrets
-  namespace: codewizard
+  name: Matrix-secrets
+  namespace: Matrix
 spec:
   selector:
-    name: codewizard-secrets
+    name: Matrix-secrets
   ports:
     - protocol: TCP
       port: 5000

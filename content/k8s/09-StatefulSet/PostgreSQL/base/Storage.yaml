@@ -19,7 +19,7 @@ kind: PersistentVolumeClaim
 apiVersion: v1
 metadata:
   name: postgres-pv-claim
-  namespace: codewizard
+  namespace: Matrix
   labels:
     app: postgres
 spec:

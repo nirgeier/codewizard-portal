@@ -27,7 +27,7 @@ func (r *WebApp) SetupWebhookWithManager(mgr ctrl.Manager) error {
 // Defaulting webhook (MutatingAdmissionWebhook)
 // ────────────────────────────────────────────────────────────────────────────
 
-//+kubebuilder:webhook:path=/mutate-apps-codewizard-io-v1-webapp,mutating=true,failurePolicy=fail,sideEffects=None,groups=apps.codewizard.io,resources=webapps,verbs=create;update,versions=v1,name=mwebapp.kb.io,admissionReviewVersions=v1
+//+kubebuilder:webhook:path=/mutate-apps-Matrix-io-v1-webapp,mutating=true,failurePolicy=fail,sideEffects=None,groups=apps.Matrix.io,resources=webapps,verbs=create;update,versions=v1,name=mwebapp.kb.io,admissionReviewVersions=v1
 
 var _ webhook.Defaulter = &WebApp{}
 
@@ -57,7 +57,7 @@ func (r *WebApp) Default() {
 // Validation webhook (ValidatingAdmissionWebhook)
 // ────────────────────────────────────────────────────────────────────────────
 
-//+kubebuilder:webhook:path=/validate-apps-codewizard-io-v1-webapp,mutating=false,failurePolicy=fail,sideEffects=None,groups=apps.codewizard.io,resources=webapps,verbs=create;update,versions=v1,name=vwebapp.kb.io,admissionReviewVersions=v1
+//+kubebuilder:webhook:path=/validate-apps-Matrix-io-v1-webapp,mutating=false,failurePolicy=fail,sideEffects=None,groups=apps.Matrix.io,resources=webapps,verbs=create;update,versions=v1,name=vwebapp.kb.io,admissionReviewVersions=v1
 
 var _ webhook.Validator = &WebApp{}
 
@@ -131,7 +131,7 @@ func (r *WebApp) validateWebApp(oldWebApp *WebApp) (admission.Warnings, error) {
 
 	if len(errs) > 0 {
 		return nil, apierrors.NewInvalid(
-			schema.GroupKind{Group: "apps.codewizard.io", Kind: "WebApp"},
+			schema.GroupKind{Group: "apps.Matrix.io", Kind: "WebApp"},
 			r.Name,
 			errs,
 		)

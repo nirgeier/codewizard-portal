@@ -6,8 +6,8 @@ import { asset } from "@/lib/asset";
 
 export const metadata: Metadata = {
   title: {
-    default: "CodeWizard Academy",
-    template: "%s - CodeWizard Academy",
+    default: "Matrix Academy",
+    template: "%s - Matrix Academy",
   },
   description:
     "Hands-on course sites by Nir Geier: Kubernetes Labs, Terraform Labs, AI/MCP on Kubernetes, Advanced GitHub Copilot, and Copilot Agent Enablement.",

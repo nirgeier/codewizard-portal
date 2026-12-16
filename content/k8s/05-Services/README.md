@@ -40,11 +40,11 @@
 
 ```sh
 # If the namespace already exists and contains data form previous steps, let's clean it
-kubectl delete namespace codewizard
+kubectl delete namespace Matrix
 
-# Create the desired namespace [codewizard]
-kubectl create namespace codewizard
-namespace/codewizard created
+# Create the desired namespace [Matrix]
+kubectl create namespace Matrix
+namespace/Matrix created
 ```
 
 ---
@@ -53,15 +53,15 @@ namespace/codewizard created
 
 ```sh
 # Network tools pod
-kubectl create deployment -n codewizard multitool --image=praqma/network-multitool
+kubectl create deployment -n Matrix multitool --image=praqma/network-multitool
 deployment.apps/multitool created
 
 # nginx pod
-kubectl create deployment -n codewizard nginx --image=nginx
+kubectl create deployment -n Matrix nginx --image=nginx
 deployment.apps/nginx created
 
 # Verify that the pods running
-kubectl get all -n codewizard
+kubectl get all -n Matrix
 
 NAME                             READY   STATUS    RESTARTS   AGE
 pod/multitool-74477484b8-bdrwr   1/1     Running   0          29s
@@ -89,12 +89,12 @@ replicaset.apps/nginx-6799fc88d8       1         1         1       8s
 
 ```sh
 # Expose the service on port 80
-kubectl expose deployment nginx -n codewizard --port 80 --type ClusterIP
+kubectl expose deployment nginx -n Matrix --port 80 --type ClusterIP
 service/nginx exposed
 
 # Check the services and see it's type
 # Grab the ClusterIP - we will use it in the next steps
-kubectl get services -n codewizard
+kubectl get services -n Matrix
 
 NAME         TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)
 nginx        ClusterIP   10.109.78.182   <none>        80/TCP
@@ -108,12 +108,12 @@ nginx        ClusterIP   10.109.78.182   <none>        80/TCP
 
 ```sh
 # Get the name of the multitool pod to be used
-kubectl get pods -n codewizard
+kubectl get pods -n Matrix
 NAME
 multitool-XXXXXX-XXXXX
 
 # Run an interactive shell inside the network-multitool-container (same concept as with Docker)
-kubectl exec -it <pod name> -n codewizard -- sh
+kubectl exec -it <pod name> -n Matrix -- sh
 ```
 
 - Connect to the service in **any** of the following ways:
@@ -198,7 +198,7 @@ bash-5.0# curl -s nginx
 
 ```sh
 # bash-5.0# curl -s <service name>.<namespace>.svc.cluster.local
-bash-5.0# curl -s nginx.codewizard.svc.cluster.local
+bash-5.0# curl -s nginx.Matrix.svc.cluster.local
 ```
 
 ---
@@ -216,7 +216,7 @@ bash-5.0# curl -s nginx.codewizard.svc.cluster.local
 
 ```sh
 # Delete the existing service from previous steps
-kubectl delete svc nginx -n codewizard
+kubectl delete svc nginx -n Matrix
 service "nginx" deleted
 ```
 
@@ -226,12 +226,12 @@ service "nginx" deleted
 
 ```sh
 # As before but this time the type is a NodePort
-kubectl expose deployment -n codewizard nginx --port 80 --type NodePort
+kubectl expose deployment -n Matrix nginx --port 80 --type NodePort
 service/nginx exposed
 
 # Verify that the type is set to NodePort.
 # This time you should see ClusterIP and port as well
-kubectl get svc -n codewizard
+kubectl get svc -n Matrix
 NAME         TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)
 nginx        NodePort    100.65.29.172  <none>        80:32593/TCP
 ```
@@ -254,7 +254,7 @@ We can retrieve the allocated NodePort manually from the `kubectl get svc` outpu
 
 ```sh
 # Get the NodePort allocated to the 'nginx' service
-kubectl get svc nginx -n codewizard -o jsonpath='{.spec.ports[0].nodePort}{"\n"}'
+kubectl get svc nginx -n Matrix -o jsonpath='{.spec.ports[0].nodePort}{"\n"}'
 32593
 ```
 
@@ -309,7 +309,7 @@ curl -s http://<NODE_IP>:<NODE_PORT>
 
 ```sh
 # Delete the existing service from previous steps
-kubectl delete svc nginx -n codewizard
+kubectl delete svc nginx -n Matrix
 service "nginx" deleted
 ```
 <br>
@@ -318,7 +318,7 @@ service "nginx" deleted
 
 ```sh
 # As before this time the type is a LoadBalancer
-kubectl expose deployment nginx -n codewizard --port 80 --type LoadBalancer
+kubectl expose deployment nginx -n Matrix --port 80 --type LoadBalancer
 service/nginx exposed
 
 # In real cloud we should se an EXTERNAL-IP and we can access the service

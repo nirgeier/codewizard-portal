@@ -7,7 +7,7 @@ metrics:
 
 leaderElection:
   leaderElect: true
-  resourceName: 811c9dc5.codewizard.co.il
+  resourceName: 811c9dc5.Matrix.co.il
 # leaderElectionReleaseOnCancel defines if the leader should step down volume
 # when the Manager ends. This requires the binary to immediately end when the
 # Manager is stopped, otherwise, this setting is unsafe. Setting this significantly

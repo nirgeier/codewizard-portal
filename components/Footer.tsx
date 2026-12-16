@@ -4,16 +4,15 @@ const SOCIALS: { label: string; href: string }[] = [
   { label: "Discord", href: "https://discord.gg/U6xW23Ss" },
   {
     label: "Stack Overflow",
-    href: "https://stackoverflow.com/users/1755598/codewizard",
+    href: "https://stackoverflow.com/users/1755598/Matrix",
   },
   { label: "WhatsApp", href: "https://wa.me/972548122310" },
   { label: "nirgeier@gmail.com", href: "mailto:nirgeier@gmail.com" },
-  { label: "nirg@codewizard.co.il", href: "mailto:nirg@codewizard.co.il" },
 ];
 
 /**
  * Visitor counter badge: the visitor-badge.laobii.icu badge used on the
- * CodeWizard GitHub profile (page_id=nirgeier), served via GitHub's camo
+ * Matrix GitHub profile (page_id=nirgeier), served via GitHub's camo
  * proxy exactly as embedded in the profile README.
  */
 export function VisitorBadge() {

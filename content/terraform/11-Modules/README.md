@@ -96,14 +96,14 @@ output "name" {
 module "dev" {
   source = "./modules/namespace"
 
-  name   = "codewizard-dev"
+  name   = "Matrix-dev"
   labels = { team = "platform", env = "dev" }
 }
 
 module "prod" {
   source = "./modules/namespace"
 
-  name   = "codewizard-prod"
+  name   = "Matrix-prod"
   labels = { team = "platform", env = "prod" }
 }
 
@@ -136,7 +136,7 @@ flowchart TD
 module "env" {
   for_each = toset(["dev", "prod"])
   source   = "./modules/namespace"
-  name     = "codewizard-${each.key}"
+  name     = "Matrix-${each.key}"
 }
 
 output "env_names" {
@@ -348,13 +348,13 @@ terraform {
 
 module "dev" {
   source = "./modules/namespace"
-  name   = "codewizard-dev"
+  name   = "Matrix-dev"
   labels = { team = "platform", env = "dev" }
 }
 
 module "prod" {
   source = "./modules/namespace"
-  name   = "codewizard-prod"
+  name   = "Matrix-prod"
   labels = { team = "platform", env = "prod" }
 }
 
@@ -367,7 +367,7 @@ output "namespaces" {
 terraform init >/dev/null
 terraform apply -auto-approve >/dev/null
 terraform output namespaces
-# [ "codewizard-dev", "codewizard-prod" ]
+# [ "Matrix-dev", "Matrix-prod" ]
 ```
 
 </details>

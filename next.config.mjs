@@ -1,10 +1,10 @@
 /** @type {import('next').NextConfig} */
 
-// GitHub Pages build (GH_PAGES=1): project sites live under /codewizard-portal
+// GitHub Pages build (GH_PAGES=1): project sites live under /matrix-portal
 // and GitHub Pages has no cleanUrls, so routes must be directory-based
 // (trailingSlash). Vercel builds are unaffected (cleanUrls, no basePath).
 const ghPages = process.env.GH_PAGES === "1";
-const basePath = ghPages ? "/codewizard-portal" : "";
+const basePath = ghPages ? "/matrix-portal" : "";
 
 const nextConfig = {
   // `output: "export"` breaks `next dev` on Next 15.5: the dev server never
