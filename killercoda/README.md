@@ -65,7 +65,7 @@ docker compose exec terraform-lab-03 \
 ## Deploy to KillerCoda
 
 1. Push the built image to a registry KillerCoda can pull from, e.g.
-   `docker tag Matrix/terraform-labs:latest <registry>/Matrix-terraform-labs:v1 && docker push ...`.
+   `docker tag matrix/terraform-labs:latest <registry>/matrix-terraform-labs:v1 && docker push ...`.
 2. Commit this `killercoda/` folder to the repository that backs the
    KillerCoda universe (`index.json` lives in `scenario/`).
 3. Make sure the `backend.imageId` in `scenario/index.json` matches the
@@ -75,7 +75,7 @@ docker compose exec terraform-lab-03 \
 
 The welcome banner is defined in `scripts/setup-motd.sh` and installed to:
 
-- `/etc/update-motd.d/00-Matrix` (dynamic MOTD, shown on login)
+- `/etc/update-motd.d/00-matrix` (dynamic MOTD, shown on login)
 - `/etc/motd` (static MOTD)
 - `/etc/profile.d/zz-Matrix-welcome.sh` (re-prints it for `docker exec`
   and non-login shells)

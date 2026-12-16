@@ -13,6 +13,6 @@ with everything you need for the Terraform course pre-installed:
 | `semaphore` | Semaphore UI — lightweight CI/CD web UI (port 3000) |
 
 Your workspace is `~/terraform-labs`. The MOTD you saw at login is generated
-by `/etc/update-motd.d/00-Matrix`.
+by `/etc/update-motd.d/00-matrix`.
 
 Press **Next** when you are ready to verify the toolchain.

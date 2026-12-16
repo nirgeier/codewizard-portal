@@ -1,4 +1,4 @@
-# CodeWizard Terraform Labs — KillerCoda scenario image
+# Matrix Terraform Labs — KillerCoda scenario image
 # Ubuntu-based container with Terraform and the tooling used by the labs
 # (Docker, kind, kubectl, Helm) plus a welcome MOTD.
 
@@ -50,12 +50,12 @@ RUN bash /tmp/scripts/install-terraform.sh "${TERRAFORM_VERSION}" && \
     bash /tmp/scripts/install-semaphore.sh "${SEMAPHORE_VERSION}" && \
     rm -rf /tmp/scripts
 
-# Welcome MOTD ("CodeWizard Terraform Labs")
+# Welcome MOTD ("Matrix Terraform Labs")
 COPY scripts/setup-motd.sh /tmp/setup-motd.sh
 RUN bash /tmp/setup-motd.sh && rm -f /tmp/setup-motd.sh
 
 # Show the MOTD when an interactive shell starts
-COPY scripts/welcome.sh /etc/profile.d/zz-codewizard-welcome.sh
+COPY scripts/welcome.sh /etc/profile.d/zz-matrix-welcome.sh
 
 # Semaphore UI web interface (default port 3000)
 EXPOSE 3000

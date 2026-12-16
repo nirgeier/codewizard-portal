@@ -5,8 +5,8 @@ services:
       dockerfile: Dockerfile
       args:
         TERRAFORM_VERSION: "1.9.8"
-    image: Matrix/terraform-labs:latest
-    container_name: Matrix-terraform-labs
+    image: matrix/terraform-labs:latest
+    container_name: matrix-terraform-labs
     hostname: terraform-labs
     stdin_open: true
     tty: true

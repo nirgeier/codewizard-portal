@@ -10,7 +10,7 @@
     ]
   },
   "backend": {
-    "imageId": "Matrix/terraform-labs:latest",
+    "imageId": "matrix/terraform-labs:latest",
     "authenticated": false,
     "internet": true
   },
