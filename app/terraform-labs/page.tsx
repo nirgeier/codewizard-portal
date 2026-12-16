@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { flatLabs } from "@/lib/labs";
 import { TerraformLogo } from "@/components/TerraformLogo";
+import { MatrixLogo } from "@/components/MatrixLogo";
 import "@/components/copilot/copilot-site.css";
 
 export default function TerraformIndex() {
@@ -30,6 +31,8 @@ export default function TerraformIndex() {
             }}
           >
             <TerraformLogo />
+            {/* Matrix logo centered in the header. */}
+            <MatrixLogo size={30} color="#e6edf3" />
             <span>
               Learn <em>Terraform</em> by doing
             </span>
@@ -52,7 +55,7 @@ export default function TerraformIndex() {
           <div style={{ marginTop: 18 }}>
             <a
               className="chip"
-              href="https://killercoda.com/matrix/scenario/TerraformLabs"
+              href="https://killercoda.com/codewizard/scenario/TerraformLabs"
               target="_blank"
               rel="noreferrer"
               style={{

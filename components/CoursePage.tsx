@@ -11,6 +11,7 @@ import { getSite } from "@/lib/sites";
 import type { TaskTrack } from "@/lib/k8s-tasks";
 import { stripTasksSection } from "@/lib/terraform-tasks";
 import { TerraformLogo } from "@/components/TerraformLogo";
+import { MatrixLogo } from "@/components/MatrixLogo";
 import "@/components/copilot/copilot-site.css";
 
 export function generateCourseStaticParams(prefix: string) {
@@ -105,6 +106,8 @@ export function CoursePage({
                 {flatLabs(coursePrefix).find((l) => l.slug === slug)?.id ?? ""}{" "}
                 · {site.name}
               </span>
+              {/* Matrix logo centered between the lab pill and the title. */}
+              <MatrixLogo size={26} color="#e6edf3" />
               <h1 style={{ fontSize: "1.7rem", margin: 0 }}>{doc.title}</h1>
             </div>
           ) : (
@@ -130,7 +133,7 @@ export function CoursePage({
             coursePrefix === "terraform-labs" ? (
               <a
                 className="sidebar-toggle"
-                href="https://killercoda.com/matrix/scenario/TerraformLabs"
+                href="https://killercoda.com/codewizard/scenario/TerraformLabs"
                 target="_blank"
                 rel="noreferrer"
                 title="Run this lab interactively on Killercoda"
