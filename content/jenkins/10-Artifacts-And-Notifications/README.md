@@ -33,25 +33,10 @@ post {
 ## stash / unstash between stages
 
 Archived artifacts are for humans and history; the stash is for the pipeline
-itself:
-
-```groovy
-stage('Build') {
-    steps {
-        sh 'mkdir -p dist && echo app > dist/app.txt'
-        stash includes: 'dist/**', name: 'dist'
-    }
-}
-stage('Verify on another agent') {
-    agent { label 'linux' }
-    steps {
-        unstash 'dist'
-        sh 'cat dist/app.txt'
-    }
-}
-```
-
-The stash is deleted when the build ends.
+itself - files that must flow between stages or agents and disappear when the
+build ends. The syntax and a full example live in
+[06 Pipeline Deep Dive](../06-Pipeline-Deep-Dive/README.md). The rule of
+thumb: archive what you keep, stash what you pass.
 
 ## Notifications
 
