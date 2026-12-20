@@ -98,7 +98,7 @@ export const sites: Site[] = [
     description:
       "A hands-on course on Claude: effective prompting, Projects and knowledge, Claude Code for development, the Anthropic API, building MCP servers, agent tool use and production patterns.",
     kicker: "10 lessons | hands-on",
-    repo: "https://github.com/nirgeier/ClaudeLabs",
+    repo: "https://github.com/nirgeier/ClaudeCodeLab",
     path: "/claude-labs",
   },
   {
