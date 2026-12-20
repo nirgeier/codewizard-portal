@@ -1561,3 +1561,13 @@ a:hover {
   flex: none;
   object-fit: contain;
 }
+
+/* Portal course cards: uniform title height + yellow titles */
+.card-course h3 {
+  line-height: 1.25;
+  min-height: 2.5em;
+}
+
+.card-course h3 a {
+  color: #FFD700;
+}

@@ -27,7 +27,7 @@ export default function PortalPage() {
           </p>
           <div className="grid">
             {sites.map((site) => (
-              <div className="card" key={site.slug}>
+              <div className="card card-course" key={site.slug}>
                 <div className="meta">{site.kicker}</div>
                 <h3>
                   {site.icon ? (
