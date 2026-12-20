@@ -1,6 +1,15 @@
 import Link from "next/link";
 import { sites } from "@/lib/sites";
 import { asset } from "@/lib/asset";
+import { flatLabs } from "@/lib/labs";
+import { mergedLessons } from "@/lib/copilot-course-enriched";
+import { aiNav } from "@/lib/nav";
+
+function countFor(slug: string): number {
+  if (slug === "copilot-course") return mergedLessons.length;
+  if (slug === "ai-course") return aiNav[1].items.length;
+  return flatLabs(slug).length;
+}
 
 export default function PortalPage() {
   return (
@@ -28,7 +37,6 @@ export default function PortalPage() {
           <div className="grid">
             {sites.map((site) => (
               <div className="card card-course" key={site.slug}>
-                <div className="meta">{site.kicker}</div>
                 <h3>
                   {site.icon ? (
                     <img
@@ -40,7 +48,13 @@ export default function PortalPage() {
                   ) : null}
                   <Link href={site.path}>{site.title}</Link>
                 </h3>
-                <p>{site.subtitle}</p>
+                <p>
+                  <strong>
+                    {countFor(site.slug)} {site.unit ?? "labs"}
+                  </strong>
+                  {" · "}
+                  {site.subtitle}
+                </p>
                 <p>{site.description}</p>
                 <div className="card-actions">
                   <Link className="btn" href={site.path}>
