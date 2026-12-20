@@ -29,6 +29,8 @@ const FLAT_COURSES = new Set([
   "jenkins-labs",
   "argocd-labs",
   "github-actions-labs",
+  "openshift-labs",
+  "vercel-labs",
 ]);
 
 export function CoursePage({
