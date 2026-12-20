@@ -112,6 +112,9 @@ const CONTENT_DIR: Record<string, string> = {
   "ansible-labs": "ansible",
   "claude-labs": "claude",
   "n8n-labs": "n8n",
+  "jenkins-labs": "jenkins",
+  "argocd-labs": "argocd",
+  "github-actions-labs": "github-actions",
 };
 
 /** Read a markdown file and extract its first heading as the title. */

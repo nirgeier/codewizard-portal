@@ -83,6 +83,8 @@ const COURSE_REPOS: Record<string, string> = {
   "kubernetes-labs": "https://github.com/nirgeier/KubernetesLabs",
   "ai-course": "https://github.com/nirgeier/AI-Course-K8",
   "copilot-course": "https://github.com/nirgeier/Advanced-GitHub-Copilot-Course",
+  "jenkins-labs": "https://github.com/nirgeier/JenkinsLabs",
+  "argocd-labs": "https://github.com/nirgeier/ArgoCDLabs",
 };
 
 /** Content folder per course, matching lib/md.ts CONTENT_DIR. */

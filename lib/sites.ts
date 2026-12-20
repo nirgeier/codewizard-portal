@@ -122,6 +122,39 @@ export const sites: Site[] = [
     path: "/n8n-labs",
     icon: "/assets/icons/n8n.svg",
   },
+  {
+    slug: "jenkins-labs",
+    name: "JenkinsLabs",
+    title: "Jenkins Labs",
+    subtitle: "CI/CD with Jenkins: from a Docker install to shared libraries",
+    description:
+      "A hands-on Jenkins course: run Jenkins in Docker, configure it as code, drive it from the CLI, build jobs and pipelines, add SonarQube quality gates and package reusable shared libraries.",
+    kicker: "6 labs | hands-on",
+    repo: "https://github.com/nirgeier/JenkinsLabs",
+    path: "/jenkins-labs",
+  },
+  {
+    slug: "argocd-labs",
+    name: "ArgoCDLabs",
+    title: "Argo CD Labs",
+    subtitle: "GitOps with Argo CD: from installation to progressive delivery",
+    description:
+      "A hands-on Argo CD course: install on kind, define apps and sync policies, roll back, manage multi-cluster and app-of-apps layouts, Helm and Kustomize, RBAC, SSO, secrets, the image updater, monitoring, disaster recovery, multi-tenancy, ApplicationSets and progressive delivery.",
+    kicker: "26 labs | hands-on",
+    repo: "https://github.com/nirgeier/ArgoCDLabs",
+    path: "/argocd-labs",
+  },
+  {
+    slug: "github-actions-labs",
+    name: "GithubActionsLabs",
+    title: "GitHub Actions Labs",
+    subtitle: "CI/CD on GitHub: workflows, runners, security and releases",
+    description:
+      "A hands-on GitHub Actions course: workflow syntax, triggers, runners, expressions and matrices, artifacts and caching, services, reusable workflows and custom actions, permissions and OIDC, environments, concurrency, Dependabot, packages, full CI/CD pipelines, branch protection, code scanning, self-hosted runners and advanced patterns.",
+    kicker: "31 labs | hands-on",
+    repo: "https://github.com/nirgeier/GithubActionsLabs",
+    path: "/github-actions-labs",
+  },
 ];
 
 export function getSite(slug: string): Site | undefined {

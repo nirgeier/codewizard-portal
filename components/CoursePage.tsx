@@ -26,6 +26,9 @@ const FLAT_COURSES = new Set([
   "ansible-labs",
   "claude-labs",
   "n8n-labs",
+  "jenkins-labs",
+  "argocd-labs",
+  "github-actions-labs",
 ]);
 
 export function CoursePage({
