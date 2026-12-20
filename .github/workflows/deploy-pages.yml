@@ -1,7 +1,7 @@
 name: Deploy portal to GitHub Pages
 
 # Builds the Next.js portal as a static export (GH_PAGES=1 -> basePath
-# /Matrix-portal, trailing slashes) and publishes out/ to gh-pages.
+# /codewizard-portal, trailing slashes) and publishes out/ to gh-pages.
 
 on:
   push:

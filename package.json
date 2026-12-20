@@ -1,8 +1,8 @@
 {
-  "name": "matrix-portal",
+  "name": "codewizard-portal",
   "version": "1.0.0",
   "private": true,
-  "description": "Unified framework for all Matrix course sites: shared design system + one workspace per site.",
+  "description": "Unified framework for all CodeWizard course sites: shared design system + one workspace per site.",
   "workspaces": [
     "shared",
     "sites/*"

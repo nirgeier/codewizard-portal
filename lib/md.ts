@@ -314,7 +314,7 @@ export function preprocess(md: string): string {
   let text = out.join("\n");
 
   // Image path normalization (prefix with basePath so GitHub Pages, which
-  // serves the site under /matrix-portal, resolves them correctly)
+  // serves the site under /codewizard-portal, resolves them correctly)
   text = text
     .replace(/(\.\.\/)+assets\/images\//g, `${BASE_PATH}/assets/images/`)
     .replace(/(^|[( "])assets\/images\//g, `$1${BASE_PATH}/assets/images/`);

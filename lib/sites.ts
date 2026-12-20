@@ -65,7 +65,7 @@ export const sites: Site[] = [
     description:
       "Turn AI into a practical capability: advanced prompt engineering, Microsoft 365 Copilot, Enterprise ChatGPT, GitHub Copilot, Copilot Studio agents, MCP connections, business use cases, ROI measurement and responsible AI - with guided labs and an AI Champion capstone.",
     kicker: "14 modules | 3 days | ~60% hands-on",
-    repo: "https://github.com/nirgeier/matrix-portal",
+    repo: "https://github.com/nirgeier/CodeWizard",
     path: "/ai-champions",
   },
   {

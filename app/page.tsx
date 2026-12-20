@@ -6,7 +6,7 @@ export default function PortalPage() {
     <>
       <section className="hero">
         <div className="wrap">
-          <span className="kicker">Matrix Academy</span>
+          <span className="kicker">CodeWizard Academy</span>
           <h1>
             Course <em>Portal</em>
           </h1>

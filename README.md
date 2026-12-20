@@ -1,6 +1,6 @@
-# Matrix - Unified Vercel Course Framework
+# CodeWizard - Unified Vercel Course Framework
 
-One framework folder for every Matrix course site: a shared design
+One framework folder for every CodeWizard course site: a shared design
 system plus one workspace per site. Every site is its own Next.js app
 (static export, deployable to Vercel independently) and consumes the same
 styles, components, types and brand assets from `@cw/shared`.
@@ -17,7 +17,7 @@ header, light blue-grey background, pink accent - applied across all sites.
 
 This repository is the course portal itself (deployed to
 https://devops-courses.vercel.app and to GitHub Pages at
-https://nirgeier.github.io/Matrix-portal/ via `.github/workflows/deploy-pages.yml`).
+https://nirgeier.github.io/codewizard-portal/ via `.github/workflows/deploy-pages.yml`).
 The old standalone portal lives in `~/repositories/vercel2`.
 
 ## Structure
@@ -35,7 +35,7 @@ vercel/
 │   │                       #   ContentBlocks, InlineCode, LessonTasks, MarkdownBlock,
 │   │                       #   Mermaid, SolutionBody, TasksPageInner
 │   ├── lib/types.ts        # Lesson, Task, ContentBlock, NavLink
-│   └── assets/             # brand logos (Matrix.png)
+│   └── assets/             # brand logos (codeWizard.png)
 ├── sites/
 │   ├── kubernetes-labs/    # Next.js app: app/, components/, lib/, content/, public/
 │   └── ai-copilot/         # Next.js app: app/, components/, lib/, public/

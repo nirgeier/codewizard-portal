@@ -4,7 +4,7 @@ export interface Logo {
 }
 
 const DEFAULT_LOGOS: Logo[] = [
-  { src: "/matrix.svg", alt: "Matrix" },
+  { src: "/assets/images/codeWizard.png", alt: "CodeWizard Academy" },
 ];
 
 export default function LogoButton({ logos = DEFAULT_LOGOS }: { logos?: Logo[] }) {

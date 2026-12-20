@@ -3,7 +3,7 @@
  *
  * `next/image` with `unoptimized` (required for static export) passes `src`
  * through verbatim - Next does NOT prepend `basePath`. On GitHub Pages the
- * site lives under /matrix-portal, so root-relative asset paths 404.
+ * site lives under /codewizard-portal, so root-relative asset paths 404.
  * NEXT_PUBLIC_BASE_PATH is inlined at build time by next.config.mjs.
  */
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
