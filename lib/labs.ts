@@ -9,6 +9,23 @@ export interface FlatLab {
 }
 
 /**
+ * Headings that only introduce a lab, so whatever follows them still counts
+ * as the lab's summary. Without this, a README that opens with "## Introduction"
+ * (as the GitHub Actions labs do) would get an empty summary.
+ */
+const INTRO_HEADINGS = new Set([
+  "introduction",
+  "intro",
+  "overview",
+  "preface",
+  "about",
+  "summary",
+  "lab overview",
+  "welcome",
+  "what you will learn",
+]);
+
+/**
  * Short description for a lab: the first bullet(s) or paragraph after the
  * H1 of the lab's markdown, trimmed to a sentence or two.
  */
@@ -23,7 +40,12 @@ function summarizeBody(body: string): string {
     }
     const t = line.trim();
     if (!t) continue;
-    if (t.startsWith("#")) break; // first real section ends the intro
+    if (t.startsWith("#")) {
+      const heading = t.replace(/^#+/, "").trim().toLowerCase();
+      // an intro heading right after the H1 does not end the intro
+      if (picked.length === 0 && INTRO_HEADINGS.has(heading)) continue;
+      break; // first real section ends the intro
+    }
     if (t.startsWith("---")) continue;
     if (/^!\[/.test(t)) continue; // leading markdown image
     if (/^<[a-z]/i.test(t)) continue; // leading raw HTML (e.g. <img> tag)
