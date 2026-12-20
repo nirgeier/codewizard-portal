@@ -1562,12 +1562,17 @@ a:hover {
   object-fit: contain;
 }
 
-/* Portal course cards: uniform title height + yellow titles */
-.card-course h3 {
+/* Uniform title heights: every card title and hero headline reserves 2 lines */
+.card h3 {
   line-height: 1.25;
   min-height: 2.5em;
 }
 
+.hero h1 {
+  min-height: 2.4em;
+}
+
+/* Portal course cards: yellow titles */
 .card-course h3 a {
   color: #FFD700;
 }

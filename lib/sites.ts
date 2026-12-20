@@ -31,7 +31,7 @@ export const sites: Site[] = [
     subtitle: "Mastering AI for Kubernetes: Metrics, Automation and More",
     description:
       "A 3-day, 75% hands-on course for Kubernetes developers: build MCP servers with Kagent, collect cloud-native metrics, and wire AI-driven automation into a live cluster.",
-    kicker: "3 days | 75% hands-on",
+    kicker: "3 days",
     repo: "https://github.com/nirgeier/AI-Course-K8",
     path: "/ai-course",
     icon: "/assets/icons/ai.svg",
@@ -69,7 +69,7 @@ export const sites: Site[] = [
       "3-day enablement for business managers: prompting, Copilot, agents, MCP, ROI and adoption",
     description:
       "Turn AI into a practical capability: advanced prompt engineering, Microsoft 365 Copilot, Enterprise ChatGPT, GitHub Copilot, Copilot Studio agents, MCP connections, business use cases, ROI measurement and responsible AI - with guided labs and an AI Champion capstone.",
-    kicker: "14 modules | 3 days | ~60% hands-on",
+    kicker: "14 modules | 3 days",
     repo: "https://github.com/nirgeier/CodeWizard",
     path: "/ai-champions",
     icon: "/assets/icons/githubcopilot.svg",
