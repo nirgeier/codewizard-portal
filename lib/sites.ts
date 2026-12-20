@@ -38,7 +38,7 @@ export const sites: Site[] = [
   {
     slug: "copilot-course",
     name: "Advanced GitHub Copilot",
-    title: "Advanced GitHub Copilot Course",
+    title: "Advanced GitHub Copilot",
     subtitle: "Context engineering, agents, MCP and governance",
     description:
       "An advanced, hands-on course on GitHub Copilot as an AI engineering platform: custom instructions, prompt files, agent mode, MCP, multi-agent orchestration, hooks, and enterprise governance.",
