@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { sites } from "@/lib/sites";
+import { asset } from "@/lib/asset";
 
 export default function PortalPage() {
   return (
@@ -29,6 +30,14 @@ export default function PortalPage() {
               <div className="card" key={site.slug}>
                 <div className="meta">{site.kicker}</div>
                 <h3>
+                  {site.icon ? (
+                    <img
+                      className="card-icon"
+                      src={asset(site.icon)}
+                      alt=""
+                      aria-hidden="true"
+                    />
+                  ) : null}
                   <Link href={site.path}>{site.title}</Link>
                 </h3>
                 <p>{site.subtitle}</p>

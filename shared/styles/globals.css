@@ -1547,3 +1547,17 @@ a:hover {
 .md-tabs [role="tabpanel"] > :last-child {
   margin-bottom: 12px;
 }
+
+/* Course card title icons */
+.card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card h3 .card-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  object-fit: contain;
+}

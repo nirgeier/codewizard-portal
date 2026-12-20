@@ -8,6 +8,7 @@ export interface Site {
   repo: string;
   path: string;
   accent?: string;
+  icon?: string;
 }
 
 export const sites: Site[] = [
@@ -21,6 +22,7 @@ export const sites: Site[] = [
     kicker: "41 labs + 8 task tracks",
     repo: "https://github.com/nirgeier/KubernetesLabs",
     path: "/kubernetes-labs",
+    icon: "/assets/icons/kubernetes.svg",
   },
   {
     slug: "ai-course",
@@ -32,6 +34,7 @@ export const sites: Site[] = [
     kicker: "3 days | 75% hands-on",
     repo: "https://github.com/nirgeier/AI-Course-K8",
     path: "/ai-course",
+    icon: "/assets/icons/ai.svg",
   },
   {
     slug: "copilot-course",
@@ -43,6 +46,7 @@ export const sites: Site[] = [
     kicker: "29 lessons | EN + HE",
     repo: "https://github.com/nirgeier/Advanced-GitHub-Copilot-Course",
     path: "/copilot-course",
+    icon: "/assets/icons/githubcopilot.svg",
     accent: "#DC007B",
   },
   {
@@ -55,6 +59,7 @@ export const sites: Site[] = [
     kicker: "24 labs | hands-on",
     repo: "https://github.com/nirgeier/TerraformLabs",
     path: "/terraform-labs",
+    icon: "/assets/icons/terraform.svg",
   },
   {
     slug: "ai-champions",
@@ -67,6 +72,7 @@ export const sites: Site[] = [
     kicker: "14 modules | 3 days | ~60% hands-on",
     repo: "https://github.com/nirgeier/CodeWizard",
     path: "/ai-champions",
+    icon: "/assets/icons/githubcopilot.svg",
   },
   {
     slug: "docker-labs",
@@ -78,6 +84,7 @@ export const sites: Site[] = [
     kicker: "10 labs | hands-on",
     repo: "https://github.com/nirgeier/DockerLabs",
     path: "/docker-labs",
+    icon: "/assets/icons/docker.svg",
   },
   {
     slug: "ansible-labs",
@@ -89,6 +96,7 @@ export const sites: Site[] = [
     kicker: "10 labs | hands-on",
     repo: "https://github.com/nirgeier/AnsibleLabs",
     path: "/ansible-labs",
+    icon: "/assets/icons/ansible.svg",
   },
   {
     slug: "claude-labs",
@@ -100,6 +108,7 @@ export const sites: Site[] = [
     kicker: "10 lessons | hands-on",
     repo: "https://github.com/nirgeier/ClaudeCodeLab",
     path: "/claude-labs",
+    icon: "/assets/icons/claude.svg",
   },
   {
     slug: "n8n-labs",
@@ -111,6 +120,7 @@ export const sites: Site[] = [
     kicker: "10 workflows | hands-on",
     repo: "https://github.com/nirgeier/n8nLabs",
     path: "/n8n-labs",
+    icon: "/assets/icons/n8n.svg",
   },
 ];
 
