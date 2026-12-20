@@ -9,6 +9,7 @@ export interface Site {
   accent?: string;
   icon?: string;
   unit?: string;
+  labs?: number;
 }
 
 export const sites: Site[] = [
@@ -81,6 +82,19 @@ export const sites: Site[] = [
     repo: "https://github.com/nirgeier/DockerLabs",
     path: "/docker-labs",
     icon: "/assets/icons/docker.svg",
+  },
+  {
+    slug: "docker-compose-labs",
+    name: "DockerComposeLabs",
+    title: "Docker Compose Labs",
+    subtitle:
+      "Compose in depth: networks, profiles, secrets, testing and Helm",
+    description:
+      "A hands-on Docker Compose lab series: multi-service apps with web, app and database tiers, the compose file reference and CLI, extends and YAML anchors, watch mode, multi-network architecture with DMZ zones, profiles, init containers, variable substitution, merge and override, integration testing, secrets and configs, dev workflows - and packaging Compose apps as Helm charts.",
+    repo: "https://github.com/nirgeier/DockerComposeLabs",
+    path: "https://docker-compose-labs.vercel.app/",
+    icon: "/assets/icons/docker.svg",
+    labs: 17,
   },
   {
     slug: "ansible-labs",

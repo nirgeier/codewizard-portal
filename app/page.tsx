@@ -1,14 +1,20 @@
 import Link from "next/link";
-import { sites } from "@/lib/sites";
+import { sites, type Site } from "@/lib/sites";
 import { asset } from "@/lib/asset";
 import { flatLabs } from "@/lib/labs";
 import { mergedLessons } from "@/lib/copilot-course-enriched";
 import { aiNav } from "@/lib/nav";
 
-function countFor(slug: string): number {
-  if (slug === "copilot-course") return mergedLessons.length;
-  if (slug === "ai-course") return aiNav[1].items.length;
-  return flatLabs(slug).length;
+function isExternal(path: string): boolean {
+  return /^https?:\/\//.test(path);
+}
+
+function countFor(site: Site): number | null {
+  if (site.labs !== undefined) return site.labs;
+  if (isExternal(site.path)) return null;
+  if (site.slug === "copilot-course") return mergedLessons.length;
+  if (site.slug === "ai-course") return aiNav[1].items.length;
+  return flatLabs(site.slug).length;
 }
 
 export default function PortalPage() {
@@ -35,42 +41,67 @@ export default function PortalPage() {
             full validation loop.
           </p>
           <div className="grid">
-            {sites.map((site) => (
-              <div className="card card-course" key={site.slug}>
-                <h3>
-                  {site.icon ? (
-                    <img
-                      className="card-icon"
-                      src={asset(site.icon)}
-                      alt=""
-                      aria-hidden="true"
-                    />
-                  ) : null}
-                  <Link href={site.path}>{site.title}</Link>
-                </h3>
-                <p>
-                  <strong>
-                    {countFor(site.slug)} {site.unit ?? "labs"}
-                  </strong>
-                  {" · "}
-                  {site.subtitle}
-                </p>
-                <p>{site.description}</p>
-                <div className="card-actions">
-                  <Link className="btn" href={site.path}>
-                    Open Course
-                  </Link>
-                  <a
-                    className="btn btn-outline"
-                    href={site.repo}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    GitHub
-                  </a>
+            {sites.map((site) => {
+              const external = isExternal(site.path);
+              const count = countFor(site);
+              return (
+                <div className="card card-course" key={site.slug}>
+                  <h3>
+                    {site.icon ? (
+                      <img
+                        className="card-icon"
+                        src={asset(site.icon)}
+                        alt=""
+                        aria-hidden="true"
+                      />
+                    ) : null}
+                    {external ? (
+                      <a href={site.path} target="_blank" rel="noopener">
+                        {site.title}
+                      </a>
+                    ) : (
+                      <Link href={site.path}>{site.title}</Link>
+                    )}
+                  </h3>
+                  <p>
+                    {count !== null ? (
+                      <>
+                        <strong>
+                          {count} {site.unit ?? "labs"}
+                        </strong>
+                        {" · "}
+                      </>
+                    ) : null}
+                    {site.subtitle}
+                  </p>
+                  <p>{site.description}</p>
+                  <div className="card-actions">
+                    {external ? (
+                      <a
+                        className="btn"
+                        href={site.path}
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        Open Course
+                      </a>
+                    ) : (
+                      <Link className="btn" href={site.path}>
+                        Open Course
+                      </Link>
+                    )}
+                    <a
+                      className="btn btn-outline"
+                      href={site.repo}
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      GitHub
+                    </a>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
