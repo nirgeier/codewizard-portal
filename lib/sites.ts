@@ -120,9 +120,9 @@ export const sites: Site[] = [
     slug: "jenkins-labs",
     name: "JenkinsLabs",
     title: "Jenkins Labs",
-    subtitle: "CI/CD with Jenkins: from a Docker install to shared libraries",
+    subtitle: "CI/CD with Jenkins: from a Docker install to versioned shared libraries",
     description:
-      "A hands-on Jenkins course: run Jenkins in Docker, configure it as code, drive it from the CLI, build jobs and pipelines, add SonarQube quality gates and package reusable shared libraries.",
+      "A complete, hands-on Jenkins course in 17 labs: architecture and JENKINS_HOME, Docker install and CLI, freestyle jobs, Declarative pipelines in depth, agents and Docker, credentials, testing and SonarQube quality gates, artifacts and notifications, three labs on shared libraries (structure, Groovy classes, versioning), JCasC operations, security hardening, a capstone CI/CD pipeline and a troubleshooting field guide.",
     icon: "/assets/icons/jenkins.svg",
     repo: "https://github.com/nirgeier/JenkinsLabs",
     path: "/jenkins-labs",
