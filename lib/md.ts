@@ -116,7 +116,6 @@ const CONTENT_DIR: Record<string, string> = {
   "argocd-labs": "argocd",
   "github-actions-labs": "github-actions",
   "openshift-labs": "openshift",
-  "vercel-labs": "vercel",
 };
 
 /** Read a markdown file and extract its first heading as the title. */

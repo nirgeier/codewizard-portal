@@ -86,7 +86,6 @@ const COURSE_REPOS: Record<string, string> = {
   "jenkins-labs": "https://github.com/nirgeier/JenkinsLabs",
   "argocd-labs": "https://github.com/nirgeier/ArgoCDLabs",
   "openshift-labs": "https://github.com/nirgeier/OpenShiftLabs",
-  "vercel-labs": "https://github.com/nirgeier/codewizard-portal",
 };
 
 /** Content folder per course, matching lib/md.ts CONTENT_DIR. */
@@ -94,5 +93,4 @@ const CONTENT_DIRS: Record<string, string> = {
   "kubernetes-labs": "k8s",
   "ai-course": "ai",
   "openshift-labs": "openshift",
-  "vercel-labs": "vercel",
 };

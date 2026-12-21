@@ -174,17 +174,6 @@ export const sites: Site[] = [
     repo: "https://github.com/nirgeier/OpenShiftLabs",
     path: "/openshift-labs",
   },
-  {
-    slug: "vercel-labs",
-    name: "VercelLabs",
-    title: "Vercel Labs",
-    subtitle: "Deploy, preview and operate applications on Vercel",
-    description:
-      "A hands-on Vercel course for DevOps and platform engineers: projects and deployments, the CLI and local development, Git-based previews, build configuration, environment variables, serverless and edge functions, routing and headers, custom domains, storage, logs and observability, CI/CD pipelines, promotion and rollback.",
-    icon: "/assets/icons/vercel.svg",
-    repo: "https://github.com/nirgeier/codewizard-portal",
-    path: "/vercel-labs",
-  },
 ];
 
 export function getSite(slug: string): Site | undefined {
