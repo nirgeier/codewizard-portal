@@ -6,36 +6,41 @@ export default function DockerIndex() {
   const labs = flatLabs("docker-labs");
 
   const chipTopics = [
-    "Docker CLI",
+    "Images & Containers",
     "Dockerfiles",
+    "Layers & Caching",
+    "Volumes & Networks",
+    "Docker CLI",
     "Multi-stage & Bake",
     "Local Registry",
     "Docker Compose",
-    "crictl & ctr",
-    "dive & Layers",
+    "Registries",
     "Security & gVisor",
     "cgroups",
-    "Networking",
+    "crictl & ctr",
+    "dive & Layers",
     "Runtimes & nerdctl",
     "Task collections",
-    "Hands-On Intro",
+    "Capstone",
   ];
 
   return (
     <>
       <section className="hero">
         <div className="wrap">
-          <div className="kicker">Docker Workshop · The complete lab series</div>
+          <div className="kicker">DockerLabs + Docker Workshop · The complete lab series</div>
           <h1>
             Learn <em>Docker</em> by doing
           </h1>
           <p>
-            {labs.length} hands-on labs from the Docker Workshop: the Docker CLI,
-            Dockerfiles and multi-stage builds, local registries, Compose
-            environments and fragments, Docker Bake, security, gVisor, cgroups,
-            logging and container runtimes (ctr, crictl, nerdctl), plus task
-            collections and a guided hands-on intro. No Kubernetes required,
-            everything runs on Docker alone.
+            {labs.length} hands-on labs covering Docker from first container to
+            production: the 10 core DockerLabs (images, Dockerfiles, layers,
+            volumes, networks, Compose, registries, security, CI and a capstone)
+            plus the full Docker Workshop catalog (Docker CLI, multi-stage
+            builds, local registries, Compose environments and fragments,
+            Bake, gVisor, cgroups, logging, container runtimes and task
+            collections). No Kubernetes required, everything runs locally on
+            Docker alone.
           </p>
           <div className="chips">
             {chipTopics.map((c) => (

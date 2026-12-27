@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Import the Docker Workshop labs into this portal's Docker course.
 
-Replaces content/docker with the exact lab catalog of
-https://docker.codewizard.co.il/ (the nirgeier/Docker-Workshop repository):
-the 22 numbered labs in Labs/ plus the 5 task collections in Labs/Tasks/.
+Appends the exact lab catalog of https://docker.codewizard.co.il/ (the
+nirgeier/Docker-Workshop repository): the 22 numbered labs in Labs/ plus
+the 5 task collections in Labs/Tasks/, numbered 11-37 so the 10 core
+DockerLabs (01-10) from https://devops-labs.codewizard.co.il/docker-labs
+stay at their original URLs. Only folders listed in the manifest are
+replaced on re-run.
 
 Conversions:
   - YAML frontmatter is dropped
@@ -29,7 +32,7 @@ import shutil
 import sys
 from pathlib import Path
 
-START_NUMBER = 1
+START_NUMBER = 11
 MANIFEST = ".docker-workshop-manifest.json"
 GITHUB_REPO = "https://github.com/nirgeier/Docker-Workshop"
 GITHUB_BRANCH = "main"
