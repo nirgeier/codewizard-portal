@@ -6,31 +6,36 @@ export default function DockerIndex() {
   const labs = flatLabs("docker-labs");
 
   const chipTopics = [
-    "Images & Containers",
+    "Docker CLI",
     "Dockerfiles",
-    "Layers & Caching",
-    "Volumes & Networks",
+    "Multi-stage & Bake",
+    "Local Registry",
     "Docker Compose",
-    "Registries",
-    "Security",
-    "Capstone",
+    "crictl & ctr",
+    "dive & Layers",
+    "Security & gVisor",
+    "cgroups",
+    "Networking",
+    "Runtimes & nerdctl",
+    "Task collections",
+    "Hands-On Intro",
   ];
 
   return (
     <>
       <section className="hero">
         <div className="wrap">
-          <div className="kicker">DockerLabs · The complete lab series</div>
+          <div className="kicker">Docker Workshop · The complete lab series</div>
           <h1>
             Learn <em>Docker</em> by doing
           </h1>
           <p>
-            {labs.length} hands-on labs covering Docker in depth: running
-            images, writing efficient Dockerfiles, working with volumes and
-            networks, composing multi-service stacks with Docker Compose,
-            publishing to registries, hardening containers - and a full
-            capstone that ties it all together. Each lab ends with multiple
-            practice tasks.
+            {labs.length} hands-on labs from the Docker Workshop: the Docker CLI,
+            Dockerfiles and multi-stage builds, local registries, Compose
+            environments and fragments, Docker Bake, security, gVisor, cgroups,
+            logging and container runtimes (ctr, crictl, nerdctl), plus task
+            collections and a guided hands-on intro. No Kubernetes required,
+            everything runs on Docker alone.
           </p>
           <div className="chips">
             {chipTopics.map((c) => (
@@ -50,7 +55,7 @@ export default function DockerIndex() {
           </div>
           <div className="info-item">
             <div className="k">Format</div>
-            <div className="v">Each lab: in-depth guide + practice tasks</div>
+            <div className="v">Deep-dive guides + exercises</div>
           </div>
           <div className="info-item">
             <div className="k">Hands-on</div>

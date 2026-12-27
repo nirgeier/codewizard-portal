@@ -122,47 +122,126 @@ export const aiNav: NavGroup[] = [
 
 export const tfNav: NavGroup[] = [
   {
-    title: "I · Foundations",
+    title: "01 · Setup & Terraform CLI",
     items: [
-      { label: "01 HCL Syntax", slug: "01-HCL-Syntax" },
-      { label: "02 Setup", slug: "02-Setup" },
-      { label: "03 CLI Workflow", slug: "03-CLI-Workflow" },
-      { label: "04 Providers", slug: "04-Providers" },
-      { label: "05 Variables", slug: "05-Variables" },
-      { label: "06 Outputs", slug: "06-Outputs" },
-      { label: "07 Expressions & Functions", slug: "07-Expressions-Functions" },
-      { label: "08 Count & For-Each", slug: "08-Count-ForEach" },
-      { label: "09 Data Sources", slug: "09-Data-Sources" },
-      { label: "10 Dependencies & Lifecycle", slug: "10-Dependencies-Lifecycle" },
+      { label: "01 Terraform Environment Setup", slug: "01-terraform-environment-setup" },
+      { label: "02 terraform version", slug: "02-terraform-version" },
+      { label: "03 terraform fmt", slug: "03-terraform-fmt" },
+      { label: "04 terraform init", slug: "04-terraform-init" },
+      { label: "05 terraform get", slug: "05-terraform-get" },
+      { label: "06 terraform validate", slug: "06-terraform-validate" },
     ],
   },
   {
-    title: "II · Structure & State",
+    title: "02 · Core CLI Workflow",
     items: [
-      { label: "11 Modules", slug: "11-Modules" },
-      { label: "12 State", slug: "12-State" },
-      { label: "13 State Backends", slug: "13-State-Backends" },
+      { label: "07 terraform plan", slug: "07-terraform-plan" },
+      { label: "08 terraform apply", slug: "08-terraform-apply" },
+      { label: "09 terraform destroy", slug: "09-terraform-destroy" },
+      { label: "10 terraform refresh", slug: "10-terraform-refresh" },
+      { label: "11 terraform show", slug: "11-terraform-show" },
+      { label: "12 terraform output", slug: "12-terraform-output" },
+      { label: "13 terraform plan -destroy & -refresh-only", slug: "13-terraform-plan-destroy-and-refresh-only" },
+      { label: "14 terraform apply: -auto-approve, -target & -replace", slug: "14-terraform-apply-auto-approve-target-and-replace" },
     ],
   },
   {
-    title: "III · Kubernetes",
+    title: "03 · State, Import & Advanced CLI",
     items: [
-      { label: "25 Workspaces", slug: "25-Workspaces" },
-      { label: "26 Kubernetes Provider", slug: "26-Kubernetes-Provider" },
-      { label: "27 K8s Workloads", slug: "27-K8s-Workloads" },
-      { label: "28 ConfigMaps & Secrets", slug: "28-ConfigMaps-Secrets" },
-      { label: "29 Manifests & RBAC", slug: "29-Manifests-RBAC" },
+      { label: "15 terraform import", slug: "15-terraform-import" },
+      { label: "16 terraform state", slug: "16-terraform-state" },
+      { label: "17 terraform state mv, rm & replace", slug: "17-terraform-state-mv-rm-and-replace" },
+      { label: "18 terraform console", slug: "18-terraform-console" },
+      { label: "19 terraform graph", slug: "19-terraform-graph" },
+      { label: "20 terraform taint & untaint", slug: "20-terraform-taint-and-untaint" },
+      { label: "21 terraform providers", slug: "21-terraform-providers" },
+      { label: "22 terraform login & logout", slug: "22-terraform-login-and-logout" },
+      { label: "23 terraform force-unlock", slug: "23-terraform-force-unlock" },
     ],
   },
   {
-    title: "IV · Advanced & Automation",
+    title: "04 · Variables, Functions & Loops",
     items: [
-      { label: "30 Helm Provider", slug: "30-Helm-Provider" },
-      { label: "31 Import", slug: "31-Import" },
-      { label: "32 Terraform Test", slug: "32-Terraform-Test" },
-      { label: "33 CI/CD", slug: "33-CI-CD" },
-      { label: "34 Debug & Taint", slug: "34-Debug-Taint" },
-      { label: "35 Production & Capstone", slug: "35-Production" },
+      { label: "24 Variables & Outputs", slug: "24-variables-and-outputs" },
+      { label: "25 Functions: count, for_each & Loops", slug: "25-functions-count-for-each-and-loops" },
+      { label: "26 Functions: strings, collections & numbers", slug: "26-functions-strings-collections-and-numbers" },
+      { label: "27 Functions: conditionals, try/can & conversions", slug: "27-functions-conditionals-try-can-and-conversions" },
+      { label: "28 terraform data: data sources", slug: "28-terraform-data-data-sources" },
+    ],
+  },
+  {
+    title: "05 · Workspaces & Modules",
+    items: [
+      { label: "29 Workspaces", slug: "29-workspaces" },
+      { label: "30 Modules", slug: "30-modules" },
+    ],
+  },
+  {
+    title: "06 · Backends & Templates",
+    items: [
+      { label: "31 Remote State & S3 Backends", slug: "31-remote-state-and-s3-backends" },
+      { label: "32 Templates & templatefile", slug: "32-templates-and-templatefile" },
+    ],
+  },
+  {
+    title: "07 · Kubernetes & Helm",
+    items: [
+      { label: "33 Kubernetes Provider", slug: "33-kubernetes-provider" },
+      { label: "34 Helm Provider", slug: "34-helm-provider" },
+    ],
+  },
+  {
+    title: "08 · Debugging & Validation",
+    items: [
+      { label: "35 Debugging & Validation", slug: "35-debugging-and-validation" },
+    ],
+  },
+  {
+    title: "09 · Drift & Multiple Environments",
+    items: [
+      { label: "36 State Drift & Reconciliation", slug: "36-state-drift-and-reconciliation" },
+      { label: "37 Managing Multiple Environments", slug: "37-managing-multiple-environments" },
+    ],
+  },
+  {
+    title: "10 · Testing, CI/CD & Best Practices",
+    items: [
+      { label: "38 Testing Terraform Code", slug: "38-testing-terraform-code" },
+      { label: "39 CI/CD: GitHub Actions Workflows", slug: "39-ci-cd-github-actions-workflows" },
+      { label: "40 Best Practices & Common Mistakes", slug: "40-best-practices-and-common-mistakes" },
+    ],
+  },
+  {
+    title: "11 · Capstone Project",
+    items: [
+      { label: "41 Capstone: AWS App with Terraform", slug: "41-capstone-aws-app-with-terraform" },
+    ],
+  },
+  {
+    title: "12 · Packer & Terraformer",
+    items: [
+      { label: "42 Packer: Building Machine Images", slug: "42-packer-building-machine-images" },
+      { label: "43 Terraformer: Reverse Terraform", slug: "43-terraformer-reverse-terraform" },
+    ],
+  },
+  {
+    title: "13 · Secrets Management with Vault",
+    items: [
+      { label: "44 Vault + Terraform: Secrets Management", slug: "44-vault-terraform-secrets-management" },
+    ],
+  },
+  {
+    title: "14 · AWS Emulator Labs",
+    items: [
+      { label: "45 AWS Emulator Setup", slug: "45-aws-emulator-setup" },
+      { label: "46 First AWS Resource: S3", slug: "46-first-aws-resource-s3" },
+      { label: "47 Variables & Outputs: SQS", slug: "47-variables-and-outputs-sqs" },
+      { label: "48 DynamoDB & References", slug: "48-dynamodb-and-references" },
+      { label: "49 Data Sources", slug: "49-data-sources" },
+      { label: "50 count & for_each", slug: "50-count-and-for-each" },
+      { label: "51 Import", slug: "51-import" },
+      { label: "52 Drift Detection", slug: "52-drift-detection" },
+      { label: "53 Destroy & Cleanup", slug: "53-destroy-and-cleanup" },
     ],
   },
 ];
@@ -203,6 +282,43 @@ export const aiChampionsNav: NavGroup[] = [
   },
 ];
 
+export const attNav: NavGroup[] = [
+  {
+    title: "Start",
+    items: [{ label: "Workshop Overview", slug: "overview" }],
+  },
+  {
+    title: "Module 1 · SRE Auto-Fix Workflow",
+    items: [
+      { label: "01 SRE Auto-Fix Workflow", slug: "01-SRE-Auto-Fix-Workflow" },
+      { label: "02 Lab: Investigate the Incident", slug: "02-Lab-Investigate-Incident" },
+      { label: "03 Lab: Remediate the BRICS Repo", slug: "03-Lab-Remediate-BRICS" },
+    ],
+  },
+  {
+    title: "Module 2 · Guardrails for AI Infrastructure",
+    items: [
+      { label: "04 Guardrails for AI-Driven Ops", slug: "04-Guardrails-AI-Infra" },
+      { label: "05 Lab: Environment Permissions", slug: "05-Lab-Environment-Permissions" },
+      { label: "06 Lab: Approval, Audit & Rollback", slug: "06-Lab-Approval-Audit-Rollback" },
+    ],
+  },
+  {
+    title: "Module 3 · Frontier Models for DevOps",
+    items: [
+      { label: "07 Frontier Models for DevOps", slug: "07-Frontier-Models-DevOps" },
+      { label: "08 Lab: Model Comparison", slug: "08-Lab-Model-Comparison" },
+      { label: "09 Lab: Orchestration & Optimization", slug: "09-Lab-Orchestration-Optimization" },
+    ],
+  },
+  {
+    title: "Capstone",
+    items: [
+      { label: "10 Capstone: Auto-Fix Pipeline", slug: "10-Capstone-Auto-Fix-Pipeline" },
+    ],
+  },
+];
+
 /** Flat ordered slug list for prev/next pagination. */
 export function flatSlugs(groups: NavGroup[]): string[] {
   const out: string[] = [];
@@ -220,28 +336,35 @@ export function flatSlugs(groups: NavGroup[]): string[] {
 
 export const dockerNav: NavGroup[] = [
   {
-    title: "I · Foundations",
+    title: "All labs",
     items: [
-      { label: "01 Images & Containers", slug: "01-Images-Containers" },
-      { label: "02 Dockerfile", slug: "02-Dockerfile" },
-      { label: "03 Running & Networking", slug: "03-Running-Networking" },
-    ],
-  },
-  {
-    title: "II · Data & Composition",
-    items: [
-      { label: "04 Volumes & Storage", slug: "04-Volumes-Storage" },
-      { label: "05 Docker Compose", slug: "05-Docker-Compose" },
-      { label: "06 Multi-Container Apps", slug: "06-Multi-Container-Apps" },
-    ],
-  },
-  {
-    title: "III · Quality & Production",
-    items: [
-      { label: "07 Registries & Publishing", slug: "07-Registries-Publishing" },
-      { label: "08 Security & Best Practices", slug: "08-Security-Best-Practices" },
-      { label: "09 Compose at Scale", slug: "09-Compose-at-Scale" },
-      { label: "10 Capstone", slug: "10-Capstone" },
+      { label: "01 Docker CLI", slug: "01-DockerCli" },
+      { label: "02 Dockerfile Basics", slug: "02-DockerFile" },
+      { label: "03 Dockerfile Multi-Stage", slug: "03-DockerFile-MultiStage" },
+      { label: "04 Local Registry", slug: "04-LocalRegistry" },
+      { label: "05 Docker Compose Stack", slug: "05-DockerCompose-Basics" },
+      { label: "06 Compose Environments", slug: "06-DockerCompose-env" },
+      { label: "07 Docker Compose Fragments", slug: "07-DockerCompose-fragments" },
+      { label: "08 CRI crictl", slug: "08-crictl" },
+      { label: "09 Dive Layers", slug: "09-dive-layers" },
+      { label: "10 Docker Bake", slug: "10-bake" },
+      { label: "11 Security & Trust", slug: "11-Security-Trust" },
+      { label: "12 gVisor Seccomp", slug: "12-gvisor" },
+      { label: "13 Cgroups", slug: "13-Cgroup" },
+      { label: "14 Docker Daemon", slug: "14-DockerDaemon" },
+      { label: "15 Networking", slug: "15-Networking" },
+      { label: "16 Advanced Build", slug: "16-Advanced-Build" },
+      { label: "17 Logging", slug: "17-Logging" },
+      { label: "18 Dockhand", slug: "18-Dockhand" },
+      { label: "19 Containerd CLI (ctr)", slug: "19-Ctr" },
+      { label: "20 CRI Debugging (crictl)", slug: "20-Crictl" },
+      { label: "21 Nerdctl", slug: "21-Nerdctl" },
+      { label: "22 Hands-On Intro", slug: "22-Hands-On" },
+      { label: "23 Docker CLI Tasks", slug: "23-Docker-CLI-Tasks" },
+      { label: "24 Docker Basics Tasks", slug: "24-DockerBasics" },
+      { label: "25 Docker Compose Tasks", slug: "25-DockerCompose" },
+      { label: "26 Dockerfile Tasks", slug: "26-DockerFile" },
+      { label: "27 Docker Network Tasks", slug: "27-DockerNetwork" },
     ],
   },
 ];

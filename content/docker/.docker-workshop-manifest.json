@@ -1,0 +1,31 @@
+{
+  "generated": [
+    "01-DockerCli",
+    "02-DockerFile",
+    "03-DockerFile-MultiStage",
+    "04-LocalRegistry",
+    "05-DockerCompose-Basics",
+    "06-DockerCompose-env",
+    "07-DockerCompose-fragments",
+    "08-crictl",
+    "09-dive-layers",
+    "10-bake",
+    "11-Security-Trust",
+    "12-gvisor",
+    "13-Cgroup",
+    "14-DockerDaemon",
+    "15-Networking",
+    "16-Advanced-Build",
+    "17-Logging",
+    "18-Dockhand",
+    "19-Ctr",
+    "20-Crictl",
+    "21-Nerdctl",
+    "22-Hands-On",
+    "23-Docker-CLI-Tasks",
+    "24-DockerBasics",
+    "25-DockerCompose",
+    "26-DockerFile",
+    "27-DockerNetwork"
+  ]
+}

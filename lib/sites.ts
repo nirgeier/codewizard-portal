@@ -76,10 +76,10 @@ export const sites: Site[] = [
     slug: "docker-labs",
     name: "DockerLabs",
     title: "Docker Labs",
-    subtitle: "Containers from first image to production-ready composition",
+    subtitle: "The complete Docker Workshop: 22 labs plus task collections",
     description:
-      "A hands-on Docker course: images and containers, writing efficient Dockerfiles, volumes and networks, multi-service composition with Docker Compose, registries, security hardening and a full capstone stack.",
-    repo: "https://github.com/nirgeier/DockerLabs",
+      "The full Docker Workshop lab catalog: Docker CLI, Dockerfiles, multi-stage builds, local registries, Compose, crictl, dive, Bake, security, gVisor, cgroups, logging, container runtimes (ctr, crictl, nerdctl), a hands-on intro and task collections.",
+    repo: "https://github.com/nirgeier/Docker-Workshop",
     path: "/docker-labs",
     icon: "/assets/icons/docker.svg",
   },
