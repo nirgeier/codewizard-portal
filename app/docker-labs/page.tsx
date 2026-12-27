@@ -1,9 +1,17 @@
 import Link from "next/link";
-import { flatLabs } from "@/lib/labs";
+import { DOCKER_LEVELS, dockerCatalogByLevel } from "@/lib/docker-catalog";
 import "@/components/copilot/copilot-site.css";
 
+const LEAD: Record<(typeof DOCKER_LEVELS)[number], string> = {
+  Basics:
+    "Start here: images and containers, Dockerfiles, layers, volumes, networks, Compose, registries and guided hands-on practice tasks.",
+  Advanced:
+    "Go deeper: image hardening, CI and the capstone, multi-stage builds, local registries, Compose environments and fragments, Bake, security sandboxes, cgroups, logging and container runtime tooling.",
+};
+
 export default function DockerIndex() {
-  const labs = flatLabs("docker-labs");
+  const catalog = dockerCatalogByLevel();
+  const labs = DOCKER_LEVELS.flatMap((level) => catalog[level]);
 
   const chipTopics = [
     "Images & Containers",
@@ -33,14 +41,14 @@ export default function DockerIndex() {
             Learn <em>Docker</em> by doing
           </h1>
           <p>
-            {labs.length} hands-on labs covering Docker from first container to
-            production: the 10 core DockerLabs (images, Dockerfiles, layers,
-            volumes, networks, Compose, registries, security, CI and a capstone)
-            plus the full Docker Workshop catalog (Docker CLI, multi-stage
-            builds, local registries, Compose environments and fragments,
-            Bake, gVisor, cgroups, logging, container runtimes and task
-            collections). No Kubernetes required, everything runs locally on
-            Docker alone.
+            {labs.length} hands-on labs in two tracks: Basics and Advanced.
+            The catalog combines the 10 core DockerLabs (images, Dockerfiles,
+            layers, volumes, networks, Compose, registries, security, CI and a
+            capstone) with the full Docker Workshop catalog (Docker CLI,
+            multi-stage builds, local registries, Compose environments and
+            fragments, Bake, gVisor, cgroups, logging, container runtimes and
+            task collections). No Kubernetes required, everything runs locally
+            on Docker alone.
           </p>
           <div className="chips">
             {chipTopics.map((c) => (
@@ -68,19 +76,24 @@ export default function DockerIndex() {
           </div>
           <div className="info-item">
             <div className="k">Browse</div>
-            <div className="v">One flat list, numbered from 01</div>
+            <div className="v">Two tracks: Basics, then Advanced</div>
           </div>
         </div>
       </div>
 
-      <section className="section">
-        <div className="wrap">
-          <h2>All labs</h2>
-          <div className="grid">
-            {labs.map((lab) => {
-              return (
+      {DOCKER_LEVELS.map((level) => (
+        <section className="section" key={level}>
+          <div className="wrap">
+            <h2>
+              {level} ({catalog[level].length} labs)
+            </h2>
+            <p className="lead">{LEAD[level]}</p>
+            <div className="grid">
+              {catalog[level].map((lab) => (
                 <div className="card" key={lab.slug}>
-                  <div className="meta">Lab {lab.id}</div>
+                  <div className="meta">
+                    Lab {lab.id} · {level}
+                  </div>
                   <h3>
                     <Link href={`/docker-labs/${lab.slug}`}>{lab.title}</Link>
                   </h3>
@@ -91,11 +104,11 @@ export default function DockerIndex() {
                     </Link>
                   </div>
                 </div>
-              );
-            })}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ))}
     </>
   );
 }

@@ -1,3 +1,5 @@
+import { DOCKER_LEVELS, dockerCatalogByLevel } from "@/lib/docker-catalog";
+
 export interface NavItem {
   label: string;
   slug: string;
@@ -334,50 +336,15 @@ export function flatSlugs(groups: NavGroup[]): string[] {
 /* ===== New portal courses: Docker, Ansible, Claude, n8n =====
  * Flat lab lists, same pattern as tfNav. */
 
-export const dockerNav: NavGroup[] = [
-  {
-    title: "All labs",
-    items: [
-      { label: "01 Images & Containers", slug: "01-Images-Containers" },
-      { label: "02 First Dockerfile", slug: "02-First-Dockerfile" },
-      { label: "03 Layers & Caching", slug: "03-Layers-Caching" },
-      { label: "04 Volumes & Storage", slug: "04-Volumes-Storage" },
-      { label: "05 Networks & Communication", slug: "05-Networks-Communication" },
-      { label: "06 Docker Compose", slug: "06-Docker-Compose" },
-      { label: "07 Registries & Publishing", slug: "07-Registries-Publishing" },
-      { label: "08 Image Security", slug: "08-Image-Security" },
-      { label: "09 Docker in CI", slug: "09-Docker-in-CI" },
-      { label: "10 Capstone", slug: "10-Capstone" },
-      { label: "11 Docker CLI", slug: "11-DockerCli" },
-      { label: "12 Dockerfile Basics", slug: "12-DockerFile" },
-      { label: "13 Dockerfile Multi-Stage", slug: "13-DockerFile-MultiStage" },
-      { label: "14 Local Registry", slug: "14-LocalRegistry" },
-      { label: "15 Docker Compose Stack", slug: "15-DockerCompose-Basics" },
-      { label: "16 Compose Environments", slug: "16-DockerCompose-env" },
-      { label: "17 Docker Compose Fragments", slug: "17-DockerCompose-fragments" },
-      { label: "18 CRI crictl", slug: "18-crictl" },
-      { label: "19 Dive Layers", slug: "19-dive-layers" },
-      { label: "20 Docker Bake", slug: "20-bake" },
-      { label: "21 Security & Trust", slug: "21-Security-Trust" },
-      { label: "22 gVisor Seccomp", slug: "22-gvisor" },
-      { label: "23 Cgroups", slug: "23-Cgroup" },
-      { label: "24 Docker Daemon", slug: "24-DockerDaemon" },
-      { label: "25 Networking", slug: "25-Networking" },
-      { label: "26 Advanced Build", slug: "26-Advanced-Build" },
-      { label: "27 Logging", slug: "27-Logging" },
-      { label: "28 Dockhand", slug: "28-Dockhand" },
-      { label: "29 Containerd CLI (ctr)", slug: "29-Ctr" },
-      { label: "30 CRI Debugging (crictl)", slug: "30-Crictl" },
-      { label: "31 Nerdctl", slug: "31-Nerdctl" },
-      { label: "32 Hands-On Intro", slug: "32-Hands-On" },
-      { label: "33 Docker CLI Tasks", slug: "33-Docker-CLI-Tasks" },
-      { label: "34 Docker Basics Tasks", slug: "34-DockerBasics" },
-      { label: "35 Docker Compose Tasks", slug: "35-DockerCompose" },
-      { label: "36 Dockerfile Tasks", slug: "36-DockerFile" },
-      { label: "37 Docker Network Tasks", slug: "37-DockerNetwork" },
-    ],
-  },
-];
+/** Two-track catalog: Basics first, then Advanced; one source of truth in
+ * lib/docker-catalog.ts so index, sidebar and lab pages agree on levels. */
+export const dockerNav: NavGroup[] = DOCKER_LEVELS.map((level) => ({
+  title: level,
+  items: dockerCatalogByLevel()[level].map((lab) => ({
+    label: `${lab.id} ${lab.title}`,
+    slug: lab.slug,
+  })),
+}));
 
 export const ansibleNav: NavGroup[] = [
   {

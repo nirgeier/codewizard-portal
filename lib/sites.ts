@@ -76,7 +76,7 @@ export const sites: Site[] = [
     slug: "docker-labs",
     name: "DockerLabs",
     title: "Docker Labs",
-    subtitle: "The complete DockerLabs and Docker Workshop catalog",
+    subtitle: "Two-track catalog: Basics and Advanced",
     description:
       "The complete Docker catalog: 10 core DockerLabs (images, Dockerfiles, layers, volumes, networks, Compose, registries, security, CI and capstone) plus 27 Docker Workshop labs and task collections, including multi-stage builds, Bake, gVisor, cgroups, logging and container runtimes (ctr, crictl, nerdctl).",
     repo: "https://github.com/nirgeier/DockerLabs",

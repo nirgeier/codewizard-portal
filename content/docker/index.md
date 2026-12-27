@@ -1,14 +1,15 @@
 # Docker Labs
 
 The complete Docker lab catalog on CodeWizard Academy: the 10 core
-[DockerLabs](https://github.com/nirgeier/DockerLabs) (01-10) followed by the
-full [Docker Workshop](https://docker.codewizard.co.il/) catalog (11-37, 22
-hands-on labs plus 5 task collections). No Kubernetes required, everything runs
-locally on Docker alone.
+[DockerLabs](https://github.com/nirgeier/DockerLabs) followed by the full
+[Docker Workshop](https://docker.codewizard.co.il/) catalog, organized into two
+tracks: **Basics** and **Advanced**. Labs keep their original numbers and URLs,
+so you can follow them in order or jump straight to the level you need. No
+Kubernetes required, everything runs locally on Docker alone.
 
 Every lab is self-contained: follow the README in each folder for detailed
-steps, commands and explanations. The core labs end with practice tasks; the
-task collections give you extra exercises with hints and solutions.
+steps, commands and explanations. The core labs and workshop task collections
+give you extra exercises with hints and solutions.
 
 ## What you need
 
@@ -17,7 +18,10 @@ task collections give you extra exercises with hints and solutions.
 - A terminal and a text editor
 - No cloud account - everything runs locally
 
-## Core DockerLabs (01-10)
+## Basics (16 labs)
+
+Start here: images and containers, Dockerfiles, layers, volumes, networks,
+Compose, registries and guided hands-on practice tasks.
 
 | Lab | Topic |
 |---|---|
@@ -28,19 +32,29 @@ task collections give you extra exercises with hints and solutions.
 | [05](05-Networks-Communication/README.md) | Bridge networks and container communication |
 | [06](06-Docker-Compose/README.md) | Multi-service stacks with Docker Compose |
 | [07](07-Registries-Publishing/README.md) | Tagging, pushing and pulling from registries |
-| [08](08-Image-Security/README.md) | Non-root users, scanning and hardening |
-| [09](09-Docker-in-CI/README.md) | Building and testing images in CI |
-| [10](10-Capstone/README.md) | Capstone: a full containerized stack |
+| [11](11-DockerCli/README.md) | Docker CLI: run, manage and interact with containers |
+| [12](12-DockerFile/README.md) | Dockerfile basics: build your first Node.js container image |
+| [15](15-DockerCompose-Basics/README.md) | Docker Compose stack with WordPress and MariaDB |
+| [32](32-Hands-On/README.md) | Basic Docker hands-on: build, run and publish a Node.js server |
+| [33](33-Docker-CLI-Tasks/README.md) | Docker CLI tasks |
+| [34](34-DockerBasics/README.md) | Docker basics tasks |
+| [35](35-DockerCompose/README.md) | Docker Compose tasks |
+| [36](36-DockerFile/README.md) | Dockerfile tasks |
+| [37](37-DockerNetwork/README.md) | Docker network tasks |
 
-## Docker Workshop labs (11-32)
+## Advanced (21 labs)
+
+Go deeper: hardening, CI, the capstone, multi-stage builds, local registries,
+Compose environments and fragments, runtime internals, security sandboxes,
+cgroups, Bake, logging and alternative container CLIs.
 
 | Lab | Topic |
 |---|---|
-| [11](11-DockerCli/README.md) | Docker CLI: run, manage and interact with containers |
-| [12](12-DockerFile/README.md) | Dockerfile basics: build your first Node.js container image |
+| [08](08-Image-Security/README.md) | Non-root users, scanning and hardening |
+| [09](09-Docker-in-CI/README.md) | Building and testing images in CI |
+| [10](10-Capstone/README.md) | Capstone: a full containerized stack |
 | [13](13-DockerFile-MultiStage/README.md) | Multi-stage Dockerfiles and lean build targets |
 | [14](14-LocalRegistry/README.md) | Local registry: retag, push and pull images ([advanced variant](14-LocalRegistry/AdvancedLocalRegistry/README.md)) |
-| [15](15-DockerCompose-Basics/README.md) | Docker Compose stack with WordPress and MariaDB |
 | [16](16-DockerCompose-env/README.md) | Compose environments and env vars for dev and prod |
 | [17](17-DockerCompose-fragments/README.md) | Compose fragments, includes and extends |
 | [18](18-crictl/README.md) | Container runtime interface tooling with `crictl` |
@@ -57,17 +71,6 @@ task collections give you extra exercises with hints and solutions.
 | [29](29-Ctr/README.md) | Containerd CLI (`ctr`): images, containers, namespaces and snapshots |
 | [30](30-Crictl/README.md) | CRI debugging with `crictl` |
 | [31](31-Nerdctl/README.md) | Nerdctl: build, run, compose and debug containers |
-| [32](32-Hands-On/README.md) | Basic Docker hands-on: build, run and publish a Node.js server |
-
-## Docker Workshop task collections (33-37)
-
-| Lab | Topic |
-|---|---|
-| [33](33-Docker-CLI-Tasks/README.md) | Docker CLI tasks |
-| [34](34-DockerBasics/README.md) | Docker basics tasks |
-| [35](35-DockerCompose/README.md) | Docker Compose tasks |
-| [36](36-DockerFile/README.md) | Dockerfile tasks |
-| [37](37-DockerNetwork/README.md) | Docker network tasks |
 
 Imported from [nirgeier/DockerLabs](https://github.com/nirgeier/DockerLabs)
 and [nirgeier/Docker-Workshop](https://github.com/nirgeier/Docker-Workshop).

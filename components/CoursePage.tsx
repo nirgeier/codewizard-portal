@@ -77,17 +77,22 @@ export function CoursePage({
             : coursePrefix === "n8n-labs"
               ? "Workflow"
               : "Lab";
-  const navGroups: NavGroup[] = flat
-    ? [
-        {
-          title: `All ${unit.toLowerCase()}s`,
-          items: flatLabs(coursePrefix).map((lab) => ({
-            label: `${lab.id} ${lab.title}`,
-            slug: lab.slug,
-          })),
-        },
-      ]
-    : groups;
+  // Docker uses a two-track (Basics / Advanced) sidebar; other flat courses
+  // show one group with unique sequential ids.
+  const navGroups: NavGroup[] =
+    coursePrefix === "docker-labs"
+      ? groups
+      : flat
+        ? [
+            {
+              title: `All ${unit.toLowerCase()}s`,
+              items: flatLabs(coursePrefix).map((lab) => ({
+                label: `${lab.id} ${lab.title}`,
+                slug: lab.slug,
+              })),
+            },
+          ]
+        : groups;
 
   const body = (
     <>
