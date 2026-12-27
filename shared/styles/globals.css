@@ -1562,14 +1562,10 @@ a:hover {
   object-fit: contain;
 }
 
-/* Uniform title heights: every card title and hero headline reserves 2 lines */
+/* Uniform card title heights: reserve 2 lines so card titles in a row stay aligned */
 .card h3 {
   line-height: 1.25;
   min-height: 2.5em;
-}
-
-.hero h1 {
-  min-height: 2.4em;
 }
 
 /* Portal course cards: yellow titles */
