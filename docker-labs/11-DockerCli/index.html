@@ -1,0 +1,862 @@
+<!DOCTYPE html><!--p0oGX6CRDYx30nSwEQQNB--><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" as="image" href="/codewizard-portal/assets/images/codeWizard.png"/><link rel="stylesheet" href="/codewizard-portal/_next/static/css/49e826ef5a621c9d.css" data-precedence="next"/><link rel="stylesheet" href="/codewizard-portal/_next/static/css/9069ab69d1719db6.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/codewizard-portal/_next/static/chunks/webpack-6eea3f5492630ffa.js"/><script src="/codewizard-portal/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js" async=""></script><script src="/codewizard-portal/_next/static/chunks/1255-9e03a8b03b087771.js" async=""></script><script src="/codewizard-portal/_next/static/chunks/main-app-2c9fce07e35a0a92.js" async=""></script><script src="/codewizard-portal/_next/static/chunks/2619-04bc32f026a0d946.js" async=""></script><script src="/codewizard-portal/_next/static/chunks/5047-3e0c1842b87d7a49.js" async=""></script><script src="/codewizard-portal/_next/static/chunks/6936-7cc4a671c4665b29.js" async=""></script><script src="/codewizard-portal/_next/static/chunks/app/docker-labs/%5Bslug%5D/page-13bb3fcf9f579a0b.js" async=""></script><script src="/codewizard-portal/_next/static/chunks/1356-32df500919710b8a.js" async=""></script><script src="/codewizard-portal/_next/static/chunks/app/layout-33692a16e7a8d272.js" async=""></script><link rel="preconnect" href="https://fonts.gstatic.com"/><title>Docker CLI - CodeWizard Academy</title><meta name="description" content="Hands-on course sites by Nir Geier: Kubernetes Labs, Terraform Labs, AI/MCP on Kubernetes, Advanced GitHub Copilot, and Copilot Agent Enablement."/><link rel="icon" href="/codewizard-portal/assets/images/favicon.png"/><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Mulish:300,400,700,800|JetBrains+Mono:400,700&amp;display=fallback"/><script src="/codewizard-portal/_next/static/chunks/polyfills-42372ed130431b0a.js" noModule=""></script></head><body><div hidden=""><!--$--><!--/$--></div><header class="topbar"><div class="wrap"><a class="brand" aria-label="CodeWizard Academy portal" href="/codewizard-portal/"><img alt="CodeWizard Academy" width="365" height="100" decoding="async" data-nimg="1" class="brand-logo-inline" style="color:transparent" src="/codewizard-portal/assets/images/codeWizard.png"/><span class="brand-text">CodeWizard Academy <small>by Nir Geier</small></span></a><nav class="nav-icons" aria-label="Main"><a class="portal-link" href="/codewizard-portal/">Portal</a><a href="https://github.com/nirgeier" target="_blank" rel="noopener" class="icon-link" aria-label="GitHub" title="GitHub"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.14c0 .31.21.67.8.55A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"></path></svg></a><a href="https://www.linkedin.com/in/nirgeier/" target="_blank" rel="noopener" class="icon-link" aria-label="LinkedIn" title="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.16h4.56V23H.22V8.16zM8.34 8.16h4.37v2.02h.06c.61-1.16 2.1-2.38 4.32-2.38 4.62 0 5.47 3.04 5.47 7v8.2h-4.55v-7.27c0-1.73-.03-3.96-2.41-3.96-2.42 0-2.79 1.89-2.79 3.84V23H8.34V8.16z"></path></svg></a><a href="https://stackoverflow.com/users/1755598/Matrix" target="_blank" rel="noopener" class="icon-link" aria-label="Stack Overflow" title="Stack Overflow"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.36 20.2v-5.38h1.79V22H3v-7.18h1.8v5.38h12.56zM6.77 14.32l.37-1.76 8.79 1.85-.37 1.76-8.79-1.85zm1.16-4.21.76-1.62 8.14 3.78-.76 1.62-8.14-3.78zm2.26-3.99 1.15-1.38 6.9 5.76-1.15 1.38-6.9-5.76zM14.65 2l5.35 4.51-1.15 1.38L13.5 3.38 14.65 2zM6.42 18.41v-1.8h9.05v1.8H6.42z"></path></svg></a><a href="https://discord.gg/U6xW23Ss" target="_blank" rel="noopener" class="icon-link" aria-label="Discord" title="Discord"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 00-4.89-1.52.07.07 0 00-.08.04c-.21.38-.44.87-.6 1.25-1.84-.27-3.67-.27-5.47 0-.16-.39-.4-.87-.61-1.25a.08.08 0 00-.08-.04c-1.71.3-3.35.81-4.89 1.52a.07.07 0 00-.03.03C.53 9.05-.32 13.58.1 18.06c0 .02.01.04.03.06a19.9 19.9 0 006 3.03.08.08 0 00.08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 00-.04-.11 13.1 13.1 0 01-1.87-.89.08.08 0 01-.01-.13c.13-.09.25-.19.37-.29a.07.07 0 01.08-.01c3.93 1.8 8.18 1.8 12.06 0a.07.07 0 01.08.01c.12.1.24.2.37.29a.08.08 0 01-.01.13c-.6.35-1.22.64-1.87.88a.08.08 0 00-.04.12c.36.7.77 1.36 1.22 2a.08.08 0 00.08.02 19.84 19.84 0 006.03-3.03.08.08 0 00.03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 00-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"></path></svg></a><a href="https://wa.me/972548122310" target="_blank" rel="noopener" class="icon-link" aria-label="WhatsApp" title="WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.12 4.52.71.3 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 016.99 2.9 9.82 9.82 0 012.9 6.99c0 5.45-4.45 9.88-9.9 9.88zm8.42-18.3A11.8 11.8 0 0012.04 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.9 11.9 0 005.68 1.45h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.47-8.42z"></path></svg></a><a href="mailto:nirgeier@gmail.com" rel="noopener" class="icon-link" aria-label="Email nirgeier@gmail.com" title="Email nirgeier@gmail.com"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"></rect><path d="M3.5 6.5L12 13l8.5-6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></nav></div></header><main><section class="hero" style="padding:26px 0 20px"><div class="wrap"><span class="kicker">Lab 11 · DockerLabs</span><h1 style="font-size:1.7rem;margin:0">Docker CLI</h1></div></section><div class="lab-layout"><div class="course-shell"><div class="sidebar-row"><button type="button" class="sidebar-toggle" aria-expanded="false" aria-controls="course-sidenav" aria-label="Open navigation menu" title="Open navigation menu"><span class="sidebar-toggle-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h12M2 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span><span class="sidebar-toggle-label">All labs</span></button><a class="sidebar-toggle sidebar-home" aria-label="Back to DockerLabs main page" title="Back to DockerLabs main page" href="/codewizard-portal/docker-labs/"><span class="sidebar-toggle-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2L2 7h2v6h3.5v-4h1v4H12V7h2L8 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg></span><span class="sidebar-toggle-label">Back to course</span></a></div><div class="layout"><nav class="sidebar-wrap" id="course-sidenav" hidden=""><aside class="sidenav" aria-label="Course navigation"><div class="group"><div class="group-title">Basics</div><div><a class="" href="/codewizard-portal/docker-labs/01-Images-Containers/">01 Images and Containers</a></div><div><a class="" href="/codewizard-portal/docker-labs/02-First-Dockerfile/">02 Your First Dockerfile</a></div><div><a class="" href="/codewizard-portal/docker-labs/03-Layers-Caching/">03 Image Layers and Caching</a></div><div><a class="" href="/codewizard-portal/docker-labs/04-Volumes-Storage/">04 Volumes and Storage</a></div><div><a class="" href="/codewizard-portal/docker-labs/05-Networks-Communication/">05 Networks and Container Communication</a></div><div><a class="" href="/codewizard-portal/docker-labs/06-Docker-Compose/">06 Docker Compose</a></div><div><a class="" href="/codewizard-portal/docker-labs/07-Registries-Publishing/">07 Registries and Publishing</a></div><div><a class="active" href="/codewizard-portal/docker-labs/11-DockerCli/">11 Docker CLI</a></div><div><a class="" href="/codewizard-portal/docker-labs/12-DockerFile/">12 Create a basic container using Dockerfile</a></div><div><a class="" href="/codewizard-portal/docker-labs/15-DockerCompose-Basics/">15 Docker Compose - WordPress &amp; MariaDB</a></div><div><a class="" href="/codewizard-portal/docker-labs/32-Hands-On/">32 Basic Docker Hands-On</a></div><div><a class="" href="/codewizard-portal/docker-labs/33-Docker-CLI-Tasks/">33 Docker CLI Tasks</a></div><div><a class="" href="/codewizard-portal/docker-labs/34-DockerBasics/">34 Docker Basics</a></div><div><a class="" href="/codewizard-portal/docker-labs/35-DockerCompose/">35 Docker Compose Tasks</a></div><div><a class="" href="/codewizard-portal/docker-labs/36-DockerFile/">36 Dockerfile Tasks</a></div><div><a class="" href="/codewizard-portal/docker-labs/37-DockerNetwork/">37 Task: Creating and Testing Docker Networks</a></div></div><div class="group"><div class="group-title">Advanced</div><div><a class="" href="/codewizard-portal/docker-labs/08-Image-Security/">08 Image Security</a></div><div><a class="" href="/codewizard-portal/docker-labs/09-Docker-in-CI/">09 Docker in CI</a></div><div><a class="" href="/codewizard-portal/docker-labs/10-Capstone/">10 Capstone: A Full Containerized Stack</a></div><div><a class="" href="/codewizard-portal/docker-labs/13-DockerFile-MultiStage/">13 Writing Docker multi-stage build</a></div><div><a class="" href="/codewizard-portal/docker-labs/14-LocalRegistry/">14 Local Docker Registry</a></div><div><a class="" href="/codewizard-portal/docker-labs/14-LocalRegistry/AdvancedLocalRegistry/">14 Docker Hands-on Repository</a></div><div><a class="" href="/codewizard-portal/docker-labs/16-DockerCompose-env/">16 Multi-Environment Docker Compose Setup</a></div><div><a class="" href="/codewizard-portal/docker-labs/17-DockerCompose-fragments/">17 Advanced Docker Compose - Fragments, Includes &amp; Extends</a></div><div><a class="" href="/codewizard-portal/docker-labs/18-crictl/">18 Debugging Containers with crictl</a></div><div><a class="" href="/codewizard-portal/docker-labs/19-dive-layers/">19 Inspect Docker Image Layers with Dive</a></div><div><a class="" href="/codewizard-portal/docker-labs/20-bake/">20 Docker Bake</a></div><div><a class="" href="/codewizard-portal/docker-labs/21-Security-Trust/">21 Docker Security &amp; Trust</a></div><div><a class="" href="/codewizard-portal/docker-labs/22-gvisor/">22 gVisor Lab</a></div><div><a class="" href="/codewizard-portal/docker-labs/23-Cgroup/">23 Resource Isolation with Linux Cgroups</a></div><div><a class="" href="/codewizard-portal/docker-labs/24-DockerDaemon/">24 Docker Daemon</a></div><div><a class="" href="/codewizard-portal/docker-labs/25-Networking/">25 Docker Networking</a></div><div><a class="" href="/codewizard-portal/docker-labs/26-Advanced-Build/">26 Advanced Build</a></div><div><a class="" href="/codewizard-portal/docker-labs/27-Logging/">27 Logging with Fluentd</a></div><div><a class="" href="/codewizard-portal/docker-labs/28-Dockhand/">28 Dockhand: Docker Management UI</a></div><div><a class="" href="/codewizard-portal/docker-labs/29-Ctr/">29 Containerd CLI (ctr)</a></div><div><a class="" href="/codewizard-portal/docker-labs/30-Crictl/">30 CRI Debugging with crictl</a></div><div><a class="" href="/codewizard-portal/docker-labs/31-Nerdctl/">31 Nerdctl (nerdctl)</a></div></div></aside></nav><div class="course-body"><div class="md"><div class="md"><p><img src="/codewizard-portal/assets/images/docker-logos.png" loading="lazy" alt="DockerLabs Banner"/></p>
+<hr/>
+<h1>Docker CLI</h1>
+<ul>
+<li>This lab covers the basics of the Docker CLI.</li>
+<li>You will learn how to run, manage, and interact with Docker containers using various Docker commands.</li>
+<li>By the end of this lab, you will have a solid understanding of how to use the Docker CLI for container management.</li>
+</ul>
+<hr/>
+<h2 id="docker-cli-commands"><span class="heading-num">01</span>Docker CLI Commands</h2>
+<ul>
+<li><a href="#docker-attach"><code>docker attach</code></a></li>
+<li><a href="#docker-build"><code>docker build</code></a></li>
+<li><a href="#docker-commit"><code>docker commit</code></a></li>
+<li><a href="#docker-cp"><code>docker cp</code></a></li>
+<li><a href="#docker-create"><code>docker create</code></a></li>
+<li><a href="#docker-exec"><code>docker exec</code></a></li>
+<li><a href="#docker-images"><code>docker images</code></a></li>
+<li><a href="#docker-inspect"><code>docker inspect</code></a></li>
+<li><a href="#docker-kill"><code>docker kill</code></a></li>
+<li><a href="#docker-logs"><code>docker logs</code></a></li>
+<li><a href="#docker-pause"><code>docker pause</code></a></li>
+<li><a href="#docker-ps"><code>docker ps</code></a></li>
+<li><a href="#docker-pull"><code>docker pull</code></a></li>
+<li><a href="#docker-push"><code>docker push</code></a></li>
+<li><a href="#docker-rename"><code>docker rename</code></a></li>
+<li><a href="#docker-restart"><code>docker restart</code></a></li>
+<li><a href="#docker-rm"><code>docker rm</code></a></li>
+<li><a href="#docker-rmi"><code>docker rmi</code></a></li>
+<li><a href="#docker-run"><code>docker run</code></a></li>
+<li><a href="#docker-run--a"><code>docker run -a</code></a></li>
+<li><a href="#docker-run--d"><code>docker run -d</code></a></li>
+<li><a href="#docker-run--it"><code>docker run -it</code></a></li>
+<li><a href="#docker-run--name"><code>docker run -name</code></a></li>
+<li><a href="#docker-run--p"><code>docker run -p</code></a></li>
+<li><a href="#docker-run-command"><code>docker run &lt;command&gt;</code></a></li>
+<li><a href="#docker-start"><code>docker start</code></a></li>
+<li><a href="#docker-stats"><code>docker stats</code></a></li>
+<li><a href="#docker-stop"><code>docker stop</code></a></li>
+<li><a href="#docker-top"><code>docker top</code></a></li>
+<li><a href="#docker-unpause"><code>docker unpause</code></a></li>
+<li><a href="#docker-wait"><code>docker wait</code></a></li>
+</ul>
+<hr/>
+<h3><code>docker attach</code></h3>
+<ul>
+<li><code>docker attach</code> is used to attach your terminal to a running container.</li>
+<li>This is useful when you want to interact with a container that is already running.</li>
+<li>For example, if you have a container running a shell or an application that accepts input, you can use <code>docker attach</code> to connect to it.</li>
+</ul>
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Spin an alpine image and start it in the background</span>
+docker run -it -d --name alpine001 alpine <span class="hljs-built_in">sleep</span> 10000
+
+<span class="hljs-comment"># Attach to the container and start a shell inside it</span>
+docker attach alpine001
+</code></pre></div>
+<div class="admonition admonition-debug"><div class="admonition-title">Detaching from a Container</div><div class="admonition-body">
+<ul>
+<li>To detach from the container without stopping it, you can use the CTRL + P followed by CTRL + Q key combination.</li>
+<li>This will leave the container running in the background while you return to your terminal.
+<ul>
+<li><strong>This detach sequence only works if the container was started with the <code>-it</code> flags (interactive with a TTY)</strong></li>
+</ul>
+</li>
+</ul>
+</div></div>
+<hr/>
+<h3><code>docker build</code></h3>
+<ul>
+<li>
+<p><code>docker build</code> creates a Docker image from a Dockerfile.</p>
+</li>
+<li>
+<p>This is one of the most important commands for creating custom images.</p>
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Create a simple Dockerfile</span>
+<span class="hljs-built_in">mkdir</span> -p /tmp/docker-build-example
+<span class="hljs-built_in">cd</span> /tmp/docker-build-example
+
+<span class="hljs-built_in">cat</span> &lt;&lt;<span class="hljs-string">&#x27;EOF&#x27;</span> &gt; Dockerfile
+FROM alpine:latest
+RUN apk add --no-cache curl
+CMD [<span class="hljs-string">&quot;echo&quot;</span>, <span class="hljs-string">&quot;Hello from custom image&quot;</span>]
+EOF
+
+<span class="hljs-comment"># Build the image with a tag</span>
+docker build -t my-custom-alpine:v1.0 .
+
+<span class="hljs-comment"># Build with a different tag</span>
+docker build -t my-custom-alpine:latest .
+
+<span class="hljs-comment"># Build without using cache</span>
+docker build --no-cache -t my-custom-alpine:v1.0 .
+
+<span class="hljs-comment"># Test the built image</span>
+docker run --<span class="hljs-built_in">rm</span> my-custom-alpine:v1.0
+
+<span class="hljs-comment"># Clean up</span>
+<span class="hljs-built_in">cd</span> -
+<span class="hljs-built_in">rm</span> -rf /tmp/docker-build-example
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker commit</code></h3>
+<ul>
+<li>
+<p><code>docker commit</code> will create a new images out of an existing container.</p>
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Clean up and remove the container</span>
+docker stop nginx
+docker <span class="hljs-built_in">rm</span>   nginx
+
+<span class="hljs-comment"># Spin the container</span>
+docker  run  -it -d -p 8888:80 --name nginx nginx
+
+<span class="hljs-comment"># Wait for the container to start</span>
+<span class="hljs-built_in">sleep</span> 5
+
+<span class="hljs-comment"># Prepare the desired welcome page</span>
+docker  <span class="hljs-built_in">exec</span> -it nginx sh -c <span class="hljs-string">&quot;                  \
+        echo &#x27;This is a custom message ... &#x27; &gt;  \
+        /usr/share/nginx/html/index.html&quot;</span>
+
+<span class="hljs-comment"># Verify the changes</span>
+curl -s localhost:8888
+
+<span class="hljs-comment"># Create the custom image</span>
+docker commit nginx nirgeier/custom-nginx-image
+
+<span class="hljs-comment"># Clean up and remove the container</span>
+docker stop nginx
+docker <span class="hljs-built_in">rm</span>   nginx
+
+<span class="hljs-comment"># Push to the registry</span>
+docker push nirgeier/custom-nginx-image
+
+<span class="hljs-comment"># Clean up and remove the container</span>
+docker stop custom-nginx
+docker <span class="hljs-built_in">rm</span>   custom-nginx
+
+<span class="hljs-comment"># Push to the registry</span>
+docker  run -it -d --name custom-nginx  \
+        -p 8888:80                      \
+        nirgeier/custom-nginx-image
+
+<span class="hljs-comment"># Wait for the container to start</span>
+<span class="hljs-built_in">sleep</span> 5
+
+<span class="hljs-comment"># Verify the changes</span>
+curl -s localhost:8888
+
+<span class="hljs-comment"># Clean up and remove the container</span>
+docker stop custom-nginx
+docker <span class="hljs-built_in">rm</span>   custom-nginx
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker cp</code></h3>
+<ul>
+<li><code>docker cp</code> is used to copy files between the container and the host</li>
+<li>Lets spin a container and then lets grab the logs of this container to our host</li>
+</ul>
+<div class="admonition admonition-debug"><div class="admonition-title">Copying files from and to a Container</div><div class="admonition-body">
+<p>Since container are &quot;file system&quot; we can grab files even when the container is stopped.</p>
+</div></div>
+<ul>
+<li>
+<p>Example 1 - Copy file from Container to Host</p>
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Spin a container</span>
+docker run -it -d --name nginx -p 8888:80 nginx
+
+<span class="hljs-comment"># grab the nginx default configuration </span>
+docker <span class="hljs-built_in">cp</span> nginx:/etc/nginx/nginx.conf nginx.conf 
+
+<span class="hljs-comment"># Verify that the file exists locally</span>
+<span class="hljs-built_in">cat</span> nginx.conf 
+</code></pre></div>
+</li>
+<li>
+<p>Example 2 - Copy file from Host to Container</p>
+<ul>
+<li>
+<p>In the second example we will upload file to our container</p>
+</li>
+<li>
+<p>We will change the default nginx welcome page with our own page</p>
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Prepare the desired welcome page</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;Welcome to the world of Docker&#x27;</span> &gt; index.html
+
+<span class="hljs-comment"># Copy the file to the container </span>
+docker <span class="hljs-built_in">cp</span> index.html nginx:/usr/share/nginx/html
+
+<span class="hljs-comment"># Test the changes to the container</span>
+curl -s localhost:8888
+
+<span class="hljs-comment"># Clean up and remove the container</span>
+docker stop nginx
+docker <span class="hljs-built_in">rm</span>   nginx
+</code></pre></div>
+</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h3><code>docker create</code></h3>
+<ul>
+<li><code>docker create</code> creates a new container but does not start it.</li>
+<li>This is useful when you want to prepare a container and start it later.
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Create a container without starting it</span>
+docker create --name my-nginx nginx
+
+<span class="hljs-comment"># Verify the container is created but not running</span>
+docker ps -a | grep my-nginx
+
+<span class="hljs-comment"># Create a container with port mapping</span>
+docker create --name web-server -p 8080:80 nginx
+
+<span class="hljs-comment"># Create with environment variables</span>
+docker create --name db-container -e POSTGRES_PASSWORD=secret postgres
+
+<span class="hljs-comment"># Create with volume mount</span>
+docker create --name data-container -v /data alpine
+
+<span class="hljs-comment"># Start the created container</span>
+docker start my-nginx
+
+<span class="hljs-comment"># Clean up</span>
+docker stop my-nginx
+docker <span class="hljs-built_in">rm</span> my-nginx web-server db-container data-container
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker exec</code></h3>
+<ul>
+<li>Execute a command in a <strong>running</strong> container
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Remove old containers with the same name</span>
+docker stop alpine001
+docker <span class="hljs-built_in">rm</span>   alpine001
+
+<span class="hljs-comment"># Spin an alpine image</span>
+docker run -it -d --name alpine001 alpine <span class="hljs-built_in">sleep</span> 10000
+
+<span class="hljs-comment"># Test that curl is not installed on the container</span>
+docker <span class="hljs-built_in">exec</span> -it alpine001 curl
+
+<span class="hljs-comment"># Install a new package on the container</span>
+docker <span class="hljs-built_in">exec</span> -it alpine001 apk add curl
+
+<span class="hljs-comment"># Test that curl is installed</span>
+docker <span class="hljs-built_in">exec</span> -it alpine001 curl codewizard.co.il
+
+<span class="hljs-comment"># Interact with the alpine image and open bash shell</span>
+docker <span class="hljs-built_in">exec</span> -it alpine001 sh
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker images</code></h3>
+<ul>
+<li>
+<p><code>docker images</code> lists all Docker images on your system.</p>
+</li>
+<li>
+<p>This command helps you see what images you have available locally.</p>
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># List all images</span>
+docker images
+
+<span class="hljs-comment"># List images with specific format</span>
+docker images --format <span class="hljs-string">&quot;table {{.Repository}}\t{{.Tag}}\t{{.Size}}&quot;</span>
+
+<span class="hljs-comment"># List all image IDs</span>
+docker images -q
+
+<span class="hljs-comment"># List dangling images (images with no tag)</span>
+docker images -f <span class="hljs-string">&quot;dangling=true&quot;</span>
+
+<span class="hljs-comment"># Filter images by name</span>
+docker images alpine
+
+<span class="hljs-comment"># Show all images including intermediate layers</span>
+docker images -a
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker inspect</code></h3>
+<ul>
+<li><code>docker inspect</code> provides detailed information about Docker objects (containers, images, volumes, networks).</li>
+<li>Returns a JSON array with all the metadata.
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Create a container for inspection</span>
+docker run -d --name nginx-inspect -p 8080:80 nginx
+
+<span class="hljs-comment"># Inspect a container</span>
+docker inspect nginx-inspect
+
+<span class="hljs-comment"># Get specific information using format flag</span>
+docker inspect --format=<span class="hljs-string">&#x27;{{.State.Running}}&#x27;</span> nginx-inspect
+
+<span class="hljs-comment"># Get IP address of container</span>
+docker inspect --format=<span class="hljs-string">&#x27;{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}&#x27;</span> nginx-inspect
+
+<span class="hljs-comment"># Inspect an image</span>
+docker inspect nginx:latest
+
+<span class="hljs-comment"># Get image creation date</span>
+docker inspect --format=<span class="hljs-string">&#x27;{{.Created}}&#x27;</span> nginx:latest
+
+<span class="hljs-comment"># Clean up</span>
+docker stop nginx-inspect
+docker <span class="hljs-built_in">rm</span> nginx-inspect
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker kill</code></h3>
+<ul>
+<li><code>docker kill</code> immediately terminates a running container.</li>
+<li>Unlike <code>docker stop</code>, it sends SIGKILL by default (no graceful shutdown).
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Create a running container</span>
+docker run -d --name kill-test alpine <span class="hljs-built_in">sleep</span> 10000
+
+<span class="hljs-comment"># Kill the container immediately</span>
+docker <span class="hljs-built_in">kill</span> kill-test
+
+<span class="hljs-comment"># Verify the container is stopped</span>
+docker ps -a | grep kill-test
+
+<span class="hljs-comment"># Kill with specific signal</span>
+docker run -d --name kill-test2 nginx
+docker <span class="hljs-built_in">kill</span> --signal=SIGTERM kill-test2
+
+<span class="hljs-comment"># Kill multiple containers</span>
+docker run -d --name c1 alpine <span class="hljs-built_in">sleep</span> 1000
+docker run -d --name c2 alpine <span class="hljs-built_in">sleep</span> 1000
+docker <span class="hljs-built_in">kill</span> c1 c2
+
+<span class="hljs-comment"># Clean up</span>
+docker <span class="hljs-built_in">rm</span> kill-test kill-test2 c1 c2
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker logs</code></h3>
+<ul>
+<li><code>docker logs</code> fetches the logs of a container.</li>
+<li>Useful for debugging and monitoring container output.</li>
+<li>By default, it shows all logs since the container started.</li>
+<li>You can use various options to filter and format the logs.
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Create a container that generates logs</span>
+docker run -d --name log-example alpine sh -c <span class="hljs-string">&quot;while true; do echo &#x27;Hello from container&#x27;; sleep 2; done&quot;</span>
+
+<span class="hljs-comment"># View container logs</span>
+docker logs log-example
+
+<span class="hljs-comment"># Follow log output (like tail -f)</span>
+docker logs -f log-example
+
+<span class="hljs-comment"># Show only last 10 lines</span>
+docker logs --<span class="hljs-built_in">tail</span> 10 log-example
+
+<span class="hljs-comment"># Show logs with timestamps</span>
+docker logs -t log-example
+
+<span class="hljs-comment"># Show logs since specific time</span>
+docker logs --since 5m log-example
+
+<span class="hljs-comment"># Combine options</span>
+docker logs -f --<span class="hljs-built_in">tail</span> 5 -t log-example
+
+<span class="hljs-comment"># Clean up (press Ctrl+C to stop following logs)</span>
+docker stop log-example
+docker <span class="hljs-built_in">rm</span> log-example
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker pause</code></h3>
+<ul>
+<li>
+<p><code>docker pause</code> suspends all processes in a container.</p>
+</li>
+<li>
+<p>The container continues to exist but is frozen.</p>
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Create a running container</span>
+docker run -d --name pause-test alpine sh -c <span class="hljs-string">&quot;while true; do echo &#x27;Running&#x27;; sleep 1; done&quot;</span>
+
+<span class="hljs-comment"># Pause the container</span>
+docker pause pause-test
+
+<span class="hljs-comment"># Verify the container is paused</span>
+docker ps -a | grep pause-test
+
+<span class="hljs-comment"># Try to see logs (no new logs while paused)</span>
+docker logs --<span class="hljs-built_in">tail</span> 5 pause-test
+
+<span class="hljs-comment"># Note: Container remains paused until unpaused</span>
+<span class="hljs-comment"># See docker unpause to resume</span>
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker ps</code></h3>
+<ul>
+<li>The &quot;problem&quot; with the previous command is that the container is not removed once it exits.</li>
+<li>Lets look at the list of containers that we have right now on the host machine
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># List exiting containers on our host machine</span>
+
+<span class="hljs-comment"># Display running containers</span>
+docker ps
+
+<span class="hljs-comment"># Display all containers</span>
+docker ps -a
+
+<span class="hljs-comment"># Display all containers ids</span>
+docker ps -aq
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker pull</code></h3>
+<ul>
+<li><code>docker pull</code> downloads an image from a Docker registry (like Docker Hub).</li>
+<li>This command is useful when you want to download an image without running it immediately.
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Pull the latest version of an image</span>
+docker pull alpine:latest
+
+<span class="hljs-comment"># Pull a specific version</span>
+docker pull nginx:1.21
+
+<span class="hljs-comment"># Pull from a specific registry</span>
+docker pull gcr.io/google-containers/busybox
+
+<span class="hljs-comment"># Pull all tags of a repository</span>
+docker pull --all-tags alpine
+
+<span class="hljs-comment"># Verify the pulled image</span>
+docker images | grep alpine
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker push</code></h3>
+<ul>
+<li><code>docker push</code> uploads an image to a Docker registry.</li>
+<li>You need to be logged in to the registry and have proper permissions.
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Tag an image for pushing (replace &#x27;yourusername&#x27; with your Docker Hub username)</span>
+docker tag alpine:latest yourusername/my-alpine:v1.0
+
+<span class="hljs-comment"># Login to Docker Hub (you&#x27;ll be prompted for credentials)</span>
+<span class="hljs-comment"># docker login</span>
+
+<span class="hljs-comment"># Push the image to Docker Hub</span>
+<span class="hljs-comment"># docker push yourusername/my-alpine:v1.0</span>
+
+<span class="hljs-comment"># Push all tags</span>
+<span class="hljs-comment"># docker push --all-tags yourusername/my-alpine</span>
+
+<span class="hljs-comment"># Note: The push commands are commented out to prevent accidental pushes</span>
+<span class="hljs-comment"># Uncomment and replace &#x27;yourusername&#x27; with your actual username when ready to use</span>
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker rename</code></h3>
+<ul>
+<li>
+<p><code>docker rename</code> changes the name of an existing container.</p>
+</li>
+<li>
+<p>Useful for organizing or clarifying container purposes.</p>
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Create a container with a generic name</span>
+docker run -d --name old-name alpine <span class="hljs-built_in">sleep</span> 10000
+
+<span class="hljs-comment"># Rename the container</span>
+docker rename old-name new-name
+
+<span class="hljs-comment"># Verify the new name</span>
+docker ps | grep new-name
+
+<span class="hljs-comment"># Clean up</span>
+docker stop new-name
+docker <span class="hljs-built_in">rm</span> new-name
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker restart</code></h3>
+<ul>
+<li>
+<p><code>docker restart</code> stops and then starts a container.</p>
+</li>
+<li>
+<p>Combines <code>docker stop</code> and <code>docker start</code> in one command.</p>
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Create a running container</span>
+docker run -d --name restart-test nginx
+
+<span class="hljs-comment"># Restart the container (default 10 second grace period)</span>
+docker restart restart-test
+
+<span class="hljs-comment"># Restart with custom timeout</span>
+docker restart -t 30 restart-test
+
+<span class="hljs-comment"># Restart multiple containers</span>
+docker run -d --name r1 alpine <span class="hljs-built_in">sleep</span> 1000
+docker run -d --name r2 alpine <span class="hljs-built_in">sleep</span> 1000
+docker restart r1 r2
+
+<span class="hljs-comment"># Clean up</span>
+docker stop restart-test r1 r2
+docker <span class="hljs-built_in">rm</span> restart-test r1 r2
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker rm</code></h3>
+<ul>
+<li>Lets clean and remove the containers which are not running anymore</li>
+<li><code>docker rm</code> removes one or more stopped containers from your system.</li>
+<li>This helps free up system resources by deleting containers that are no longer needed.</li>
+</ul>
+<div class="admonition admonition-debug"><div class="admonition-title">Removing Containers</div><div class="admonition-body">
+<ul>
+<li>You <code>cannot</code> remove a running container without stopping it first.</li>
+<li>Use <code>docker ps -a</code> to list all containers (including stopped ones) before removing them.</li>
+<li><strong>Warning:</strong> This action is irreversible.</li>
+</ul>
+</div></div>
+<ul>
+<li>Example:
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Remove all stopped containers</span>
+<span class="hljs-comment"># We use docker rm with the previous command we learned docker ps</span>
+docker <span class="hljs-built_in">rm</span> $(docker ps -aq)
+
+<span class="hljs-comment"># Verify that only running containers are still running</span>
+docker ps -a
+
+<span class="hljs-comment"># Remove a specific container (must be stopped first)</span>
+docker stop nginx
+docker <span class="hljs-built_in">rm</span> nginx
+
+<span class="hljs-comment"># Force remove a running container</span>
+docker <span class="hljs-built_in">rm</span> -f nginx
+
+<span class="hljs-comment"># Remove multiple containers</span>
+docker <span class="hljs-built_in">rm</span> container1 container2 container3
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker rmi</code></h3>
+<ul>
+<li><code>docker rmi</code> removes one or more Docker images from your system.</li>
+<li>This helps free up disk space by removing unused images.</li>
+<li>You cannot remove an image that is being used by a running container.</li>
+<li>If you need to remove such an image, you must stop and remove the container using it first.</li>
+<li><strong>Tip:</strong> Use <code>docker ps -a</code> to list all containers (including stopped ones) before removing them.
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Remove a specific image</span>
+docker rmi alpine:latest
+
+<span class="hljs-comment"># Remove multiple images</span>
+docker rmi image1:tag1 image2:tag2
+
+<span class="hljs-comment"># Remove image by ID</span>
+docker rmi abc123def456
+
+<span class="hljs-comment"># Force remove an image (even if containers are using it)</span>
+docker rmi -f nginx:latest
+
+<span class="hljs-comment"># Remove all dangling images (untagged images)</span>
+docker rmi $(docker images -f <span class="hljs-string">&quot;dangling=true&quot;</span> -q)
+
+<span class="hljs-comment"># Remove all images</span>
+<span class="hljs-comment"># WARNING: This removes ALL images on your system</span>
+<span class="hljs-comment"># docker rmi $(docker images -q)</span>
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker run</code></h3>
+<ul>
+<li>The <code>run</code> command container many options (flags), we will not cover all of them</li>
+<li><a href="https://docs.docker.com/reference/cli/docker/container/run/" target="_blank" rel="noopener">docs.docker.com - run</a></li>
+<li>Run your first container:
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Run the first container</span>
+docker run hello-world
+
+<span class="hljs-comment">### Output:</span>
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+...
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker run -a</code></h3>
+<ul>
+<li>The <code>--attach</code> [<code>-a</code>] flag tells docker run to <strong>bind</strong> to the container&#x27;s <code>STDIN</code>, <code>STDOUT</code> or <code>STDERR</code>.
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Pass input from stdin to container</span>
+docker run -a stdout alpine <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;Docker rocks !!&quot;</span>
+
+<span class="hljs-comment"># Redirect stdout logs to a file</span>
+docker run -a stdout -a stderr alpine <span class="hljs-built_in">echo</span> <span class="hljs-string">&#x27;Docker rocks again !!&#x27;</span> &gt; log.txt 2&gt;&amp;1
+
+<span class="hljs-comment"># Print the log content</span>
+<span class="hljs-built_in">cat</span> log.txt
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker run -d</code></h3>
+<ul>
+<li>Spin up the container which will run in the background</li>
+<li>By default when you spin a docker container it will attach itself to the current terminal.</li>
+<li>In order to avoid it we will use the -d flag to specify that the container should be running in the background.
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Spin an nginx in the background.</span>
+<span class="hljs-comment"># Add a sleep timeout so that the container will not exit immediately</span>
+docker run -d alpine <span class="hljs-built_in">sleep</span> 10000
+
+<span class="hljs-comment"># Verify that the container is still running</span>
+docker ps -a
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker run -it</code></h3>
+<div class="admonition admonition-debug"><div class="admonition-title">Interactive Terminal</div><div class="admonition-body">
+<ul>
+<li>The flags <code>-it</code> stands for:<br/><br/>
+<code>-i</code> [<code>--interactive</code>]
+keeps the container&#x27;s STDIN open, and lets you send input to the container through standard input.
+<code>-t</code> [<code>--tty</code>]<br/><br/>
+Attaches a pseudo-TTY to the container, connecting your terminal to the I/O streams of the container.</li>
+</ul>
+</div></div>
+<ul>
+<li>Example - Run an interactive shell inside an alpine container
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-bash"><span class="hljs-comment"># Execute a command on the container and interact with the container</span>
+<span class="hljs-comment"># This command will change the password for root user</span>
+docker run -it alpine passwd root
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker run -name</code></h3>
+<ul>
+<li>By default the container will be assigned a semi-random name based upon the following code:
+<a href="https://github.com/docker/docker-ce/blob/master/components/engine/pkg/namesgenerator/names-generator.go" target="_blank" rel="noopener">docker-ce/names-generator.go</a></li>
+<li>We can assign our desired name to the container with the <code>--name</code> option
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Spin an nginx in the background.</span>
+<span class="hljs-comment"># Add a sleep timeout so that the container will not exit immediately</span>
+docker run --name alpine001 alpine
+
+<span class="hljs-comment"># Verify that the container has been created with the given name</span>
+docker ps -a |  grep alpine001
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker run -p</code></h3>
+<div class="admonition admonition-debug"><div class="admonition-title">Port Mapping</div><div class="admonition-body">
+<ul>
+<li>We can specify the exact ports we wish to open <code>-p</code> or open them all <code>-P</code></li>
+</ul>
+</div></div>
+<ul>
+<li>Run a container and connect to a port on the host which will be used to connect to the container
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Execute an nginx container and test the container</span>
+
+<span class="hljs-comment"># Remove any containers with the same name</span>
+docker stop nginx
+docker <span class="hljs-built_in">rm</span>   nginx
+
+<span class="hljs-comment"># We will combine few flags here</span>
+docker  run   -it  --<span class="hljs-built_in">rm</span>     \
+              -d            \
+              -p 8888:80    \
+              --name nginx  \
+              nginx
+
+<span class="hljs-comment"># Wait for the container to be created</span>
+<span class="hljs-built_in">sleep</span> 3
+
+<span class="hljs-comment"># test the container</span>
+curl -s localhost:8888
+
+<span class="hljs-comment"># Remove the container</span>
+docker <span class="hljs-built_in">kill</span> nginx
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker start</code></h3>
+<ul>
+<li><code>docker start</code> starts one or more stopped containers.</li>
+<li>Unlike <code>docker run</code>, this command starts an existing container.</li>
+<li>It does not create a new container.
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Create a container but don&#x27;t start it immediately</span>
+docker create --name my-alpine alpine <span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;Hello World&quot;</span>
+
+<span class="hljs-comment"># Start the container</span>
+docker start my-alpine
+
+<span class="hljs-comment"># Start and attach to container output</span>
+docker start -a my-alpine
+
+<span class="hljs-comment"># Start multiple containers</span>
+docker start container1 container2 container3
+
+<span class="hljs-comment"># Start a stopped container interactively</span>
+docker run -it --name interactive-alpine alpine sh
+<span class="hljs-comment"># (exit the shell to stop the container)</span>
+docker start -ai interactive-alpine
+
+<span class="hljs-comment"># Clean up</span>
+docker <span class="hljs-built_in">rm</span> my-alpine interactive-alpine
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker stats</code></h3>
+<ul>
+<li><code>docker stats</code> displays a live stream of resource usage statistics for containers.</li>
+<li>Shows CPU, memory, network I/O, and disk I/O usage.</li>
+<li>Useful for monitoring container performance in real-time.</li>
+<li>Can be used to identify resource bottlenecks and optimize container performance.</li>
+<li>Supports filtering and formatting options for customized output.
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Create some containers</span>
+docker run -d --name stats-test1 nginx
+docker run -d --name stats-test2 alpine <span class="hljs-built_in">sleep</span> 10000
+
+<span class="hljs-comment"># Display stats for all running containers (live stream)</span>
+<span class="hljs-comment"># Press Ctrl+C to exit</span>
+docker stats
+
+<span class="hljs-comment"># Display stats for specific containers</span>
+docker stats stats-test1 stats-test2
+
+<span class="hljs-comment"># Display stats without streaming (single snapshot)</span>
+docker stats --no-stream
+
+<span class="hljs-comment"># Custom format</span>
+docker stats --format <span class="hljs-string">&quot;table {{.Container}}\t{{.CPUPerc}}\t{{.MemUsage}}&quot;</span>
+
+<span class="hljs-comment"># Clean up</span>
+docker stop stats-test1 stats-test2
+docker <span class="hljs-built_in">rm</span> stats-test1 stats-test2
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker stop</code></h3>
+<ul>
+<li>
+<p><code>docker stop</code> stops one or more running containers gracefully.</p>
+</li>
+<li>
+<p>Sends SIGTERM signal first, then SIGKILL after grace period.</p>
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Create a running container</span>
+docker run -d --name test-nginx nginx
+
+<span class="hljs-comment"># Stop the container (default 10 second grace period)</span>
+docker stop test-nginx
+
+<span class="hljs-comment"># Stop with custom timeout</span>
+docker stop -t 30 test-nginx
+
+<span class="hljs-comment"># Stop multiple containers</span>
+docker stop container1 container2 container3
+
+<span class="hljs-comment"># Stop all running containers</span>
+docker stop $(docker ps -q)
+
+<span class="hljs-comment"># Verify container is stopped</span>
+docker ps -a | grep test-nginx
+
+<span class="hljs-comment"># Clean up</span>
+docker <span class="hljs-built_in">rm</span> test-nginx
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker top</code></h3>
+<ul>
+<li><code>docker top</code> displays the running processes inside a container.</li>
+<li>Similar to the Linux <code>top</code> command but for containers.
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Create a running container</span>
+docker run -d --name top-test nginx
+
+<span class="hljs-comment"># Display running processes in the container</span>
+docker top top-test
+
+<span class="hljs-comment"># Display with custom ps options</span>
+docker top top-test aux
+
+<span class="hljs-comment"># Display specific columns</span>
+docker top top-test -eo pid,<span class="hljs-built_in">comm</span>
+
+<span class="hljs-comment"># Create a busier container to see more processes</span>
+docker run -d --name busy-container alpine sh -c <span class="hljs-string">&quot;sleep 100 &amp; sleep 200 &amp; sleep 300 &amp; wait&quot;</span>
+docker top busy-container
+
+<span class="hljs-comment"># Clean up</span>
+docker stop top-test busy-container
+docker <span class="hljs-built_in">rm</span> top-test busy-container
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker unpause</code></h3>
+<ul>
+<li><code>docker unpause</code> resumes all processes in a paused container.</li>
+<li>Used in conjunction with <code>docker pause</code>.
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Create and pause a container</span>
+docker run -d --name unpause-test alpine sh -c <span class="hljs-string">&quot;while true; do echo &#x27;Running&#x27;; sleep 1; done&quot;</span>
+docker pause unpause-test
+
+<span class="hljs-comment"># Verify container is paused</span>
+docker ps -a | grep unpause-test
+
+<span class="hljs-comment"># Unpause the container</span>
+docker unpause unpause-test
+
+<span class="hljs-comment"># Verify container is running again</span>
+docker ps | grep unpause-test
+
+<span class="hljs-comment"># Check logs to see it resumed</span>
+docker logs --<span class="hljs-built_in">tail</span> 5 unpause-test
+
+<span class="hljs-comment"># Clean up</span>
+docker stop unpause-test
+docker <span class="hljs-built_in">rm</span> unpause-test
+</code></pre></div>
+</li>
+</ul>
+<hr/>
+<h3><code>docker wait</code></h3>
+<ul>
+<li>
+<p><code>docker wait</code> blocks until one or more containers stop.</p>
+</li>
+<li>
+<p>Returns the exit code of the container.</p>
+<div class="code-wrap"><button type="button" class="copy-btn copy-btn-left" aria-label="Copy code to clipboard">Copy</button><button type="button" class="copy-btn copy-btn-right" aria-label="Copy code to clipboard">Copy</button><pre><code class="hljs language-sh"><span class="hljs-comment"># Create a container that will exit after 5 seconds</span>
+docker run -d --name wait-test alpine sh -c <span class="hljs-string">&quot;sleep 5; exit 42&quot;</span>
+
+<span class="hljs-comment"># Wait for the container to exit and get the exit code</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-string">&quot;Waiting for container to exit...&quot;</span>
+docker <span class="hljs-built_in">wait</span> wait-test
+<span class="hljs-comment"># This will return 42 after 5 seconds</span>
+
+<span class="hljs-comment"># Wait for multiple containers</span>
+docker run -d --name w1 alpine sh -c <span class="hljs-string">&quot;sleep 3; exit 0&quot;</span>
+docker run -d --name w2 alpine sh -c <span class="hljs-string">&quot;sleep 2; exit 1&quot;</span>
+docker <span class="hljs-built_in">wait</span> w1 w2
+
+<span class="hljs-comment"># Clean up</span>
+docker <span class="hljs-built_in">rm</span> wait-test w1 w2
+</code></pre></div>
+</li>
+</ul></div><div class="pager"><a href="/codewizard-portal/docker-labs/10-Capstone/"><span class="dir">Previous</span>Capstone: A Full Containerized Stack</a><a style="text-align:right" href="/codewizard-portal/docker-labs/12-DockerFile/"><span class="dir">Next</span>Create a basic container using Dockerfile</a></div></div><aside class="lab-toc" aria-label="On this page"><div class="lab-toc-title">On this page</div><a class="lab-toc-back" href="/codewizard-portal/docker-labs/"><span class="sidebar-toggle-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2L2 7h2v6h3.5v-4h1v4H12V7h2L8 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></svg></span>Back to course</a><ol><li><a href="#docker-cli-commands"><span class="toc-num">01</span>Docker CLI Commands</a></li></ol></aside></div></div></div></div><!--$--><!--/$--></main><footer class="footer"><div class="wrap"><div class="social"><a href="https://github.com/nirgeier" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">GitHub</a><a href="https://www.linkedin.com/in/nirgeier/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">LinkedIn</a><a href="https://discord.gg/U6xW23Ss" target="_blank" rel="noopener" title="Discord" aria-label="Discord">Discord</a><a href="https://stackoverflow.com/users/1755598/Matrix" target="_blank" rel="noopener" title="Stack Overflow" aria-label="Stack Overflow">Stack Overflow</a><a href="https://wa.me/972548122310" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">WhatsApp</a><a href="mailto:nirgeier@gmail.com" rel="noopener" title="nirgeier@gmail.com" aria-label="nirgeier@gmail.com">nirgeier@gmail.com</a></div><span class="visitor-badge"><a href="https://visitor-badge.laobii.icu" target="_blank" rel="noopener" title="Page visitors"><img src="https://camo.githubusercontent.com/6d176e0655c21c8fb06e7e02191e8b9ddfab58806f8c02ae8b37f2d0c467213c/68747470733a2f2f76697369746f722d62616467652e6c616f62692e6963752f62616467653f706167655f69643d6e69726765696572" alt="Visitor count" loading="lazy"/></a></span><div class="copyright">©2021-2026 Nir Geier</div></div></footer><script src="/codewizard-portal/_next/static/chunks/webpack-6eea3f5492630ffa.js" id="_R_" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"1:\"$Sreact.fragment\"\n2:I[52619,[\"2619\",\"static/chunks/2619-04bc32f026a0d946.js\",\"5047\",\"static/chunks/5047-3e0c1842b87d7a49.js\",\"6936\",\"static/chunks/6936-7cc4a671c4665b29.js\",\"5738\",\"static/chunks/app/docker-labs/%5Bslug%5D/page-13bb3fcf9f579a0b.js\"],\"\"]\n3:I[81356,[\"2619\",\"static/chunks/2619-04bc32f026a0d946.js\",\"1356\",\"static/chunks/1356-32df500919710b8a.js\",\"7177\",\"static/chunks/app/layout-33692a16e7a8d272.js\"],\"Image\"]\nc:I[57150,[],\"\"]\n:HL[\"/codewizard-portal/_next/static/css/49e826ef5a621c9d.css\",\"style\"]\n:HL[\"/codewizard-portal/_next/static/css/9069ab69d1719db6.css\",\"style\"]\n"])</script><script>self.__next_f.push([1,"0:{\"P\":null,\"b\":\"p0oGX6CRDYx30nSwEQQNB\",\"p\":\"/codewizard-portal\",\"c\":[\"\",\"docker-labs\",\"11-DockerCli\",\"\"],\"i\":false,\"f\":[[[\"\",{\"children\":[\"docker-labs\",{\"children\":[[\"slug\",\"11-DockerCli\",\"d\"],{\"children\":[\"__PAGE__\",{}]}]}]},\"$undefined\",\"$undefined\",true],[\"\",[\"$\",\"$1\",\"c\",{\"children\":[[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/codewizard-portal/_next/static/css/49e826ef5a621c9d.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}]],[\"$\",\"html\",null,{\"lang\":\"en\",\"children\":[[\"$\",\"head\",null,{\"children\":[[\"$\",\"link\",null,{\"rel\":\"preconnect\",\"href\":\"https://fonts.gstatic.com\"}],[\"$\",\"link\",null,{\"rel\":\"stylesheet\",\"href\":\"https://fonts.googleapis.com/css?family=Mulish:300,400,700,800|JetBrains+Mono:400,700\u0026display=fallback\"}]]}],[\"$\",\"body\",null,{\"children\":[[\"$\",\"header\",null,{\"className\":\"topbar\",\"children\":[\"$\",\"div\",null,{\"className\":\"wrap\",\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/\",\"className\":\"brand\",\"aria-label\":\"CodeWizard Academy portal\",\"children\":[[\"$\",\"$L3\",null,{\"src\":\"/codewizard-portal/assets/images/codeWizard.png\",\"alt\":\"CodeWizard Academy\",\"width\":365,\"height\":100,\"className\":\"brand-logo-inline\",\"unoptimized\":true,\"priority\":true}],[\"$\",\"span\",null,{\"className\":\"brand-text\",\"children\":[\"CodeWizard Academy \",[\"$\",\"small\",null,{\"children\":\"by Nir Geier\"}]]}]]}],[\"$\",\"nav\",null,{\"className\":\"nav-icons\",\"aria-label\":\"Main\",\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/\",\"className\":\"portal-link\",\"children\":\"Portal\"}],[[\"$\",\"a\",\"GitHub\",{\"href\":\"https://github.com/nirgeier\",\"target\":\"_blank\",\"rel\":\"noopener\",\"className\":\"icon-link\",\"aria-label\":\"GitHub\",\"title\":\"GitHub\",\"children\":[\"$\",\"svg\",null,{\"width\":\"17\",\"height\":\"17\",\"viewBox\":\"0 0 24 24\",\"fill\":\"currentColor\",\"aria-hidden\":\"true\",\"children\":[\"$\",\"path\",null,{\"d\":\"M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.14c0 .31.21.67.8.55A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z\"}]}]}],[\"$\",\"a\",\"LinkedIn\",{\"href\":\"https://www.linkedin.com/in/nirgeier/\",\"target\":\"_blank\",\"rel\":\"noopener\",\"className\":\"icon-link\",\"aria-label\":\"LinkedIn\",\"title\":\"LinkedIn\",\"children\":[\"$\",\"svg\",null,{\"width\":\"17\",\"height\":\"17\",\"viewBox\":\"0 0 24 24\",\"fill\":\"currentColor\",\"aria-hidden\":\"true\",\"children\":[\"$\",\"path\",null,{\"d\":\"M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.16h4.56V23H.22V8.16zM8.34 8.16h4.37v2.02h.06c.61-1.16 2.1-2.38 4.32-2.38 4.62 0 5.47 3.04 5.47 7v8.2h-4.55v-7.27c0-1.73-.03-3.96-2.41-3.96-2.42 0-2.79 1.89-2.79 3.84V23H8.34V8.16z\"}]}]}],[\"$\",\"a\",\"Stack Overflow\",{\"href\":\"https://stackoverflow.com/users/1755598/Matrix\",\"target\":\"_blank\",\"rel\":\"noopener\",\"className\":\"icon-link\",\"aria-label\":\"Stack Overflow\",\"title\":\"Stack Overflow\",\"children\":[\"$\",\"svg\",null,{\"width\":\"17\",\"height\":\"17\",\"viewBox\":\"0 0 24 24\",\"fill\":\"currentColor\",\"aria-hidden\":\"true\",\"children\":[\"$\",\"path\",null,{\"d\":\"M17.36 20.2v-5.38h1.79V22H3v-7.18h1.8v5.38h12.56zM6.77 14.32l.37-1.76 8.79 1.85-.37 1.76-8.79-1.85zm1.16-4.21.76-1.62 8.14 3.78-.76 1.62-8.14-3.78zm2.26-3.99 1.15-1.38 6.9 5.76-1.15 1.38-6.9-5.76zM14.65 2l5.35 4.51-1.15 1.38L13.5 3.38 14.65 2zM6.42 18.41v-1.8h9.05v1.8H6.42z\"}]}]}],[\"$\",\"a\",\"Discord\",{\"href\":\"https://discord.gg/U6xW23Ss\",\"target\":\"_blank\",\"rel\":\"noopener\",\"className\":\"icon-link\",\"aria-label\":\"Discord\",\"title\":\"Discord\",\"children\":[\"$\",\"svg\",null,{\"width\":\"17\",\"height\":\"17\",\"viewBox\":\"0 0 24 24\",\"fill\":\"currentColor\",\"aria-hidden\":\"true\",\"children\":[\"$\",\"path\",null,{\"d\":\"M20.32 4.37a19.8 19.8 0 00-4.89-1.52.07.07 0 00-.08.04c-.21.38-.44.87-.6 1.25-1.84-.27-3.67-.27-5.47 0-.16-.39-.4-.87-.61-1.25a.08.08 0 00-.08-.04c-1.71.3-3.35.81-4.89 1.52a.07.07 0 00-.03.03C.53 9.05-.32 13.58.1 18.06c0 .02.01.04.03.06a19.9 19.9 0 006 3.03.08.08 0 00.08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 00-.04-.11 13.1 13.1 0 01-1.87-.89.08.08 0 01-.01-.13c.13-.09.25-.19.37-.29a.07.07 0 01.08-.01c3.93 1.8 8.18 1.8 12.06 0a.07.07 0 01.08.01c.12.1.24.2.37.29a.08.08 0 01-.01.13c-.6.35-1.22.64-1.87.88a.08.08 0 00-.04.12c.36.7.77 1.36 1.22 2a.08.08 0 00.08.02 19.84 19.84 0 006.03-3.03.08.08 0 00.03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 00-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z\"}]}]}],\"$L4\",\"$L5\"]]}]]}]}],\"$L6\",\"$L7\"]}]]}]]}],{\"children\":[\"docker-labs\",\"$L8\",{\"children\":[[\"slug\",\"11-DockerCli\",\"d\"],\"$L9\",{\"children\":[\"__PAGE__\",\"$La\",{},null,false]},null,false]},null,false]},null,false],\"$Lb\",false]],\"m\":\"$undefined\",\"G\":[\"$c\",[]],\"s\":false,\"S\":true}\n"])</script><script>self.__next_f.push([1,"d:I[9766,[],\"\"]\ne:I[98924,[],\"\"]\n10:I[24431,[],\"OutletBoundary\"]\n12:I[15278,[],\"AsyncMetadataOutlet\"]\n14:I[24431,[],\"ViewportBoundary\"]\n16:I[24431,[],\"MetadataBoundary\"]\n17:\"$Sreact.suspense\"\n"])</script><script>self.__next_f.push([1,"4:[\"$\",\"a\",\"WhatsApp\",{\"href\":\"https://wa.me/972548122310\",\"target\":\"_blank\",\"rel\":\"noopener\",\"className\":\"icon-link\",\"aria-label\":\"WhatsApp\",\"title\":\"WhatsApp\",\"children\":[\"$\",\"svg\",null,{\"width\":\"17\",\"height\":\"17\",\"viewBox\":\"0 0 24 24\",\"fill\":\"currentColor\",\"aria-hidden\":\"true\",\"children\":[\"$\",\"path\",null,{\"d\":\"M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.12 4.52.71.3 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 016.99 2.9 9.82 9.82 0 012.9 6.99c0 5.45-4.45 9.88-9.9 9.88zm8.42-18.3A11.8 11.8 0 0012.04 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.9 11.9 0 005.68 1.45h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.18-1.24-6.16-3.47-8.42z\"}]}]}]\n"])</script><script>self.__next_f.push([1,"5:[\"$\",\"a\",\"Email nirgeier@gmail.com\",{\"href\":\"mailto:nirgeier@gmail.com\",\"target\":\"$undefined\",\"rel\":\"noopener\",\"className\":\"icon-link\",\"aria-label\":\"Email nirgeier@gmail.com\",\"title\":\"Email nirgeier@gmail.com\",\"children\":[\"$\",\"svg\",null,{\"width\":\"17\",\"height\":\"17\",\"viewBox\":\"0 0 24 24\",\"fill\":\"none\",\"aria-hidden\":\"true\",\"children\":[[\"$\",\"rect\",null,{\"x\":\"3\",\"y\":\"5\",\"width\":\"18\",\"height\":\"14\",\"rx\":\"2\",\"stroke\":\"currentColor\",\"strokeWidth\":\"2\"}],[\"$\",\"path\",null,{\"d\":\"M3.5 6.5L12 13l8.5-6.5\",\"stroke\":\"currentColor\",\"strokeWidth\":\"2\",\"strokeLinecap\":\"round\",\"strokeLinejoin\":\"round\"}]]}]}]\n"])</script><script>self.__next_f.push([1,"6:[\"$\",\"main\",null,{\"children\":[\"$\",\"$Ld\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$Le\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":[[[\"$\",\"title\",null,{\"children\":\"404: This page could not be found.\"}],[\"$\",\"div\",null,{\"style\":{\"fontFamily\":\"system-ui,\\\"Segoe UI\\\",Roboto,Helvetica,Arial,sans-serif,\\\"Apple Color Emoji\\\",\\\"Segoe UI Emoji\\\"\",\"height\":\"100vh\",\"textAlign\":\"center\",\"display\":\"flex\",\"flexDirection\":\"column\",\"alignItems\":\"center\",\"justifyContent\":\"center\"},\"children\":[\"$\",\"div\",null,{\"children\":[[\"$\",\"style\",null,{\"dangerouslySetInnerHTML\":{\"__html\":\"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}\"}}],[\"$\",\"h1\",null,{\"className\":\"next-error-h1\",\"style\":{\"display\":\"inline-block\",\"margin\":\"0 20px 0 0\",\"padding\":\"0 23px 0 0\",\"fontSize\":24,\"fontWeight\":500,\"verticalAlign\":\"top\",\"lineHeight\":\"49px\"},\"children\":404}],[\"$\",\"div\",null,{\"style\":{\"display\":\"inline-block\"},\"children\":[\"$\",\"h2\",null,{\"style\":{\"fontSize\":14,\"fontWeight\":400,\"lineHeight\":\"49px\",\"margin\":0},\"children\":\"This page could not be found.\"}]}]]}]}]],[]],\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]}]\n"])</script><script>self.__next_f.push([1,"7:[\"$\",\"footer\",null,{\"className\":\"footer\",\"children\":[\"$\",\"div\",null,{\"className\":\"wrap\",\"children\":[[\"$\",\"div\",null,{\"className\":\"social\",\"children\":[[\"$\",\"a\",\"GitHub\",{\"href\":\"https://github.com/nirgeier\",\"target\":\"_blank\",\"rel\":\"noopener\",\"title\":\"GitHub\",\"aria-label\":\"GitHub\",\"children\":\"GitHub\"}],[\"$\",\"a\",\"LinkedIn\",{\"href\":\"https://www.linkedin.com/in/nirgeier/\",\"target\":\"_blank\",\"rel\":\"noopener\",\"title\":\"LinkedIn\",\"aria-label\":\"LinkedIn\",\"children\":\"LinkedIn\"}],[\"$\",\"a\",\"Discord\",{\"href\":\"https://discord.gg/U6xW23Ss\",\"target\":\"_blank\",\"rel\":\"noopener\",\"title\":\"Discord\",\"aria-label\":\"Discord\",\"children\":\"Discord\"}],[\"$\",\"a\",\"Stack Overflow\",{\"href\":\"https://stackoverflow.com/users/1755598/Matrix\",\"target\":\"_blank\",\"rel\":\"noopener\",\"title\":\"Stack Overflow\",\"aria-label\":\"Stack Overflow\",\"children\":\"Stack Overflow\"}],[\"$\",\"a\",\"WhatsApp\",{\"href\":\"https://wa.me/972548122310\",\"target\":\"_blank\",\"rel\":\"noopener\",\"title\":\"WhatsApp\",\"aria-label\":\"WhatsApp\",\"children\":\"WhatsApp\"}],[\"$\",\"a\",\"nirgeier@gmail.com\",{\"href\":\"mailto:nirgeier@gmail.com\",\"target\":\"$undefined\",\"rel\":\"noopener\",\"title\":\"nirgeier@gmail.com\",\"aria-label\":\"nirgeier@gmail.com\",\"children\":\"nirgeier@gmail.com\"}]]}],[\"$\",\"span\",null,{\"className\":\"visitor-badge\",\"children\":[\"$\",\"a\",null,{\"href\":\"https://visitor-badge.laobii.icu\",\"target\":\"_blank\",\"rel\":\"noopener\",\"title\":\"Page visitors\",\"children\":[\"$\",\"img\",null,{\"src\":\"https://camo.githubusercontent.com/6d176e0655c21c8fb06e7e02191e8b9ddfab58806f8c02ae8b37f2d0c467213c/68747470733a2f2f76697369746f722d62616467652e6c616f62692e6963752f62616467653f706167655f69643d6e69726765696572\",\"alt\":\"Visitor count\",\"loading\":\"lazy\"}]}]}],[\"$\",\"div\",null,{\"className\":\"copyright\",\"children\":\"©2021-2026 Nir Geier\"}]]}]}]\n"])</script><script>self.__next_f.push([1,"8:[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$Ld\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$Le\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}]\n9:[\"$\",\"$1\",\"c\",{\"children\":[null,[\"$\",\"$Ld\",null,{\"parallelRouterKey\":\"children\",\"error\":\"$undefined\",\"errorStyles\":\"$undefined\",\"errorScripts\":\"$undefined\",\"template\":[\"$\",\"$Le\",null,{}],\"templateStyles\":\"$undefined\",\"templateScripts\":\"$undefined\",\"notFound\":\"$undefined\",\"forbidden\":\"$undefined\",\"unauthorized\":\"$undefined\"}]]}]\na:[\"$\",\"$1\",\"c\",{\"children\":[\"$Lf\",[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/codewizard-portal/_next/static/css/9069ab69d1719db6.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}]],[\"$\",\"$L10\",null,{\"children\":[\"$L11\",[\"$\",\"$L12\",null,{\"promise\":\"$@13\"}]]}]]}]\nb:[\"$\",\"$1\",\"h\",{\"children\":[null,[[\"$\",\"$L14\",null,{\"children\":\"$L15\"}],null],[\"$\",\"$L16\",null,{\"children\":[\"$\",\"div\",null,{\"hidden\":true,\"children\":[\"$\",\"$17\",null,{\"fallback\":null,\"children\":\"$L18\"}]}]}]]}]\n"])</script><script>self.__next_f.push([1,"19:I[63377,[\"2619\",\"static/chunks/2619-04bc32f026a0d946.js\",\"5047\",\"static/chunks/5047-3e0c1842b87d7a49.js\",\"6936\",\"static/chunks/6936-7cc4a671c4665b29.js\",\"5738\",\"static/chunks/app/docker-labs/%5Bslug%5D/page-13bb3fcf9f579a0b.js\"],\"CourseShell\"]\n"])</script><script>self.__next_f.push([1,"f:[[\"$\",\"section\",null,{\"className\":\"hero\",\"style\":{\"padding\":\"26px 0 20px\"},\"children\":[\"$\",\"div\",null,{\"className\":\"wrap\",\"children\":[[\"$\",\"span\",null,{\"className\":\"kicker\",\"children\":\"Lab 11 · DockerLabs\"}],[\"$\",\"h1\",null,{\"style\":{\"fontSize\":\"1.7rem\",\"margin\":0},\"children\":\"Docker CLI\"}]]}]}],[\"$\",\"div\",null,{\"className\":\"lab-layout\",\"children\":[\"$\",\"$L19\",null,{\"sidebar\":[\"$\",\"aside\",null,{\"className\":\"sidenav\",\"aria-label\":\"Course navigation\",\"children\":[[\"$\",\"div\",\"Basics\",{\"className\":\"group\",\"children\":[[\"$\",\"div\",null,{\"className\":\"group-title\",\"children\":\"Basics\"}],[[\"$\",\"div\",\"01-Images-Containers\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/01-Images-Containers\",\"className\":\"\",\"children\":\"01 Images and Containers\"}],\"$undefined\"]}],[\"$\",\"div\",\"02-First-Dockerfile\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/02-First-Dockerfile\",\"className\":\"\",\"children\":\"02 Your First Dockerfile\"}],\"$undefined\"]}],[\"$\",\"div\",\"03-Layers-Caching\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/03-Layers-Caching\",\"className\":\"\",\"children\":\"03 Image Layers and Caching\"}],\"$undefined\"]}],[\"$\",\"div\",\"04-Volumes-Storage\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/04-Volumes-Storage\",\"className\":\"\",\"children\":\"04 Volumes and Storage\"}],\"$undefined\"]}],[\"$\",\"div\",\"05-Networks-Communication\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/05-Networks-Communication\",\"className\":\"\",\"children\":\"05 Networks and Container Communication\"}],\"$undefined\"]}],[\"$\",\"div\",\"06-Docker-Compose\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/06-Docker-Compose\",\"className\":\"\",\"children\":\"06 Docker Compose\"}],\"$undefined\"]}],[\"$\",\"div\",\"07-Registries-Publishing\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/07-Registries-Publishing\",\"className\":\"\",\"children\":\"07 Registries and Publishing\"}],\"$undefined\"]}],[\"$\",\"div\",\"11-DockerCli\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/11-DockerCli\",\"className\":\"active\",\"children\":\"11 Docker CLI\"}],\"$undefined\"]}],[\"$\",\"div\",\"12-DockerFile\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/12-DockerFile\",\"className\":\"\",\"children\":\"12 Create a basic container using Dockerfile\"}],\"$undefined\"]}],[\"$\",\"div\",\"15-DockerCompose-Basics\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/15-DockerCompose-Basics\",\"className\":\"\",\"children\":\"15 Docker Compose - WordPress \u0026 MariaDB\"}],\"$undefined\"]}],[\"$\",\"div\",\"32-Hands-On\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/32-Hands-On\",\"className\":\"\",\"children\":\"32 Basic Docker Hands-On\"}],\"$undefined\"]}],[\"$\",\"div\",\"33-Docker-CLI-Tasks\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/33-Docker-CLI-Tasks\",\"className\":\"\",\"children\":\"33 Docker CLI Tasks\"}],\"$undefined\"]}],[\"$\",\"div\",\"34-DockerBasics\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/34-DockerBasics\",\"className\":\"\",\"children\":\"34 Docker Basics\"}],\"$undefined\"]}],[\"$\",\"div\",\"35-DockerCompose\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/35-DockerCompose\",\"className\":\"\",\"children\":\"35 Docker Compose Tasks\"}],\"$undefined\"]}],[\"$\",\"div\",\"36-DockerFile\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/36-DockerFile\",\"className\":\"\",\"children\":\"36 Dockerfile Tasks\"}],\"$undefined\"]}],[\"$\",\"div\",\"37-DockerNetwork\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/37-DockerNetwork\",\"className\":\"\",\"children\":\"37 Task: Creating and Testing Docker Networks\"}],\"$undefined\"]}]]]}],[\"$\",\"div\",\"Advanced\",{\"className\":\"group\",\"children\":[[\"$\",\"div\",null,{\"className\":\"group-title\",\"children\":\"Advanced\"}],[[\"$\",\"div\",\"08-Image-Security\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/08-Image-Security\",\"className\":\"\",\"children\":\"08 Image Security\"}],\"$undefined\"]}],[\"$\",\"div\",\"09-Docker-in-CI\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/09-Docker-in-CI\",\"className\":\"\",\"children\":\"09 Docker in CI\"}],\"$undefined\"]}],[\"$\",\"div\",\"10-Capstone\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/10-Capstone\",\"className\":\"\",\"children\":\"10 Capstone: A Full Containerized Stack\"}],\"$undefined\"]}],[\"$\",\"div\",\"13-DockerFile-MultiStage\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/13-DockerFile-MultiStage\",\"className\":\"\",\"children\":\"13 Writing Docker multi-stage build\"}],\"$undefined\"]}],[\"$\",\"div\",\"14-LocalRegistry\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/14-LocalRegistry\",\"className\":\"\",\"children\":\"14 Local Docker Registry\"}],\"$undefined\"]}],[\"$\",\"div\",\"14-LocalRegistry/AdvancedLocalRegistry\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/14-LocalRegistry/AdvancedLocalRegistry\",\"className\":\"\",\"children\":\"14 Docker Hands-on Repository\"}],\"$undefined\"]}],[\"$\",\"div\",\"16-DockerCompose-env\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/16-DockerCompose-env\",\"className\":\"\",\"children\":\"16 Multi-Environment Docker Compose Setup\"}],\"$undefined\"]}],\"$L1a\",\"$L1b\",\"$L1c\",\"$L1d\",\"$L1e\",\"$L1f\",\"$L20\",\"$L21\",\"$L22\",\"$L23\",\"$L24\",\"$L25\",\"$L26\",\"$L27\",\"$L28\"]]}]]}],\"extra\":\"$undefined\",\"homeHref\":\"/docker-labs\",\"homeLabel\":\"Back to DockerLabs main page\",\"children\":[\"$L29\",\"$L2a\"]}]}]]\n"])</script><script>self.__next_f.push([1,"1a:[\"$\",\"div\",\"17-DockerCompose-fragments\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/17-DockerCompose-fragments\",\"className\":\"\",\"children\":\"17 Advanced Docker Compose - Fragments, Includes \u0026 Extends\"}],\"$undefined\"]}]\n1b:[\"$\",\"div\",\"18-crictl\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/18-crictl\",\"className\":\"\",\"children\":\"18 Debugging Containers with crictl\"}],\"$undefined\"]}]\n1c:[\"$\",\"div\",\"19-dive-layers\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/19-dive-layers\",\"className\":\"\",\"children\":\"19 Inspect Docker Image Layers with Dive\"}],\"$undefined\"]}]\n1d:[\"$\",\"div\",\"20-bake\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/20-bake\",\"className\":\"\",\"children\":\"20 Docker Bake\"}],\"$undefined\"]}]\n1e:[\"$\",\"div\",\"21-Security-Trust\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/21-Security-Trust\",\"className\":\"\",\"children\":\"21 Docker Security \u0026 Trust\"}],\"$undefined\"]}]\n1f:[\"$\",\"div\",\"22-gvisor\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/22-gvisor\",\"className\":\"\",\"children\":\"22 gVisor Lab\"}],\"$undefined\"]}]\n20:[\"$\",\"div\",\"23-Cgroup\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/23-Cgroup\",\"className\":\"\",\"children\":\"23 Resource Isolation with Linux Cgroups\"}],\"$undefined\"]}]\n21:[\"$\",\"div\",\"24-DockerDaemon\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/24-DockerDaemon\",\"className\":\"\",\"children\":\"24 Docker Daemon\"}],\"$undefined\"]}]\n22:[\"$\",\"div\",\"25-Networking\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/25-Networking\",\"className\":\"\",\"children\":\"25 Docker Networking\"}],\"$undefined\"]}]\n23:[\"$\",\"div\",\"26-Advanced-Build\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/26-Advanced-Build\",\"className\":\"\",\"children\":\"26 Advanced Build\"}],\"$undefined\"]}]\n24:[\"$\",\"div\",\"27-Logging\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/27-Logging\",\"className\":\"\",\"children\":\"27 Logging with Fluentd\"}],\"$undefined\"]}]\n25:[\"$\",\"div\",\"28-Dockhand\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/28-Dockhand\",\"className\":\"\",\"children\":\"28 Dockhand: Docker Management UI\"}],\"$undefined"])</script><script>self.__next_f.push([1,"\"]}]\n26:[\"$\",\"div\",\"29-Ctr\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/29-Ctr\",\"className\":\"\",\"children\":\"29 Containerd CLI (ctr)\"}],\"$undefined\"]}]\n27:[\"$\",\"div\",\"30-Crictl\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/30-Crictl\",\"className\":\"\",\"children\":\"30 CRI Debugging with crictl\"}],\"$undefined\"]}]\n28:[\"$\",\"div\",\"31-Nerdctl\",{\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/31-Nerdctl\",\"className\":\"\",\"children\":\"31 Nerdctl (nerdctl)\"}],\"$undefined\"]}]\n"])</script><script>self.__next_f.push([1,"29:[\"$\",\"div\",null,{\"className\":\"md\",\"children\":[[\"$\",\"div\",null,{\"className\":\"md\",\"children\":[[\"$\",\"p\",\"p-0\",{\"children\":[\"$\",\"img\",\"img-0\",{\"src\":\"/codewizard-portal/assets/images/docker-logos.png\",\"loading\":\"lazy\",\"alt\":\"DockerLabs Banner\"}]}],\"\\n\",[\"$\",\"hr\",\"hr-0\",{}],\"\\n\",[\"$\",\"h1\",\"h1-0\",{\"children\":\"Docker CLI\"}],\"\\n\",[\"$\",\"ul\",\"ul-0\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":\"This lab covers the basics of the Docker CLI.\"}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":\"You will learn how to run, manage, and interact with Docker containers using various Docker commands.\"}],\"\\n\",[\"$\",\"li\",\"li-2\",{\"children\":\"By the end of this lab, you will have a solid understanding of how to use the Docker CLI for container management.\"}],\"\\n\"]}],\"\\n\",[\"$\",\"hr\",\"hr-1\",{}],\"\\n\",[\"$\",\"h2\",\"h2-0\",{\"id\":\"docker-cli-commands\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"heading-num\",\"children\":\"01\"}],\"Docker CLI Commands\"]}],\"\\n\",[\"$\",\"ul\",\"ul-1\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-attach\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker attach\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-build\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker build\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-2\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-commit\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker commit\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-3\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-cp\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker cp\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-4\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-create\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker create\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-5\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-exec\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker exec\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-6\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-images\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker images\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-7\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-inspect\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker inspect\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-8\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-kill\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker kill\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-9\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-logs\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker logs\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-10\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-pause\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker pause\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-11\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-ps\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker ps\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-12\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-pull\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker pull\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-13\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-push\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker push\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-14\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-rename\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker rename\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-15\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-restart\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker restart\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-16\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-rm\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker rm\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-17\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-rmi\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker rmi\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-18\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-run\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker run\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-19\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-run--a\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker run -a\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-20\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-run--d\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker run -d\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-21\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-run--it\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker run -it\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-22\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-run--name\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker run -name\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-23\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-run--p\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker run -p\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-24\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-run-command\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker run \u003ccommand\u003e\"}]}]}],\"\\n\",[\"$\",\"li\",\"li-25\",{\"children\":\"$L2b\"}],\"\\n\",\"$L2c\",\"\\n\",\"$L2d\",\"\\n\",\"$L2e\",\"\\n\",\"$L2f\",\"\\n\",\"$L30\",\"\\n\"]}],\"\\n\",\"$L31\",\"\\n\",\"$L32\",\"\\n\",\"$L33\",\"\\n\",\"$L34\",\"\\n\",\"$L35\",\"\\n\",\"$L36\",\"\\n\",\"$L37\",\"\\n\",\"$L38\",\"\\n\",\"$L39\",\"\\n\",\"$L3a\",\"\\n\",\"$L3b\",\"\\n\",\"$L3c\",\"\\n\",\"$L3d\",\"\\n\",\"$L3e\",\"\\n\",\"$L3f\",\"\\n\",\"$L40\",\"\\n\",\"$L41\",\"\\n\",\"$L42\",\"\\n\",\"$L43\",\"\\n\",\"$L44\",\"\\n\",\"$L45\",\"\\n\",\"$L46\",\"\\n\",\"$L47\",\"\\n\",\"$L48\",\"\\n\",\"$L49\",\"\\n\",\"$L4a\",\"\\n\",\"$L4b\",\"\\n\",\"$L4c\",\"\\n\",\"$L4d\",\"\\n\",\"$L4e\",\"\\n\",\"$L4f\",\"\\n\",\"$L50\",\"\\n\",\"$L51\",\"\\n\",\"$L52\",\"\\n\",\"$L53\",\"\\n\",\"$L54\",\"\\n\",\"$L55\",\"\\n\",\"$L56\",\"\\n\",\"$L57\",\"\\n\",\"$L58\",\"\\n\",\"$L59\",\"\\n\",\"$L5a\",\"\\n\",\"$L5b\",\"\\n\",\"$L5c\",\"\\n\",\"$L5d\",\"\\n\",\"$L5e\",\"\\n\",\"$L5f\",\"\\n\",\"$L60\",\"\\n\",\"$L61\",\"\\n\",\"$L62\",\"\\n\",\"$L63\",\"\\n\",\"$L64\",\"\\n\",\"$L65\",\"\\n\",\"$L66\",\"\\n\",\"$L67\",\"\\n\",\"$L68\",\"\\n\",\"$L69\",\"\\n\",\"$L6a\",\"\\n\",\"$L6b\",\"\\n\",\"$L6c\",\"\\n\",\"$L6d\",\"\\n\",\"$L6e\",\"\\n\",\"$L6f\",\"\\n\",\"$L70\",\"\\n\",\"$L71\",\"\\n\",\"$L72\",\"\\n\",\"$L73\",\"\\n\",\"$L74\",\"\\n\",\"$L75\",\"\\n\",\"$L76\",\"\\n\",\"$L77\",\"\\n\",\"$L78\",\"\\n\",\"$L79\",\"\\n\",\"$L7a\",\"\\n\",\"$L7b\",\"\\n\",\"$L7c\",\"\\n\",\"$L7d\",\"\\n\",\"$L7e\",\"\\n\",\"$L7f\",\"\\n\",\"$L80\",\"\\n\",\"$L81\",\"\\n\",\"$L82\",\"\\n\",\"$L83\",\"\\n\",\"$L84\",\"\\n\",\"$L85\",\"\\n\",\"$L86\",\"\\n\",\"$L87\",\"\\n\",\"$L88\",\"\\n\",\"$L89\",\"\\n\",\"$L8a\",\"\\n\",\"$L8b\",\"\\n\",\"$L8c\",\"\\n\",\"$L8d\",\"\\n\",\"$L8e\",\"\\n\",\"$L8f\",\"\\n\",\"$L90\",\"\\n\",\"$L91\",\"\\n\",\"$L92\"]}],\"$undefined\",\"$L93\"]}]\n"])</script><script>self.__next_f.push([1,"2a:[\"$\",\"aside\",null,{\"className\":\"lab-toc\",\"aria-label\":\"On this page\",\"children\":[[\"$\",\"div\",null,{\"className\":\"lab-toc-title\",\"children\":\"On this page\"}],[\"$\",\"$L2\",null,{\"className\":\"lab-toc-back\",\"href\":\"/docker-labs\",\"children\":[[\"$\",\"span\",null,{\"className\":\"sidebar-toggle-icon\",\"aria-hidden\":\"true\",\"children\":[\"$\",\"svg\",null,{\"width\":\"14\",\"height\":\"14\",\"viewBox\":\"0 0 16 16\",\"fill\":\"none\",\"children\":[\"$\",\"path\",null,{\"d\":\"M8 2L2 7h2v6h3.5v-4h1v4H12V7h2L8 2z\",\"stroke\":\"currentColor\",\"strokeWidth\":\"1.6\",\"strokeLinejoin\":\"round\"}]}]}],\"Back to course\"]}],[\"$\",\"ol\",null,{\"children\":[[\"$\",\"li\",\"docker-cli-commands\",{\"children\":[\"$\",\"a\",null,{\"href\":\"#docker-cli-commands\",\"children\":[[\"$\",\"span\",null,{\"className\":\"toc-num\",\"children\":\"01\"}],\"Docker CLI Commands\"]}]}]]}]]}]\n"])</script><script>self.__next_f.push([1,"94:I[3068,[\"2619\",\"static/chunks/2619-04bc32f026a0d946.js\",\"5047\",\"static/chunks/5047-3e0c1842b87d7a49.js\",\"6936\",\"static/chunks/6936-7cc4a671c4665b29.js\",\"5738\",\"static/chunks/app/docker-labs/%5Bslug%5D/page-13bb3fcf9f579a0b.js\"],\"CopyablePre\"]\n2b:[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-start\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker start\"}]}]\n2c:[\"$\",\"li\",\"li-26\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-stats\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker stats\"}]}]}]\n2d:[\"$\",\"li\",\"li-27\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-stop\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker stop\"}]}]}]\n2e:[\"$\",\"li\",\"li-28\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-top\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker top\"}]}]}]\n2f:[\"$\",\"li\",\"li-29\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-unpause\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker unpause\"}]}]}]\n30:[\"$\",\"li\",\"li-30\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"#docker-wait\",\"target\":\"$undefined\",\"rel\":\"$undefined\",\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker wait\"}]}]}]\n31:[\"$\",\"hr\",\"hr-2\",{}]\n32:[\"$\",\"h3\",\"h3-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker attach\"}]}]\n33:[\"$\",\"ul\",\"ul-2\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker attach\"}],\" is used to attach your terminal to a running container.\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":\"This is useful when you want to interact with a container that is already running.\"}],\"\\n\",[\"$\",\"li\",\"li-2\",{\"children\":[\"For example, if you have a container running a shell or an application that accepts input, you can use \",[\"$\",\"code\",\"code-0\",{\"children\":\"docker attach\"}],\" to connect to it.\"]}],\"\\n\"]}]\n34:[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\""])</script><script>self.__next_f.push([1,"hljs-comment\",\"children\":\"# Spin an alpine image and start it in the background\"}],\"\\ndocker run -it -d --name alpine001 alpine \",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-built_in\",\"children\":\"sleep\"}],\" 10000\\n\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-comment\",\"children\":\"# Attach to the container and start a shell inside it\"}],\"\\ndocker attach alpine001\\n\"]}]}]\n"])</script><script>self.__next_f.push([1,"35:[\"$\",\"div\",\"div-0\",{\"className\":\"admonition admonition-debug\",\"children\":[[\"$\",\"div\",null,{\"className\":\"admonition-title\",\"children\":\"Detaching from a Container\"}],[\"$\",\"div\",null,{\"className\":\"admonition-body\",\"children\":[\"\\n\",[\"$\",\"ul\",\"ul-0\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":\"To detach from the container without stopping it, you can use the CTRL + P followed by CTRL + Q key combination.\"}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"This will leave the container running in the background while you return to your terminal.\\n\",[\"$\",\"ul\",\"ul-0\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"$\",\"strong\",\"strong-0\",{\"children\":[\"This detach sequence only works if the container was started with the \",[\"$\",\"code\",\"code-0\",{\"children\":\"-it\"}],\" flags (interactive with a TTY)\"]}]}],\"\\n\"]}],\"\\n\"]}],\"\\n\"]}],\"\\n\"]}]]}]\n"])</script><script>self.__next_f.push([1,"36:[\"$\",\"hr\",\"hr-3\",{}]\n37:[\"$\",\"h3\",\"h3-1\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker build\"}]}]\n"])</script><script>self.__next_f.push([1,"38:[\"$\",\"ul\",\"ul-3\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"\\n\",[\"$\",\"p\",\"p-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker build\"}],\" creates a Docker image from a Dockerfile.\"]}],\"\\n\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"\\n\",[\"$\",\"p\",\"p-0\",{\"children\":\"This is one of the most important commands for creating custom images.\"}],\"\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Create a simple Dockerfile\"}],\"\\n\",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-built_in\",\"children\":\"mkdir\"}],\" -p /tmp/docker-build-example\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-built_in\",\"children\":\"cd\"}],\" /tmp/docker-build-example\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-built_in\",\"children\":\"cat\"}],\" \u003c\u003c\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-string\",\"children\":\"'EOF'\"}],\" \u003e Dockerfile\\nFROM alpine:latest\\nRUN apk add --no-cache curl\\nCMD [\",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-string\",\"children\":\"\\\"echo\\\"\"}],\", \",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-string\",\"children\":\"\\\"Hello from custom image\\\"\"}],\"]\\nEOF\\n\\n\",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-comment\",\"children\":\"# Build the image with a tag\"}],\"\\ndocker build -t my-custom-alpine:v1.0 .\\n\\n\",[\"$\",\"span\",\"span-8\",{\"className\":\"hljs-comment\",\"children\":\"# Build with a different tag\"}],\"\\ndocker build -t my-custom-alpine:latest .\\n\\n\",[\"$\",\"span\",\"span-9\",{\"className\":\"hljs-comment\",\"children\":\"# Build without using cache\"}],\"\\ndocker build --no-cache -t my-custom-alpine:v1.0 .\\n\\n\",[\"$\",\"span\",\"span-10\",{\"className\":\"hljs-comment\",\"children\":\"# Test the built image\"}],\"\\ndocker run --\",[\"$\",\"span\",\"span-11\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\" my-custom-alpine:v1.0\\n\\n\",[\"$\",\"span\",\"span-12\",{\"className\":\"hljs-comment\",\"children\":\"# Clean up\"}],\"\\n\",[\"$\",\"span\",\"span-13\",{\"className\":\"hljs-built_in\",\"children\":\"cd\"}],\" -\\n\",[\"$\",\"span\",\"span-14\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\" -rf /tmp/docker-build-example\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"39:[\"$\",\"hr\",\"hr-4\",{}]\n3a:[\"$\",\"h3\",\"h3-2\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker commit\"}]}]\n"])</script><script>self.__next_f.push([1,"3b:[\"$\",\"ul\",\"ul-4\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"\\n\",[\"$\",\"p\",\"p-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker commit\"}],\" will create a new images out of an existing container.\"]}],\"\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Clean up and remove the container\"}],\"\\ndocker stop nginx\\ndocker \",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\"   nginx\\n\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-comment\",\"children\":\"# Spin the container\"}],\"\\ndocker  run  -it -d -p 8888:80 --name nginx nginx\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# Wait for the container to start\"}],\"\\n\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-built_in\",\"children\":\"sleep\"}],\" 5\\n\\n\",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-comment\",\"children\":\"# Prepare the desired welcome page\"}],\"\\ndocker  \",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-built_in\",\"children\":\"exec\"}],\" -it nginx sh -c \",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-string\",\"children\":\"\\\"                  \\\\\\n        echo 'This is a custom message ... ' \u003e  \\\\\\n        /usr/share/nginx/html/index.html\\\"\"}],\"\\n\\n\",[\"$\",\"span\",\"span-8\",{\"className\":\"hljs-comment\",\"children\":\"# Verify the changes\"}],\"\\ncurl -s localhost:8888\\n\\n\",[\"$\",\"span\",\"span-9\",{\"className\":\"hljs-comment\",\"children\":\"# Create the custom image\"}],\"\\ndocker commit nginx nirgeier/custom-nginx-image\\n\\n\",[\"$\",\"span\",\"span-10\",{\"className\":\"hljs-comment\",\"children\":\"# Clean up and remove the container\"}],\"\\ndocker stop nginx\\ndocker \",[\"$\",\"span\",\"span-11\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\"   nginx\\n\\n\",[\"$\",\"span\",\"span-12\",{\"className\":\"hljs-comment\",\"children\":\"# Push to the registry\"}],\"\\ndocker push nirgeier/custom-nginx-image\\n\\n\",[\"$\",\"span\",\"span-13\",{\"className\":\"hljs-comment\",\"children\":\"# Clean up and remove the container\"}],\"\\ndocker stop custom-nginx\\ndocker \",[\"$\",\"span\",\"span-14\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\"   custom-nginx\\n\\n\",[\"$\",\"span\",\"span-15\",{\"className\":\"hljs-comment\",\"children\":\"# Push to the registry\"}],\"\\ndocker  run -it -d --name custom-nginx  \\\\\\n        -p 8888:80                      \\\\\\n        nirgeier/custom-nginx-image\\n\\n\",[\"$\",\"span\",\"span-16\",{\"className\":\"hljs-comment\",\"children\":\"# Wait for the container to start\"}],\"\\n\",[\"$\",\"span\",\"span-17\",{\"className\":\"hljs-built_in\",\"children\":\"sleep\"}],\" 5\\n\\n\",[\"$\",\"span\",\"span-18\",{\"className\":\"hljs-comment\",\"children\":\"# Verify the changes\"}],\"\\ncurl -s localhost:8888\\n\\n\",[\"$\",\"span\",\"span-19\",{\"className\":\"hljs-comment\",\"children\":\"# Clean up and remove the container\"}],\"\\ndocker stop custom-nginx\\ndocker \",[\"$\",\"span\",\"span-20\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\"   custom-nginx\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"3c:[\"$\",\"hr\",\"hr-5\",{}]\n3d:[\"$\",\"h3\",\"h3-3\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker cp\"}]}]\n3e:[\"$\",\"ul\",\"ul-5\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker cp\"}],\" is used to copy files between the container and the host\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":\"Lets spin a container and then lets grab the logs of this container to our host\"}],\"\\n\"]}]\n3f:[\"$\",\"div\",\"div-1\",{\"className\":\"admonition admonition-debug\",\"children\":[[\"$\",\"div\",null,{\"className\":\"admonition-title\",\"children\":\"Copying files from and to a Container\"}],[\"$\",\"div\",null,{\"className\":\"admonition-body\",\"children\":[\"\\n\",[\"$\",\"p\",\"p-0\",{\"children\":\"Since container are \\\"file system\\\" we can grab files even when the container is stopped.\"}],\"\\n\"]}]]}]\n"])</script><script>self.__next_f.push([1,"40:[\"$\",\"ul\",\"ul-6\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"\\n\",[\"$\",\"p\",\"p-0\",{\"children\":\"Example 1 - Copy file from Container to Host\"}],\"\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Spin a container\"}],\"\\ndocker run -it -d --name nginx -p 8888:80 nginx\\n\\n\",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-comment\",\"children\":\"# grab the nginx default configuration \"}],\"\\ndocker \",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-built_in\",\"children\":\"cp\"}],\" nginx:/etc/nginx/nginx.conf nginx.conf \\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# Verify that the file exists locally\"}],\"\\n\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-built_in\",\"children\":\"cat\"}],\" nginx.conf \\n\"]}]}],\"\\n\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"\\n\",[\"$\",\"p\",\"p-0\",{\"children\":\"Example 2 - Copy file from Host to Container\"}],\"\\n\",[\"$\",\"ul\",\"ul-0\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"\\n\",[\"$\",\"p\",\"p-0\",{\"children\":\"In the second example we will upload file to our container\"}],\"\\n\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"\\n\",[\"$\",\"p\",\"p-0\",{\"children\":\"We will change the default nginx welcome page with our own page\"}],\"\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Prepare the desired welcome page\"}],\"\\n\",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-built_in\",\"children\":\"echo\"}],\" \",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-string\",\"children\":\"'Welcome to the world of Docker'\"}],\" \u003e index.html\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# Copy the file to the container \"}],\"\\ndocker \",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-built_in\",\"children\":\"cp\"}],\" index.html nginx:/usr/share/nginx/html\\n\\n\",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-comment\",\"children\":\"# Test the changes to the container\"}],\"\\ncurl -s localhost:8888\\n\\n\",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-comment\",\"children\":\"# Clean up and remove the container\"}],\"\\ndocker stop nginx\\ndocker \",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\"   nginx\\n\"]}]}],\"\\n\"]}],\"\\n\"]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"41:[\"$\",\"hr\",\"hr-6\",{}]\n42:[\"$\",\"h3\",\"h3-4\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker create\"}]}]\n"])</script><script>self.__next_f.push([1,"43:[\"$\",\"ul\",\"ul-7\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker create\"}],\" creates a new container but does not start it.\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"This is useful when you want to prepare a container and start it later.\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Create a container without starting it\"}],\"\\ndocker create --name my-nginx nginx\\n\\n\",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-comment\",\"children\":\"# Verify the container is created but not running\"}],\"\\ndocker ps -a | grep my-nginx\\n\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-comment\",\"children\":\"# Create a container with port mapping\"}],\"\\ndocker create --name web-server -p 8080:80 nginx\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# Create with environment variables\"}],\"\\ndocker create --name db-container -e POSTGRES_PASSWORD=secret postgres\\n\\n\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-comment\",\"children\":\"# Create with volume mount\"}],\"\\ndocker create --name data-container -v /data alpine\\n\\n\",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-comment\",\"children\":\"# Start the created container\"}],\"\\ndocker start my-nginx\\n\\n\",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-comment\",\"children\":\"# Clean up\"}],\"\\ndocker stop my-nginx\\ndocker \",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\" my-nginx web-server db-container data-container\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"44:[\"$\",\"hr\",\"hr-7\",{}]\n45:[\"$\",\"h3\",\"h3-5\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker exec\"}]}]\n"])</script><script>self.__next_f.push([1,"46:[\"$\",\"ul\",\"ul-8\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"Execute a command in a \",[\"$\",\"strong\",\"strong-0\",{\"children\":\"running\"}],\" container\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Remove old containers with the same name\"}],\"\\ndocker stop alpine001\\ndocker \",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\"   alpine001\\n\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-comment\",\"children\":\"# Spin an alpine image\"}],\"\\ndocker run -it -d --name alpine001 alpine \",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-built_in\",\"children\":\"sleep\"}],\" 10000\\n\\n\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-comment\",\"children\":\"# Test that curl is not installed on the container\"}],\"\\ndocker \",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-built_in\",\"children\":\"exec\"}],\" -it alpine001 curl\\n\\n\",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-comment\",\"children\":\"# Install a new package on the container\"}],\"\\ndocker \",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-built_in\",\"children\":\"exec\"}],\" -it alpine001 apk add curl\\n\\n\",[\"$\",\"span\",\"span-8\",{\"className\":\"hljs-comment\",\"children\":\"# Test that curl is installed\"}],\"\\ndocker \",[\"$\",\"span\",\"span-9\",{\"className\":\"hljs-built_in\",\"children\":\"exec\"}],\" -it alpine001 curl codewizard.co.il\\n\\n\",[\"$\",\"span\",\"span-10\",{\"className\":\"hljs-comment\",\"children\":\"# Interact with the alpine image and open bash shell\"}],\"\\ndocker \",[\"$\",\"span\",\"span-11\",{\"className\":\"hljs-built_in\",\"children\":\"exec\"}],\" -it alpine001 sh\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"47:[\"$\",\"hr\",\"hr-8\",{}]\n48:[\"$\",\"h3\",\"h3-6\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker images\"}]}]\n"])</script><script>self.__next_f.push([1,"49:[\"$\",\"ul\",\"ul-9\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"\\n\",[\"$\",\"p\",\"p-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker images\"}],\" lists all Docker images on your system.\"]}],\"\\n\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"\\n\",[\"$\",\"p\",\"p-0\",{\"children\":\"This command helps you see what images you have available locally.\"}],\"\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# List all images\"}],\"\\ndocker images\\n\\n\",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-comment\",\"children\":\"# List images with specific format\"}],\"\\ndocker images --format \",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-string\",\"children\":\"\\\"table {{.Repository}}\\\\t{{.Tag}}\\\\t{{.Size}}\\\"\"}],\"\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# List all image IDs\"}],\"\\ndocker images -q\\n\\n\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-comment\",\"children\":\"# List dangling images (images with no tag)\"}],\"\\ndocker images -f \",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-string\",\"children\":\"\\\"dangling=true\\\"\"}],\"\\n\\n\",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-comment\",\"children\":\"# Filter images by name\"}],\"\\ndocker images alpine\\n\\n\",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-comment\",\"children\":\"# Show all images including intermediate layers\"}],\"\\ndocker images -a\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"4a:[\"$\",\"hr\",\"hr-9\",{}]\n4b:[\"$\",\"h3\",\"h3-7\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker inspect\"}]}]\n"])</script><script>self.__next_f.push([1,"4c:[\"$\",\"ul\",\"ul-10\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker inspect\"}],\" provides detailed information about Docker objects (containers, images, volumes, networks).\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"Returns a JSON array with all the metadata.\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Create a container for inspection\"}],\"\\ndocker run -d --name nginx-inspect -p 8080:80 nginx\\n\\n\",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-comment\",\"children\":\"# Inspect a container\"}],\"\\ndocker inspect nginx-inspect\\n\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-comment\",\"children\":\"# Get specific information using format flag\"}],\"\\ndocker inspect --format=\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-string\",\"children\":\"'{{.State.Running}}'\"}],\" nginx-inspect\\n\\n\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-comment\",\"children\":\"# Get IP address of container\"}],\"\\ndocker inspect --format=\",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-string\",\"children\":\"'{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}'\"}],\" nginx-inspect\\n\\n\",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-comment\",\"children\":\"# Inspect an image\"}],\"\\ndocker inspect nginx:latest\\n\\n\",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-comment\",\"children\":\"# Get image creation date\"}],\"\\ndocker inspect --format=\",[\"$\",\"span\",\"span-8\",{\"className\":\"hljs-string\",\"children\":\"'{{.Created}}'\"}],\" nginx:latest\\n\\n\",[\"$\",\"span\",\"span-9\",{\"className\":\"hljs-comment\",\"children\":\"# Clean up\"}],\"\\ndocker stop nginx-inspect\\ndocker \",[\"$\",\"span\",\"span-10\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\" nginx-inspect\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"4d:[\"$\",\"hr\",\"hr-10\",{}]\n4e:[\"$\",\"h3\",\"h3-8\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker kill\"}]}]\n"])</script><script>self.__next_f.push([1,"4f:[\"$\",\"ul\",\"ul-11\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker kill\"}],\" immediately terminates a running container.\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"Unlike \",[\"$\",\"code\",\"code-0\",{\"children\":\"docker stop\"}],\", it sends SIGKILL by default (no graceful shutdown).\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Create a running container\"}],\"\\ndocker run -d --name kill-test alpine \",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-built_in\",\"children\":\"sleep\"}],\" 10000\\n\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-comment\",\"children\":\"# Kill the container immediately\"}],\"\\ndocker \",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-built_in\",\"children\":\"kill\"}],\" kill-test\\n\\n\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-comment\",\"children\":\"# Verify the container is stopped\"}],\"\\ndocker ps -a | grep kill-test\\n\\n\",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-comment\",\"children\":\"# Kill with specific signal\"}],\"\\ndocker run -d --name kill-test2 nginx\\ndocker \",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-built_in\",\"children\":\"kill\"}],\" --signal=SIGTERM kill-test2\\n\\n\",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-comment\",\"children\":\"# Kill multiple containers\"}],\"\\ndocker run -d --name c1 alpine \",[\"$\",\"span\",\"span-8\",{\"className\":\"hljs-built_in\",\"children\":\"sleep\"}],\" 1000\\ndocker run -d --name c2 alpine \",[\"$\",\"span\",\"span-9\",{\"className\":\"hljs-built_in\",\"children\":\"sleep\"}],\" 1000\\ndocker \",[\"$\",\"span\",\"span-10\",{\"className\":\"hljs-built_in\",\"children\":\"kill\"}],\" c1 c2\\n\\n\",[\"$\",\"span\",\"span-11\",{\"className\":\"hljs-comment\",\"children\":\"# Clean up\"}],\"\\ndocker \",[\"$\",\"span\",\"span-12\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\" kill-test kill-test2 c1 c2\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"50:[\"$\",\"hr\",\"hr-11\",{}]\n51:[\"$\",\"h3\",\"h3-9\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker logs\"}]}]\n"])</script><script>self.__next_f.push([1,"52:[\"$\",\"ul\",\"ul-12\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker logs\"}],\" fetches the logs of a container.\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":\"Useful for debugging and monitoring container output.\"}],\"\\n\",[\"$\",\"li\",\"li-2\",{\"children\":\"By default, it shows all logs since the container started.\"}],\"\\n\",[\"$\",\"li\",\"li-3\",{\"children\":[\"You can use various options to filter and format the logs.\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Create a container that generates logs\"}],\"\\ndocker run -d --name log-example alpine sh -c \",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-string\",\"children\":\"\\\"while true; do echo 'Hello from container'; sleep 2; done\\\"\"}],\"\\n\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-comment\",\"children\":\"# View container logs\"}],\"\\ndocker logs log-example\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# Follow log output (like tail -f)\"}],\"\\ndocker logs -f log-example\\n\\n\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-comment\",\"children\":\"# Show only last 10 lines\"}],\"\\ndocker logs --\",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-built_in\",\"children\":\"tail\"}],\" 10 log-example\\n\\n\",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-comment\",\"children\":\"# Show logs with timestamps\"}],\"\\ndocker logs -t log-example\\n\\n\",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-comment\",\"children\":\"# Show logs since specific time\"}],\"\\ndocker logs --since 5m log-example\\n\\n\",[\"$\",\"span\",\"span-8\",{\"className\":\"hljs-comment\",\"children\":\"# Combine options\"}],\"\\ndocker logs -f --\",[\"$\",\"span\",\"span-9\",{\"className\":\"hljs-built_in\",\"children\":\"tail\"}],\" 5 -t log-example\\n\\n\",[\"$\",\"span\",\"span-10\",{\"className\":\"hljs-comment\",\"children\":\"# Clean up (press Ctrl+C to stop following logs)\"}],\"\\ndocker stop log-example\\ndocker \",[\"$\",\"span\",\"span-11\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\" log-example\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"53:[\"$\",\"hr\",\"hr-12\",{}]\n54:[\"$\",\"h3\",\"h3-10\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker pause\"}]}]\n"])</script><script>self.__next_f.push([1,"55:[\"$\",\"ul\",\"ul-13\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"\\n\",[\"$\",\"p\",\"p-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker pause\"}],\" suspends all processes in a container.\"]}],\"\\n\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"\\n\",[\"$\",\"p\",\"p-0\",{\"children\":\"The container continues to exist but is frozen.\"}],\"\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Create a running container\"}],\"\\ndocker run -d --name pause-test alpine sh -c \",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-string\",\"children\":\"\\\"while true; do echo 'Running'; sleep 1; done\\\"\"}],\"\\n\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-comment\",\"children\":\"# Pause the container\"}],\"\\ndocker pause pause-test\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# Verify the container is paused\"}],\"\\ndocker ps -a | grep pause-test\\n\\n\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-comment\",\"children\":\"# Try to see logs (no new logs while paused)\"}],\"\\ndocker logs --\",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-built_in\",\"children\":\"tail\"}],\" 5 pause-test\\n\\n\",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-comment\",\"children\":\"# Note: Container remains paused until unpaused\"}],\"\\n\",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-comment\",\"children\":\"# See docker unpause to resume\"}],\"\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"56:[\"$\",\"hr\",\"hr-13\",{}]\n57:[\"$\",\"h3\",\"h3-11\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker ps\"}]}]\n"])</script><script>self.__next_f.push([1,"58:[\"$\",\"ul\",\"ul-14\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":\"The \\\"problem\\\" with the previous command is that the container is not removed once it exits.\"}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"Lets look at the list of containers that we have right now on the host machine\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# List exiting containers on our host machine\"}],\"\\n\\n\",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-comment\",\"children\":\"# Display running containers\"}],\"\\ndocker ps\\n\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-comment\",\"children\":\"# Display all containers\"}],\"\\ndocker ps -a\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# Display all containers ids\"}],\"\\ndocker ps -aq\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"59:[\"$\",\"hr\",\"hr-14\",{}]\n5a:[\"$\",\"h3\",\"h3-12\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker pull\"}]}]\n"])</script><script>self.__next_f.push([1,"5b:[\"$\",\"ul\",\"ul-15\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker pull\"}],\" downloads an image from a Docker registry (like Docker Hub).\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"This command is useful when you want to download an image without running it immediately.\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Pull the latest version of an image\"}],\"\\ndocker pull alpine:latest\\n\\n\",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-comment\",\"children\":\"# Pull a specific version\"}],\"\\ndocker pull nginx:1.21\\n\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-comment\",\"children\":\"# Pull from a specific registry\"}],\"\\ndocker pull gcr.io/google-containers/busybox\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# Pull all tags of a repository\"}],\"\\ndocker pull --all-tags alpine\\n\\n\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-comment\",\"children\":\"# Verify the pulled image\"}],\"\\ndocker images | grep alpine\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"5c:[\"$\",\"hr\",\"hr-15\",{}]\n5d:[\"$\",\"h3\",\"h3-13\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker push\"}]}]\n"])</script><script>self.__next_f.push([1,"5e:[\"$\",\"ul\",\"ul-16\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker push\"}],\" uploads an image to a Docker registry.\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"You need to be logged in to the registry and have proper permissions.\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Tag an image for pushing (replace 'yourusername' with your Docker Hub username)\"}],\"\\ndocker tag alpine:latest yourusername/my-alpine:v1.0\\n\\n\",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-comment\",\"children\":\"# Login to Docker Hub (you'll be prompted for credentials)\"}],\"\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-comment\",\"children\":\"# docker login\"}],\"\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# Push the image to Docker Hub\"}],\"\\n\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-comment\",\"children\":\"# docker push yourusername/my-alpine:v1.0\"}],\"\\n\\n\",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-comment\",\"children\":\"# Push all tags\"}],\"\\n\",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-comment\",\"children\":\"# docker push --all-tags yourusername/my-alpine\"}],\"\\n\\n\",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-comment\",\"children\":\"# Note: The push commands are commented out to prevent accidental pushes\"}],\"\\n\",[\"$\",\"span\",\"span-8\",{\"className\":\"hljs-comment\",\"children\":\"# Uncomment and replace 'yourusername' with your actual username when ready to use\"}],\"\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"5f:[\"$\",\"hr\",\"hr-16\",{}]\n60:[\"$\",\"h3\",\"h3-14\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker rename\"}]}]\n"])</script><script>self.__next_f.push([1,"61:[\"$\",\"ul\",\"ul-17\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"\\n\",[\"$\",\"p\",\"p-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker rename\"}],\" changes the name of an existing container.\"]}],\"\\n\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"\\n\",[\"$\",\"p\",\"p-0\",{\"children\":\"Useful for organizing or clarifying container purposes.\"}],\"\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Create a container with a generic name\"}],\"\\ndocker run -d --name old-name alpine \",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-built_in\",\"children\":\"sleep\"}],\" 10000\\n\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-comment\",\"children\":\"# Rename the container\"}],\"\\ndocker rename old-name new-name\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# Verify the new name\"}],\"\\ndocker ps | grep new-name\\n\\n\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-comment\",\"children\":\"# Clean up\"}],\"\\ndocker stop new-name\\ndocker \",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\" new-name\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"62:[\"$\",\"hr\",\"hr-17\",{}]\n63:[\"$\",\"h3\",\"h3-15\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker restart\"}]}]\n"])</script><script>self.__next_f.push([1,"64:[\"$\",\"ul\",\"ul-18\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"\\n\",[\"$\",\"p\",\"p-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker restart\"}],\" stops and then starts a container.\"]}],\"\\n\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"\\n\",[\"$\",\"p\",\"p-0\",{\"children\":[\"Combines \",[\"$\",\"code\",\"code-0\",{\"children\":\"docker stop\"}],\" and \",[\"$\",\"code\",\"code-1\",{\"children\":\"docker start\"}],\" in one command.\"]}],\"\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Create a running container\"}],\"\\ndocker run -d --name restart-test nginx\\n\\n\",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-comment\",\"children\":\"# Restart the container (default 10 second grace period)\"}],\"\\ndocker restart restart-test\\n\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-comment\",\"children\":\"# Restart with custom timeout\"}],\"\\ndocker restart -t 30 restart-test\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# Restart multiple containers\"}],\"\\ndocker run -d --name r1 alpine \",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-built_in\",\"children\":\"sleep\"}],\" 1000\\ndocker run -d --name r2 alpine \",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-built_in\",\"children\":\"sleep\"}],\" 1000\\ndocker restart r1 r2\\n\\n\",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-comment\",\"children\":\"# Clean up\"}],\"\\ndocker stop restart-test r1 r2\\ndocker \",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\" restart-test r1 r2\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"65:[\"$\",\"hr\",\"hr-18\",{}]\n66:[\"$\",\"h3\",\"h3-16\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker rm\"}]}]\n67:[\"$\",\"ul\",\"ul-19\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":\"Lets clean and remove the containers which are not running anymore\"}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker rm\"}],\" removes one or more stopped containers from your system.\"]}],\"\\n\",[\"$\",\"li\",\"li-2\",{\"children\":\"This helps free up system resources by deleting containers that are no longer needed.\"}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"68:[\"$\",\"div\",\"div-2\",{\"className\":\"admonition admonition-debug\",\"children\":[[\"$\",\"div\",null,{\"className\":\"admonition-title\",\"children\":\"Removing Containers\"}],[\"$\",\"div\",null,{\"className\":\"admonition-body\",\"children\":[\"\\n\",[\"$\",\"ul\",\"ul-0\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"You \",[\"$\",\"code\",\"code-0\",{\"children\":\"cannot\"}],\" remove a running container without stopping it first.\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"Use \",[\"$\",\"code\",\"code-0\",{\"children\":\"docker ps -a\"}],\" to list all containers (including stopped ones) before removing them.\"]}],\"\\n\",[\"$\",\"li\",\"li-2\",{\"children\":[[\"$\",\"strong\",\"strong-0\",{\"children\":\"Warning:\"}],\" This action is irreversible.\"]}],\"\\n\"]}],\"\\n\"]}]]}]\n"])</script><script>self.__next_f.push([1,"69:[\"$\",\"ul\",\"ul-20\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"Example:\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Remove all stopped containers\"}],\"\\n\",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-comment\",\"children\":\"# We use docker rm with the previous command we learned docker ps\"}],\"\\ndocker \",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\" $(docker ps -aq)\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# Verify that only running containers are still running\"}],\"\\ndocker ps -a\\n\\n\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-comment\",\"children\":\"# Remove a specific container (must be stopped first)\"}],\"\\ndocker stop nginx\\ndocker \",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\" nginx\\n\\n\",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-comment\",\"children\":\"# Force remove a running container\"}],\"\\ndocker \",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\" -f nginx\\n\\n\",[\"$\",\"span\",\"span-8\",{\"className\":\"hljs-comment\",\"children\":\"# Remove multiple containers\"}],\"\\ndocker \",[\"$\",\"span\",\"span-9\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\" container1 container2 container3\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"6a:[\"$\",\"hr\",\"hr-19\",{}]\n6b:[\"$\",\"h3\",\"h3-17\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker rmi\"}]}]\n"])</script><script>self.__next_f.push([1,"6c:[\"$\",\"ul\",\"ul-21\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker rmi\"}],\" removes one or more Docker images from your system.\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":\"This helps free up disk space by removing unused images.\"}],\"\\n\",[\"$\",\"li\",\"li-2\",{\"children\":\"You cannot remove an image that is being used by a running container.\"}],\"\\n\",[\"$\",\"li\",\"li-3\",{\"children\":\"If you need to remove such an image, you must stop and remove the container using it first.\"}],\"\\n\",[\"$\",\"li\",\"li-4\",{\"children\":[[\"$\",\"strong\",\"strong-0\",{\"children\":\"Tip:\"}],\" Use \",[\"$\",\"code\",\"code-0\",{\"children\":\"docker ps -a\"}],\" to list all containers (including stopped ones) before removing them.\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Remove a specific image\"}],\"\\ndocker rmi alpine:latest\\n\\n\",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-comment\",\"children\":\"# Remove multiple images\"}],\"\\ndocker rmi image1:tag1 image2:tag2\\n\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-comment\",\"children\":\"# Remove image by ID\"}],\"\\ndocker rmi abc123def456\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# Force remove an image (even if containers are using it)\"}],\"\\ndocker rmi -f nginx:latest\\n\\n\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-comment\",\"children\":\"# Remove all dangling images (untagged images)\"}],\"\\ndocker rmi $(docker images -f \",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-string\",\"children\":\"\\\"dangling=true\\\"\"}],\" -q)\\n\\n\",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-comment\",\"children\":\"# Remove all images\"}],\"\\n\",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-comment\",\"children\":\"# WARNING: This removes ALL images on your system\"}],\"\\n\",[\"$\",\"span\",\"span-8\",{\"className\":\"hljs-comment\",\"children\":\"# docker rmi $(docker images -q)\"}],\"\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"6d:[\"$\",\"hr\",\"hr-20\",{}]\n6e:[\"$\",\"h3\",\"h3-18\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker run\"}]}]\n"])</script><script>self.__next_f.push([1,"6f:[\"$\",\"ul\",\"ul-22\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"The \",[\"$\",\"code\",\"code-0\",{\"children\":\"run\"}],\" command container many options (flags), we will not cover all of them\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"$\",\"a\",\"a-0\",{\"href\":\"https://docs.docker.com/reference/cli/docker/container/run/\",\"target\":\"_blank\",\"rel\":\"noopener\",\"children\":\"docs.docker.com - run\"}]}],\"\\n\",[\"$\",\"li\",\"li-2\",{\"children\":[\"Run your first container:\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Run the first container\"}],\"\\ndocker run hello-world\\n\\n\",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-comment\",\"children\":\"### Output:\"}],\"\\n\\nHello from Docker!\\nThis message shows that your installation appears to be working correctly.\\n...\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"70:[\"$\",\"hr\",\"hr-21\",{}]\n71:[\"$\",\"h3\",\"h3-19\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker run -a\"}]}]\n"])</script><script>self.__next_f.push([1,"72:[\"$\",\"ul\",\"ul-23\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"The \",[\"$\",\"code\",\"code-0\",{\"children\":\"--attach\"}],\" [\",[\"$\",\"code\",\"code-1\",{\"children\":\"-a\"}],\"] flag tells docker run to \",[\"$\",\"strong\",\"strong-0\",{\"children\":\"bind\"}],\" to the container's \",[\"$\",\"code\",\"code-2\",{\"children\":\"STDIN\"}],\", \",[\"$\",\"code\",\"code-3\",{\"children\":\"STDOUT\"}],\" or \",[\"$\",\"code\",\"code-4\",{\"children\":\"STDERR\"}],\".\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Pass input from stdin to container\"}],\"\\ndocker run -a stdout alpine \",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-built_in\",\"children\":\"echo\"}],\" \",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-string\",\"children\":\"\\\"Docker rocks !!\\\"\"}],\"\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# Redirect stdout logs to a file\"}],\"\\ndocker run -a stdout -a stderr alpine \",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-built_in\",\"children\":\"echo\"}],\" \",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-string\",\"children\":\"'Docker rocks again !!'\"}],\" \u003e log.txt 2\u003e\u00261\\n\\n\",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-comment\",\"children\":\"# Print the log content\"}],\"\\n\",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-built_in\",\"children\":\"cat\"}],\" log.txt\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"73:[\"$\",\"hr\",\"hr-22\",{}]\n74:[\"$\",\"h3\",\"h3-20\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker run -d\"}]}]\n"])</script><script>self.__next_f.push([1,"75:[\"$\",\"ul\",\"ul-24\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":\"Spin up the container which will run in the background\"}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":\"By default when you spin a docker container it will attach itself to the current terminal.\"}],\"\\n\",[\"$\",\"li\",\"li-2\",{\"children\":[\"In order to avoid it we will use the -d flag to specify that the container should be running in the background.\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Spin an nginx in the background.\"}],\"\\n\",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-comment\",\"children\":\"# Add a sleep timeout so that the container will not exit immediately\"}],\"\\ndocker run -d alpine \",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-built_in\",\"children\":\"sleep\"}],\" 10000\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# Verify that the container is still running\"}],\"\\ndocker ps -a\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"76:[\"$\",\"hr\",\"hr-23\",{}]\n77:[\"$\",\"h3\",\"h3-21\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker run -it\"}]}]\n"])</script><script>self.__next_f.push([1,"78:[\"$\",\"div\",\"div-3\",{\"className\":\"admonition admonition-debug\",\"children\":[[\"$\",\"div\",null,{\"className\":\"admonition-title\",\"children\":\"Interactive Terminal\"}],[\"$\",\"div\",null,{\"className\":\"admonition-body\",\"children\":[\"\\n\",[\"$\",\"ul\",\"ul-0\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"The flags \",[\"$\",\"code\",\"code-0\",{\"children\":\"-it\"}],\" stands for:\",[\"$\",\"br\",\"br-0\",{}],[\"$\",\"br\",\"br-1\",{}],\"\\n\",[\"$\",\"code\",\"code-1\",{\"children\":\"-i\"}],\" [\",[\"$\",\"code\",\"code-2\",{\"children\":\"--interactive\"}],\"]\\nkeeps the container's STDIN open, and lets you send input to the container through standard input.\\n\",[\"$\",\"code\",\"code-3\",{\"children\":\"-t\"}],\" [\",[\"$\",\"code\",\"code-4\",{\"children\":\"--tty\"}],\"]\",[\"$\",\"br\",\"br-2\",{}],[\"$\",\"br\",\"br-3\",{}],\"\\nAttaches a pseudo-TTY to the container, connecting your terminal to the I/O streams of the container.\"]}],\"\\n\"]}],\"\\n\"]}]]}]\n"])</script><script>self.__next_f.push([1,"79:[\"$\",\"ul\",\"ul-25\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"Example - Run an interactive shell inside an alpine container\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-bash\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Execute a command on the container and interact with the container\"}],\"\\n\",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-comment\",\"children\":\"# This command will change the password for root user\"}],\"\\ndocker run -it alpine passwd root\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n7a:[\"$\",\"hr\",\"hr-24\",{}]\n7b:[\"$\",\"h3\",\"h3-22\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker run -name\"}]}]\n"])</script><script>self.__next_f.push([1,"7c:[\"$\",\"ul\",\"ul-26\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"By default the container will be assigned a semi-random name based upon the following code:\\n\",[\"$\",\"a\",\"a-0\",{\"href\":\"https://github.com/docker/docker-ce/blob/master/components/engine/pkg/namesgenerator/names-generator.go\",\"target\":\"_blank\",\"rel\":\"noopener\",\"children\":\"docker-ce/names-generator.go\"}]]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"We can assign our desired name to the container with the \",[\"$\",\"code\",\"code-0\",{\"children\":\"--name\"}],\" option\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Spin an nginx in the background.\"}],\"\\n\",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-comment\",\"children\":\"# Add a sleep timeout so that the container will not exit immediately\"}],\"\\ndocker run --name alpine001 alpine\\n\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-comment\",\"children\":\"# Verify that the container has been created with the given name\"}],\"\\ndocker ps -a |  grep alpine001\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"7d:[\"$\",\"hr\",\"hr-25\",{}]\n7e:[\"$\",\"h3\",\"h3-23\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker run -p\"}]}]\n7f:[\"$\",\"div\",\"div-4\",{\"className\":\"admonition admonition-debug\",\"children\":[[\"$\",\"div\",null,{\"className\":\"admonition-title\",\"children\":\"Port Mapping\"}],[\"$\",\"div\",null,{\"className\":\"admonition-body\",\"children\":[\"\\n\",[\"$\",\"ul\",\"ul-0\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"We can specify the exact ports we wish to open \",[\"$\",\"code\",\"code-0\",{\"children\":\"-p\"}],\" or open them all \",[\"$\",\"code\",\"code-1\",{\"children\":\"-P\"}]]}],\"\\n\"]}],\"\\n\"]}]]}]\n"])</script><script>self.__next_f.push([1,"80:[\"$\",\"ul\",\"ul-27\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"Run a container and connect to a port on the host which will be used to connect to the container\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Execute an nginx container and test the container\"}],\"\\n\\n\",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-comment\",\"children\":\"# Remove any containers with the same name\"}],\"\\ndocker stop nginx\\ndocker \",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\"   nginx\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# We will combine few flags here\"}],\"\\ndocker  run   -it  --\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\"     \\\\\\n              -d            \\\\\\n              -p 8888:80    \\\\\\n              --name nginx  \\\\\\n              nginx\\n\\n\",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-comment\",\"children\":\"# Wait for the container to be created\"}],\"\\n\",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-built_in\",\"children\":\"sleep\"}],\" 3\\n\\n\",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-comment\",\"children\":\"# test the container\"}],\"\\ncurl -s localhost:8888\\n\\n\",[\"$\",\"span\",\"span-8\",{\"className\":\"hljs-comment\",\"children\":\"# Remove the container\"}],\"\\ndocker \",[\"$\",\"span\",\"span-9\",{\"className\":\"hljs-built_in\",\"children\":\"kill\"}],\" nginx\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"81:[\"$\",\"hr\",\"hr-26\",{}]\n82:[\"$\",\"h3\",\"h3-24\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker start\"}]}]\n"])</script><script>self.__next_f.push([1,"83:[\"$\",\"ul\",\"ul-28\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker start\"}],\" starts one or more stopped containers.\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"Unlike \",[\"$\",\"code\",\"code-0\",{\"children\":\"docker run\"}],\", this command starts an existing container.\"]}],\"\\n\",[\"$\",\"li\",\"li-2\",{\"children\":[\"It does not create a new container.\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Create a container but don't start it immediately\"}],\"\\ndocker create --name my-alpine alpine \",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-built_in\",\"children\":\"echo\"}],\" \",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-string\",\"children\":\"\\\"Hello World\\\"\"}],\"\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# Start the container\"}],\"\\ndocker start my-alpine\\n\\n\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-comment\",\"children\":\"# Start and attach to container output\"}],\"\\ndocker start -a my-alpine\\n\\n\",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-comment\",\"children\":\"# Start multiple containers\"}],\"\\ndocker start container1 container2 container3\\n\\n\",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-comment\",\"children\":\"# Start a stopped container interactively\"}],\"\\ndocker run -it --name interactive-alpine alpine sh\\n\",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-comment\",\"children\":\"# (exit the shell to stop the container)\"}],\"\\ndocker start -ai interactive-alpine\\n\\n\",[\"$\",\"span\",\"span-8\",{\"className\":\"hljs-comment\",\"children\":\"# Clean up\"}],\"\\ndocker \",[\"$\",\"span\",\"span-9\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\" my-alpine interactive-alpine\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"84:[\"$\",\"hr\",\"hr-27\",{}]\n85:[\"$\",\"h3\",\"h3-25\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker stats\"}]}]\n"])</script><script>self.__next_f.push([1,"86:[\"$\",\"ul\",\"ul-29\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker stats\"}],\" displays a live stream of resource usage statistics for containers.\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":\"Shows CPU, memory, network I/O, and disk I/O usage.\"}],\"\\n\",[\"$\",\"li\",\"li-2\",{\"children\":\"Useful for monitoring container performance in real-time.\"}],\"\\n\",[\"$\",\"li\",\"li-3\",{\"children\":\"Can be used to identify resource bottlenecks and optimize container performance.\"}],\"\\n\",[\"$\",\"li\",\"li-4\",{\"children\":[\"Supports filtering and formatting options for customized output.\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Create some containers\"}],\"\\ndocker run -d --name stats-test1 nginx\\ndocker run -d --name stats-test2 alpine \",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-built_in\",\"children\":\"sleep\"}],\" 10000\\n\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-comment\",\"children\":\"# Display stats for all running containers (live stream)\"}],\"\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# Press Ctrl+C to exit\"}],\"\\ndocker stats\\n\\n\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-comment\",\"children\":\"# Display stats for specific containers\"}],\"\\ndocker stats stats-test1 stats-test2\\n\\n\",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-comment\",\"children\":\"# Display stats without streaming (single snapshot)\"}],\"\\ndocker stats --no-stream\\n\\n\",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-comment\",\"children\":\"# Custom format\"}],\"\\ndocker stats --format \",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-string\",\"children\":\"\\\"table {{.Container}}\\\\t{{.CPUPerc}}\\\\t{{.MemUsage}}\\\"\"}],\"\\n\\n\",[\"$\",\"span\",\"span-8\",{\"className\":\"hljs-comment\",\"children\":\"# Clean up\"}],\"\\ndocker stop stats-test1 stats-test2\\ndocker \",[\"$\",\"span\",\"span-9\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\" stats-test1 stats-test2\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"87:[\"$\",\"hr\",\"hr-28\",{}]\n88:[\"$\",\"h3\",\"h3-26\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker stop\"}]}]\n"])</script><script>self.__next_f.push([1,"89:[\"$\",\"ul\",\"ul-30\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"\\n\",[\"$\",\"p\",\"p-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker stop\"}],\" stops one or more running containers gracefully.\"]}],\"\\n\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"\\n\",[\"$\",\"p\",\"p-0\",{\"children\":\"Sends SIGTERM signal first, then SIGKILL after grace period.\"}],\"\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Create a running container\"}],\"\\ndocker run -d --name test-nginx nginx\\n\\n\",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-comment\",\"children\":\"# Stop the container (default 10 second grace period)\"}],\"\\ndocker stop test-nginx\\n\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-comment\",\"children\":\"# Stop with custom timeout\"}],\"\\ndocker stop -t 30 test-nginx\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# Stop multiple containers\"}],\"\\ndocker stop container1 container2 container3\\n\\n\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-comment\",\"children\":\"# Stop all running containers\"}],\"\\ndocker stop $(docker ps -q)\\n\\n\",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-comment\",\"children\":\"# Verify container is stopped\"}],\"\\ndocker ps -a | grep test-nginx\\n\\n\",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-comment\",\"children\":\"# Clean up\"}],\"\\ndocker \",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\" test-nginx\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"8a:[\"$\",\"hr\",\"hr-29\",{}]\n8b:[\"$\",\"h3\",\"h3-27\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker top\"}]}]\n"])</script><script>self.__next_f.push([1,"8c:[\"$\",\"ul\",\"ul-31\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker top\"}],\" displays the running processes inside a container.\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"Similar to the Linux \",[\"$\",\"code\",\"code-0\",{\"children\":\"top\"}],\" command but for containers.\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Create a running container\"}],\"\\ndocker run -d --name top-test nginx\\n\\n\",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-comment\",\"children\":\"# Display running processes in the container\"}],\"\\ndocker top top-test\\n\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-comment\",\"children\":\"# Display with custom ps options\"}],\"\\ndocker top top-test aux\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# Display specific columns\"}],\"\\ndocker top top-test -eo pid,\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-built_in\",\"children\":\"comm\"}],\"\\n\\n\",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-comment\",\"children\":\"# Create a busier container to see more processes\"}],\"\\ndocker run -d --name busy-container alpine sh -c \",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-string\",\"children\":\"\\\"sleep 100 \u0026 sleep 200 \u0026 sleep 300 \u0026 wait\\\"\"}],\"\\ndocker top busy-container\\n\\n\",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-comment\",\"children\":\"# Clean up\"}],\"\\ndocker stop top-test busy-container\\ndocker \",[\"$\",\"span\",\"span-8\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\" top-test busy-container\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"8d:[\"$\",\"hr\",\"hr-30\",{}]\n8e:[\"$\",\"h3\",\"h3-28\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker unpause\"}]}]\n"])</script><script>self.__next_f.push([1,"8f:[\"$\",\"ul\",\"ul-32\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker unpause\"}],\" resumes all processes in a paused container.\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"Used in conjunction with \",[\"$\",\"code\",\"code-0\",{\"children\":\"docker pause\"}],\".\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Create and pause a container\"}],\"\\ndocker run -d --name unpause-test alpine sh -c \",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-string\",\"children\":\"\\\"while true; do echo 'Running'; sleep 1; done\\\"\"}],\"\\ndocker pause unpause-test\\n\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-comment\",\"children\":\"# Verify container is paused\"}],\"\\ndocker ps -a | grep unpause-test\\n\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-comment\",\"children\":\"# Unpause the container\"}],\"\\ndocker unpause unpause-test\\n\\n\",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-comment\",\"children\":\"# Verify container is running again\"}],\"\\ndocker ps | grep unpause-test\\n\\n\",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-comment\",\"children\":\"# Check logs to see it resumed\"}],\"\\ndocker logs --\",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-built_in\",\"children\":\"tail\"}],\" 5 unpause-test\\n\\n\",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-comment\",\"children\":\"# Clean up\"}],\"\\ndocker stop unpause-test\\ndocker \",[\"$\",\"span\",\"span-8\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\" unpause-test\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"90:[\"$\",\"hr\",\"hr-31\",{}]\n91:[\"$\",\"h3\",\"h3-29\",{\"children\":[\"$\",\"code\",\"code-0\",{\"children\":\"docker wait\"}]}]\n"])</script><script>self.__next_f.push([1,"92:[\"$\",\"ul\",\"ul-33\",{\"children\":[\"\\n\",[\"$\",\"li\",\"li-0\",{\"children\":[\"\\n\",[\"$\",\"p\",\"p-0\",{\"children\":[[\"$\",\"code\",\"code-0\",{\"children\":\"docker wait\"}],\" blocks until one or more containers stop.\"]}],\"\\n\"]}],\"\\n\",[\"$\",\"li\",\"li-1\",{\"children\":[\"\\n\",[\"$\",\"p\",\"p-0\",{\"children\":\"Returns the exit code of the container.\"}],\"\\n\",[\"$\",\"$L94\",\"pre-0\",{\"children\":[\"$\",\"code\",\"code-0\",{\"className\":\"hljs language-sh\",\"children\":[[\"$\",\"span\",\"span-0\",{\"className\":\"hljs-comment\",\"children\":\"# Create a container that will exit after 5 seconds\"}],\"\\ndocker run -d --name wait-test alpine sh -c \",[\"$\",\"span\",\"span-1\",{\"className\":\"hljs-string\",\"children\":\"\\\"sleep 5; exit 42\\\"\"}],\"\\n\\n\",[\"$\",\"span\",\"span-2\",{\"className\":\"hljs-comment\",\"children\":\"# Wait for the container to exit and get the exit code\"}],\"\\n\",[\"$\",\"span\",\"span-3\",{\"className\":\"hljs-built_in\",\"children\":\"echo\"}],\" \",[\"$\",\"span\",\"span-4\",{\"className\":\"hljs-string\",\"children\":\"\\\"Waiting for container to exit...\\\"\"}],\"\\ndocker \",[\"$\",\"span\",\"span-5\",{\"className\":\"hljs-built_in\",\"children\":\"wait\"}],\" wait-test\\n\",[\"$\",\"span\",\"span-6\",{\"className\":\"hljs-comment\",\"children\":\"# This will return 42 after 5 seconds\"}],\"\\n\\n\",[\"$\",\"span\",\"span-7\",{\"className\":\"hljs-comment\",\"children\":\"# Wait for multiple containers\"}],\"\\ndocker run -d --name w1 alpine sh -c \",[\"$\",\"span\",\"span-8\",{\"className\":\"hljs-string\",\"children\":\"\\\"sleep 3; exit 0\\\"\"}],\"\\ndocker run -d --name w2 alpine sh -c \",[\"$\",\"span\",\"span-9\",{\"className\":\"hljs-string\",\"children\":\"\\\"sleep 2; exit 1\\\"\"}],\"\\ndocker \",[\"$\",\"span\",\"span-10\",{\"className\":\"hljs-built_in\",\"children\":\"wait\"}],\" w1 w2\\n\\n\",[\"$\",\"span\",\"span-11\",{\"className\":\"hljs-comment\",\"children\":\"# Clean up\"}],\"\\ndocker \",[\"$\",\"span\",\"span-12\",{\"className\":\"hljs-built_in\",\"children\":\"rm\"}],\" wait-test w1 w2\\n\"]}]}],\"\\n\"]}],\"\\n\"]}]\n"])</script><script>self.__next_f.push([1,"93:[\"$\",\"div\",null,{\"className\":\"pager\",\"children\":[[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/10-Capstone\",\"children\":[[\"$\",\"span\",null,{\"className\":\"dir\",\"children\":\"Previous\"}],\"Capstone: A Full Containerized Stack\"]}],[\"$\",\"$L2\",null,{\"href\":\"/docker-labs/12-DockerFile\",\"style\":{\"textAlign\":\"right\"},\"children\":[[\"$\",\"span\",null,{\"className\":\"dir\",\"children\":\"Next\"}],\"Create a basic container using Dockerfile\"]}]]}]\n"])</script><script>self.__next_f.push([1,"15:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}]]\n11:null\n"])</script><script>self.__next_f.push([1,"95:I[80622,[],\"IconMark\"]\n13:{\"metadata\":[[\"$\",\"title\",\"0\",{\"children\":\"Docker CLI - CodeWizard Academy\"}],[\"$\",\"meta\",\"1\",{\"name\":\"description\",\"content\":\"Hands-on course sites by Nir Geier: Kubernetes Labs, Terraform Labs, AI/MCP on Kubernetes, Advanced GitHub Copilot, and Copilot Agent Enablement.\"}],[\"$\",\"link\",\"2\",{\"rel\":\"icon\",\"href\":\"/codewizard-portal/assets/images/favicon.png\"}],[\"$\",\"$L95\",\"3\",{}]],\"error\":null,\"digest\":\"$undefined\"}\n"])</script><script>self.__next_f.push([1,"18:\"$13:metadata\"\n"])</script></body></html>
